@@ -151,10 +151,6 @@ Neoshot/
 
 The root build runs ForgeGradle and ModDevGradle side by side for the two legacy targets; every 26.x target is a separate Gradle build so its plugin, Java and renderer requirements stay isolated. Shared metadata lives in the root `gradle.properties` and is read by the 26.x builds as well.
 
-## Verification
-
-The `0.1.0` builds were checked in a development client on every target: 3840×2160 captures from the main menu with the expected dimensions and colours, all four output formats, window-scale and custom sizes, screenshot-key override, HUD hiding (checked with the F3 debug overlay), invalid-size rejection, and the same 26.4 jar on both 26.4 and 26.4.1. The Cloth Config screen was clicked through on 1.20.1 and 1.21.1; on 26.x Cloth Config loaded alongside the mod. Details and the list of things not covered are in [docs/verification.md](docs/verification.md). CI builds and unit-tests all five jars; GPU rendering checks are run locally because GitHub runners have no Minecraft-capable GPU.
-
 ## Credits and licence
 
 Neoshot is an independent implementation. It contains no code, assets or translations copied from Fabrishot or Mineshot; those projects are credited as the inspiration and as behavioural references:
@@ -163,5 +159,3 @@ Neoshot is an independent implementation. It contains no code, assets or transla
 - [Mineshot](https://github.com/ata4/mineshot) by ata4 — the original high-resolution screenshot mod.
 
 Neoshot is distributed under the **MIT License**. See [LICENSE](LICENSE).
-
-Store descriptions for Modrinth and CurseForge are kept in [docs/store-description.md](docs/store-description.md) (English) and [docs/store-description.ru.md](docs/store-description.ru.md) (Russian).
