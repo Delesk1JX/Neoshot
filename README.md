@@ -14,8 +14,6 @@
 
 Neoshot is an independent high-resolution screenshot mod for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4 (including 26.4.1). It takes a picture far larger than your window: pick a custom size or a multiple of the current window, choose the format, wait for shaders to settle, hide the HUD if you want, and get a ready-to-share image in `screenshots/`.
 
-Fabrishot and Mineshot are the inspiration for this project. Neoshot is not a fork or a port of either: its code, configuration, screens, messages and translations are its own. See [Credits and licence](#credits-and-licence).
-
 ## Features
 
 - **Any size.** Set an explicit width and height, or choose **Window scale** and let Neoshot multiply the current framebuffer by 1x–4x at capture time. The 1x–4x preset follows your window and fullscreen changes automatically.
