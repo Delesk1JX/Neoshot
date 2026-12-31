@@ -19,9 +19,23 @@ public final class ScreenshotNames {
     }
 
     public static String expand(String pattern, String timestamp, String worldName) {
+        return expand(pattern, timestamp, worldName, 0, 0, null);
+    }
+
+    public static String expand(String pattern, String timestamp, String worldName,
+                                int width, int height, FileFormat format) {
         String value = pattern == null ? "" : pattern;
         value = value.replace("%time%", timestamp == null ? "" : timestamp);
         value = value.replace("%world%", worldName == null ? "" : worldName);
+        if (width > 0) {
+            value = value.replace("%width%", Integer.toString(width));
+        }
+        if (height > 0) {
+            value = value.replace("%height%", Integer.toString(height));
+        }
+        if (format != null) {
+            value = value.replace("%format%", format.name().toLowerCase(java.util.Locale.ROOT));
+        }
         return sanitize(value);
     }
 

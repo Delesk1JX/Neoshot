@@ -23,6 +23,9 @@ class ConfigStoreTest {
         assertEquals(3840, loaded.width);
         assertEquals(2160, loaded.height);
         assertEquals(FileFormat.PNG, loaded.format);
+        assertTrue(loaded.copyToClipboard);
+        assertEquals(NeoshotConfig.DEFAULT_JPEG_QUALITY, loaded.jpegQuality);
+        assertEquals(NeoshotConfig.DEFAULT_COUNTDOWN_SECONDS, loaded.countdownSeconds);
         assertTrue(Files.exists(store.file()));
     }
 
@@ -34,10 +37,13 @@ class ConfigStoreTest {
         config.overrideScreenshotKey = true;
         config.hideHud = true;
         config.saveFile = false;
+        config.copyToClipboard = false;
         config.disableGuiScaling = true;
-        config.resolutionMode = ResolutionMode.WINDOW_SCALE;
+        config.resolutionMode = ResolutionMode.ULTRAWIDE;
         config.windowScale = 4;
         config.delayFrames = 12;
+        config.countdownSeconds = 7;
+        config.jpegQuality = 72;
         config.format = FileFormat.JPG;
         store.save(config);
 
@@ -47,10 +53,13 @@ class ConfigStoreTest {
         assertEquals(true, loaded.overrideScreenshotKey);
         assertEquals(true, loaded.hideHud);
         assertEquals(false, loaded.saveFile);
+        assertEquals(false, loaded.copyToClipboard);
         assertEquals(true, loaded.disableGuiScaling);
-        assertEquals(ResolutionMode.WINDOW_SCALE, loaded.resolutionMode);
+        assertEquals(ResolutionMode.ULTRAWIDE, loaded.resolutionMode);
         assertEquals(4, loaded.windowScale);
         assertEquals(12, loaded.delayFrames);
+        assertEquals(7, loaded.countdownSeconds);
+        assertEquals(72, loaded.jpegQuality);
         assertEquals(FileFormat.JPG, loaded.format);
     }
 
@@ -68,9 +77,26 @@ class ConfigStoreTest {
     }
 
     @Test
+    void oldConfigGetsDefaultsForNewFields(@TempDir Path directory) throws Exception {
+        ConfigStore store = new ConfigStore(directory);
+        Files.writeString(store.file(), "{\"filenamePattern\":\"old_%time%\",\"width\":1920,\"height\":1080}");
+
+        NeoshotConfig loaded = store.load(message -> {
+        });
+
+        assertEquals("old_%time%", loaded.filenamePattern);
+        assertEquals(1920, loaded.width);
+        assertEquals(1080, loaded.height);
+        assertTrue(loaded.copyToClipboard);
+        assertEquals(NeoshotConfig.DEFAULT_COUNTDOWN_SECONDS, loaded.countdownSeconds);
+        assertEquals(NeoshotConfig.DEFAULT_JPEG_QUALITY, loaded.jpegQuality);
+    }
+
+    @Test
     void normalizesOutOfRangeNumbers(@TempDir Path directory) throws Exception {
         ConfigStore store = new ConfigStore(directory);
-        Files.writeString(store.file(), "{\"width\":0,\"height\":-5,\"delayFrames\":1,\"windowScale\":99}");
+        Files.writeString(store.file(), "{\"width\":0,\"height\":-5,\"delayFrames\":1,\"windowScale\":99,"
+                + "\"countdownSeconds\":500,\"jpegQuality\":0}");
 
         NeoshotConfig loaded = store.load(message -> {
         });
@@ -79,5 +105,7 @@ class ConfigStoreTest {
         assertEquals(1, loaded.height);
         assertEquals(NeoshotConfig.MIN_DELAY_FRAMES, loaded.delayFrames);
         assertEquals(NeoshotConfig.MAX_WINDOW_SCALE, loaded.windowScale);
+        assertEquals(NeoshotConfig.MAX_COUNTDOWN_SECONDS, loaded.countdownSeconds);
+        assertEquals(NeoshotConfig.MIN_JPEG_QUALITY, loaded.jpegQuality);
     }
 }

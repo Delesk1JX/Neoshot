@@ -1,0 +1,73 @@
+package dev.delesk1jx.neoshot;
+
+import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.network.chat.Component;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+/** A Cloth Config row with a label on the left and one or more buttons aligned to the right. */
+public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
+    private static final int GAP = 4;
+    private static final int BUTTON_HEIGHT = 18;
+
+    private final List<Button> buttons;
+
+    public ButtonRowEntry(Component fieldName, Button... buttons) {
+        super(fieldName, false);
+        this.buttons = Arrays.asList(buttons);
+    }
+
+    public static Button button(Component label, int width, Runnable action) {
+        return Button.builder(label, button -> action.run())
+                .bounds(0, 0, width, BUTTON_HEIGHT)
+                .build();
+    }
+
+    @Override
+    public Void getValue() {
+        return null;
+    }
+
+    @Override
+    public Optional<Void> getDefaultValue() {
+        return Optional.empty();
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth,
+                                   int entryHeight, boolean isHovered) {
+        super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, isHovered);
+        graphics.text(Minecraft.getInstance().font, getFieldName(), x + 6, y + 6, getPreferredTextColor());
+
+        int totalWidth = 0;
+        for (Button button : buttons) {
+            totalWidth += button.getWidth();
+        }
+        totalWidth += GAP * Math.max(0, buttons.size() - 1);
+        int buttonX = x + entryWidth - totalWidth - 2;
+        int buttonY = y + Math.max(2, (entryHeight - BUTTON_HEIGHT) / 2);
+        for (Button button : buttons) {
+            button.setX(buttonX);
+            button.setY(buttonY);
+            button.extractRenderState(graphics);
+            buttonX += button.getWidth() + GAP;
+        }
+    }
+
+    @Override
+    public List<? extends GuiEventListener> children() {
+        return buttons;
+    }
+
+    @Override
+    public List<? extends NarratableEntry> narratables() {
+        return buttons;
+    }
+}

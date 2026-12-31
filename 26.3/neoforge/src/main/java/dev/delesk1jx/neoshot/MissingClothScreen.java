@@ -17,8 +17,13 @@ public class MissingClothScreen extends Screen {
 
     @Override
     protected void init() {
+        int buttonY = this.height - 52;
+        addRenderableWidget(Button.builder(Component.translatable("neoshot.config.open_folder"),
+                        button -> NeoshotClient.openScreenshotsFolder())
+                .bounds(this.width / 2 - 155, buttonY, 150, 20)
+                .build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_OK, button -> this.minecraft.gui.setScreen(parent))
-                .bounds(this.width / 2 - 100, this.height - 52, 200, 20)
+                .bounds(this.width / 2 + 5, buttonY, 150, 20)
                 .build());
     }
 

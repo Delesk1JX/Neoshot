@@ -18,6 +18,21 @@ class CaptureResolutionTest {
     }
 
     @Test
+    void fixedPresetsIgnoreCustomSizeAndWindow() throws Exception {
+        NeoshotConfig config = NeoshotConfig.defaults();
+        config.resolutionMode = ResolutionMode.UHD_4K;
+        config.width = 100;
+        config.height = 100;
+        assertArrayEquals(new int[]{3840, 2160}, CaptureResolution.resolve(config, 1920, 1080, 16384));
+
+        config.resolutionMode = ResolutionMode.UHD_8K;
+        assertArrayEquals(new int[]{7680, 4320}, CaptureResolution.resolve(config, 800, 600, 16384));
+
+        config.resolutionMode = ResolutionMode.ULTRAWIDE;
+        assertArrayEquals(new int[]{3440, 1440}, CaptureResolution.resolve(config, 800, 600, 16384));
+    }
+
+    @Test
     void windowScaleMultipliesFramebufferSize() throws Exception {
         NeoshotConfig config = NeoshotConfig.defaults();
         config.resolutionMode = ResolutionMode.WINDOW_SCALE;

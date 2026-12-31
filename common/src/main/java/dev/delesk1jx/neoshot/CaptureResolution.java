@@ -62,6 +62,9 @@ public final class CaptureResolution {
             long scaledHeight = (long) windowHeight * config.windowScale;
             width = (int) Math.min(Integer.MAX_VALUE, scaledWidth);
             height = (int) Math.min(Integer.MAX_VALUE, scaledHeight);
+        } else if (config.resolutionMode != null && config.resolutionMode.isFixedPreset()) {
+            width = config.resolutionMode.presetWidth();
+            height = config.resolutionMode.presetHeight();
         } else {
             width = config.width;
             height = config.height;

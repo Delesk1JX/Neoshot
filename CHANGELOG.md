@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to Neoshot are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
+A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
+
+## [0.2.0] - 2027-01-01
+
+### Added
+
+- **Clipboard copy.** Each finished capture is copied to the system clipboard as a PNG image, including when `saveFile` is off. Controlled by `copyToClipboard` (on by default) in `config/neoshot.json` and in the Cloth Config screen. A clipboard error is reported in chat and the log without cancelling the file save.
+- **Capture feedback.** Chat now reports both saving and copying (`Screenshot saved as … · Copied to clipboard`) and shows separate messages for clipboard-only captures and clipboard or folder errors.
+- **JPEG quality setting.** `jpegQuality` from 1 to 100 (default 90) applies to JPG captures and is editable in Cloth Config.
+- **Countdown before capture.** `countdownSeconds` from 0 to 30 (default 0, disabled). The remaining seconds appear on the action bar in a world and in chat outside a world. Pressing the capture key or running `/neoshot capture` again cancels the countdown. The resolution is checked before the countdown starts and again when it ends, so window or fullscreen changes during the countdown are respected.
+- **Resolution presets.** Cloth Config has `4K` (3840×2160), `8K` (7680×4320) and `Ultrawide` (3440×1440) buttons that switch to custom size and fill the width and height fields. The same presets are available as `UHD_4K`, `UHD_8K` and `ULTRAWIDE` values of `resolutionMode`.
+- **More filename placeholders.** `%width%` and `%height%` add the capture size and `%format%` adds the lowercase file format (`png`, `jpg`, `tga`, `bmp`) alongside `%time%` and `%world%`.
+- **Open screenshots folder.** A button in the Cloth Config screen and on the fallback screen without Cloth Config opens the `screenshots/` folder. A new client command `/neoshot folder` does the same.
+- **Client commands.** `/neoshot` shows help, `/neoshot capture` starts or cancels a capture, and `/neoshot folder` opens the screenshots folder. They are client-side, need no operator permissions and work in singleplayer and on servers.
+- **New mod icon** and this changelog.
+
+### Changed
+
+- All new labels, tooltips and messages are translated into all 19 supported languages.
+- Existing `neoshot.json` files receive defaults for the new fields on load.
+
+## [0.1.1] - 2026-12-31
+
+### Fixed
+
+- Narrowed loader metadata ranges: Forge 1.20.1 accepts Minecraft `[1.20.1,1.20.2)` and Forge `[47,48)`; NeoForge 1.21.1 accepts Minecraft `[1.21.1,1.21.2)` and NeoForge `[21.1,21.2)`. `loaderVersion` stays `[4,)` because it refers to FML, not NeoForge.
+- Captures larger than 64 megapixels (8192×8192; for example 8192×8193) are rejected with a chat message instead of reaching the renderer. All 19 translations include the new message.
+- Toggling fullscreen or changing the window size while a capture is waiting now cancels the capture and restores the window, GUI and HUD using the actual new framebuffer size. This covers 1.20.1/1.21.1, 26.1.2, and 26.3/26.4.
+- `disableGuiScaling` now also honours the setting when the GUI scale is set to Auto on 1.20.1/1.21.1, and its documentation no longer restricts it to some versions.
+
+### Removed
+
+- Unused `neoshot.message.busy` translation key.
+- Stale "26.1.2" comments in the 26.3/26.4 sources, the obsolete "Full notes are generated below." sentence from the release workflow, and the `an project` typo in the English store description.
+
+### Changed
+
+- `v0.1.0` was marked as a superseded prerelease pointing to `v0.1.1`.
+
+## [0.1.0] - 2026-12-31
+
+### Added
+
+- Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
+- Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
+
+[0.2.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.0
+[0.1.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.1
+[0.1.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.0

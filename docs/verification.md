@@ -1,18 +1,19 @@
 # Verification
 
-This file records what was checked for the `0.1.1` builds and what must still be checked on a real launcher before the store pages are opened.
+This file records automated checks and the manual checks that must still be completed on a real launcher before the store pages are opened.
 
-## Automated checks (0.1.1)
+## Automated checks (0.2.0)
 
 | Check | Result |
 | --- | --- |
-| `:common:test` — config round-trip, broken-file backup, clamping, name sanitising and collision suffixes, resolution presets, per-side GPU limit and the 64-megapixel total limit | PASS |
+| `:common:test` — 25 tests: config round-trip, clamping and migration of old configs (including `copyToClipboard`, `countdownSeconds`, `jpegQuality`), broken-file backup, filename placeholders (`%width%`, `%height%`, `%format%`) and suffixes, countdown stepping, legacy ABGR to ARGB conversion, image wrapping, resolution presets (UHD 4K, UHD 8K, Ultrawide), per-side GPU limit and the 64-megapixel total limit | PASS |
 | `forge-1.20.1:build` + `distJar` | PASS |
 | `neoforge-1.21.1:build` + `distJar` | PASS |
 | `26.1.2:neoforge:build` + `distJar` | PASS |
 | `26.3:neoforge:build` + `distJar` | PASS |
 | `26.4:neoforge:build` + `distJar` | PASS |
-| Jar contents: loader metadata and version ranges, mixin configs, Forge refmap, icon, 19 language files, licence; no Cloth Config classes bundled | PASS |
+| Jar contents: mod version `0.2.0`, loader metadata and version ranges, mixin configs, Forge refmap, new icon, 19 valid language files with all new keys, clipboard classes, licence; no Cloth Config classes bundled | PASS |
+| Local `dist/` contents after build: five `neoshot-0.2.0+...` jars only | PASS |
 
 Version ranges inside the built jars:
 
@@ -28,30 +29,40 @@ NeoForge builds keep `loaderVersion = "[4,)"`, which is the FML loader version, 
 
 ## Production verification — pending
 
-The `0.1.1` jars have **not** been run in a real launcher or production client yet. Only unit tests and compilation were run for this version. The checks below must be completed on real clients before publishing to Modrinth/CurseForge and recorded here.
+The `0.2.0` jars have **not** been run in a real launcher or production client yet. Only unit tests and compilation were run for this version. The checks below must be completed on real clients before publishing to Modrinth/CurseForge and recorded here.
 
-`docs/verification.md` from the `0.1.0` cycle only covers development clients; those runs are historical and do not replace the production checks, especially for Forge 1.20.1 (SRG names, reobfuscation and mixin refmap) and for 26.3/26.4 (Vulkan backend).
+Earlier development-client runs from the `0.1.0` cycle are historical and do not replace production checks, especially for Forge 1.20.1 (SRG names, reobfuscation and mixin refmap) and for 26.3/26.4 (Vulkan backend).
 
 ### Manual checklist per target
 
 Targets: Forge 1.20.1, NeoForge 1.21.1, NeoForge 26.1.2, NeoForge 26.3, NeoForge 26.4 and NeoForge 26.4.1 (using the `+26.4-neoforge` jar).
 
-Use the jars from `dist/` or the GitHub Release `v0.1.1`, not the Gradle `runClient` dev launch, except where a check explicitly needs a test harness.
+Use the jars from `dist/` or the GitHub Release `v0.2.0`, not the Gradle `runClient` dev launch, except where a check explicitly needs a test harness.
 
-1. **Launch and load.** Put the jar in a real instance's `mods/` folder (no dev classpath), start the client, confirm the mod is listed with version `0.1.1`, and check `logs/latest.log` for mixin, refmap, missing-dependency and loader errors.
+1. **Launch and load.** Put the jar in a real instance's `mods/` folder (no dev classpath), start the client, confirm the mod is listed as version `0.2.0` with the new icon, and check `logs/latest.log` for mixin, refmap, missing-dependency and loader errors.
    - Forge 1.20.1 is the priority: confirm there are no `Mixin` / refmap failures in the production SRG environment.
-2. **Basic capture.** Press F9, wait for the chat message, open the file in `screenshots/`, confirm 3840×2160, correct orientation and colours, and no black frame.
-3. **In-world HUD.** In a world, capture with `hideHud=true`: the HUD must be absent on the image and visible again in game after the capture. Repeat with `hideHud=false`.
-4. **Screenshot-key override.** Enable `overrideScreenshotKey`: F2 must create one Neoshot file and no vanilla `yyyy-MM-dd_HH.mm.ss.png`. Check this on NeoForge 1.21.1 and 26.x as well as Forge.
-5. **Repeated key.** Press F9 several times quickly: exactly one file and one capture event, no exception.
-6. **Cloth and fallback.** With Cloth Config installed open **Mods → Neoshot → Configure**, change a value and save. Remove Cloth Config, restart, open the same button and confirm the fallback screen shows the path to `config/neoshot.json`.
-7. **Formats.** Check JPG, TGA and BMP in addition to PNG (at least one real client per format is enough; all four were exercised in dev clients during the 0.1.0 cycle).
-8. **`disableGuiScaling`.** With a fixed GUI scale (for example 2), compare captures with the option off and on on Forge 1.20.1 and on NeoForge 26.3/26.4: off should let the HUD grow with capture resolution, on should keep it at normal pixel size.
-9. **Fullscreen during delay.** Set `delayFrames` to 120, press F9, then press F11 a few frames later. The capture must be cancelled without a file, the window and GUI must end up correct for the new fullscreen state, and a normal capture afterwards must work.
-10. **Limits.** Set `width = 8192`, `height = 8193`: the capture must be refused with the megapixel message and no crash. Also try a side above the GPU limit (for example 20000) and check the existing per-side message.
-11. **`saveFile=false` and events.** With a small test listener mod (not shipped), confirm that `ScreenshotCapturedEvent` fires with a valid image and `ScreenshotSavedEvent` does not, and that no file is written. With `saveFile=true` both events fire. Confirm that with `saveFile=false` Neoshot still closes the image after the event.
-12. **Server compatibility.** NeoForge builds do not use `displayTest` (NeoForge 1.21.1 and 26.x have no such metadata key; Neoshot registers no network channels, so it should not be required on a server). Confirm: start a dedicated server, join it with Neoshot installed on the client, and join a server without Neoshot. Forge 1.20.1 already declares `displayTest = "IGNORE_ALL_VERSION"`; check that a client with Neoshot can join a server without it.
-13. **Vulkan.** On a machine with a Vulkan 1.2-capable GPU, run NeoForge 26.3, 26.4 and 26.4.1 without forcing OpenGL (the dev laptop only has OpenGL fallback). Repeat basic capture and in-world HUD checks. Until this is done, treat the Vulkan path of the 26.3/26.4 builds as unverified.
+2. **Basic capture and clipboard.** Press F9, wait for the chat message, open the file in `screenshots/`, confirm 3840×2160, correct orientation and colours, and no black frame. Paste the clipboard into Discord, Telegram and an image editor; it must paste as an image (PNG copy), not as a file path.
+   - Test on each OS available: Windows and Linux use the AWT system clipboard, macOS uses `osascript` because of `-XstartOnFirstThread`.
+   - The chat message must say both that the file was saved and that it was copied.
+3. **Clipboard edge cases.** With `saveFile=false` and `copyToClipboard=true`, confirm no file is written, the clipboard still receives the image and chat reports the copy. With `copyToClipboard=false`, confirm the clipboard is not changed. If copying fails, check that the saved file remains and the chat/log show the clipboard error.
+4. **Countdown.** Set `countdownSeconds` to `3` and press F9 in a world: the action bar must show 3, 2, 1 in real time, then the capture runs. Press F9 again during the countdown: it must cancel with a chat message and clear the action bar. Run `/neoshot capture` during a countdown: it must cancel too. Set `countdownSeconds` to `0`: no countdown.
+   - Start a countdown with an invalid size (for example `8192×8193`): the error must appear immediately and no countdown may start.
+   - Open the pause menu during the countdown: the countdown continues and captures the menu at zero. Toggle F11 during the countdown: the capture at zero must use the new window size.
+5. **In-world HUD.** In a world, capture with `hideHud=true`: the HUD must be absent on the image and visible again in game after the capture. Repeat with `hideHud=false`.
+6. **Screenshot-key override.** Enable `overrideScreenshotKey`: F2 must create one Neoshot file and no vanilla `yyyy-MM-dd_HH.mm.ss.png`. Check this on NeoForge 1.21.1 and 26.x as well as Forge.
+7. **Repeated key.** Press F9 several times quickly: exactly one file and one capture event, no exception. While a capture is running, `/neoshot capture` must report that a capture is already being taken.
+8. **Formats and JPEG quality.** Check JPG, TGA and BMP in addition to PNG. Capture JPG with `jpegQuality` 20 and 95: file sizes must differ noticeably. PNG output must not change with `jpegQuality`.
+9. **Filename placeholders.** Set a pattern such as `%width%x%height%_%format%_%world%_%time%`: all placeholders must be replaced, reserved characters sanitised and collisions suffixed `_2`, `_3`. Confirm `%format%` is lowercase (`png`, `jpg`, `tga`, `bmp`).
+10. **Resolution presets.** In Cloth Config click `4K`, `8K` and `Ultrawide`: width and height fields must fill with 3840×2160, 7680×4320 and 3440×1440, the resolution source must switch to **Custom size**, and saving must write `resolutionMode: "CUSTOM"` with those dimensions. Then test direct config values `UHD_4K`, `UHD_8K`, `ULTRAWIDE`: captures must use the fixed sizes regardless of width/height fields. Repeat on each Cloth Config generation: Forge 1.20.1, NeoForge 1.21.1, 26.1.2, 26.3 and 26.4.
+11. **Open screenshots folder.** Check the **Open folder** button in the Cloth Config screen, the fallback screen without Cloth Config, and the `/neoshot folder` command on Windows (and Linux/macOS if available). If the `screenshots/` folder is absent, it must be created and opened.
+12. **Client commands.** In chat and in multiplayer, check `/neoshot` help, Tab completion for `capture` and `folder`, `/neoshot capture` starting a capture, and `/neoshot capture` canceling a countdown. Commands must work without operator permissions and must not send anything to the server. Check a conflict warning only if another mod/plugin also registers `/neoshot`.
+13. **Cloth, fallback and config migration.** With Cloth Config installed open **Mods → Neoshot → Configure**, change the new settings and save. Take a `0.1.1` `neoshot.json` without the new fields: `0.2.0` must keep old values and use defaults `copyToClipboard=true`, `countdownSeconds=0`, `jpegQuality=90`. Remove Cloth Config, restart, open the same button and confirm the fallback screen shows the path to `config/neoshot.json` and the Open folder button.
+14. **`disableGuiScaling`.** With a fixed GUI scale (for example 2), compare captures with the option off and on on Forge 1.20.1 and on NeoForge 26.3/26.4: off should let the HUD grow with capture resolution, on should keep it at normal pixel size. Also check GUI Scale = Auto on 1.20.1/1.21.1 with the option on.
+15. **Fullscreen during delay.** Set `delayFrames` to 120, press F9, then press F11 a few frames later. The capture must be cancelled without a file, the window and GUI must end up correct for the new fullscreen state, and a normal capture afterwards must work.
+16. **Limits.** Set `width = 8192`, `height = 8193`: the capture must be refused with the megapixel message and no crash. Also try a side above the GPU limit (for example 20000) and check the existing per-side message.
+17. **`saveFile=false` and events.** With a small test listener mod (not shipped), confirm that `ScreenshotCapturedEvent` fires with a valid image and `ScreenshotSavedEvent` does not, and that no file is written. With `saveFile=true` both events fire. Confirm that with `saveFile=false` Neoshot still closes the image after the event and clipboard copy.
+18. **Server compatibility.** NeoForge builds do not use `displayTest` (NeoForge 1.21.1 and 26.x have no such metadata key; Neoshot registers no network channels, so it should not be required on a server). Confirm: start a dedicated server, join it with Neoshot installed on the client, and join a server without Neoshot. Forge 1.20.1 already declares `displayTest = "IGNORE_ALL_VERSION"`; check that a client with Neoshot can join a server without it.
+19. **Vulkan.** On a machine with a Vulkan 1.2-capable GPU, run NeoForge 26.3, 26.4 and 26.4.1 without forcing OpenGL (the dev laptop only has OpenGL fallback). Repeat basic capture, clipboard, countdown and in-world HUD checks. Until this is done, treat the Vulkan path of the 26.3/26.4 builds as unverified.
 
 ### Notes for the person running the checks
 
@@ -60,6 +71,13 @@ Use the jars from `dist/` or the GitHub Release `v0.1.1`, not the Gradle `runCli
 - `26.1.2` uses `pack_format: 64` in `pack.mcmeta`; that is intentional because 26.1.2 predates the `min_format`/`max_format` metadata fields used by 26.3/26.4.
 - `26.2` is intentionally not a target.
 - The `+26.4-neoforge` jar is compiled against 26.4 and declares `[26.4, 26.5)`; verify the same file on 26.4 and 26.4.1.
+- The Cloth Config preset buttons use a custom Cloth row entry; verify them on every Cloth generation listed in item 10 before release.
+
+## Earlier automated checks (0.1.1)
+
+- `:common:test`: config round-trip, broken-file backup, clamping, name sanitising and suffixes, 64-megapixel limit; PASS.
+- All five builds and jar metadata checks; PASS.
+- Release `v0.1.1` published on 2026-12-31.
 
 ## Earlier development-client checks (0.1.0 cycle, historical)
 

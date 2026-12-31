@@ -18,6 +18,13 @@ class ScreenshotNamesTest {
     }
 
     @Test
+    void expandsSizeAndFormatPlaceholders() {
+        assertEquals("shot_3840x2160_png_2026",
+                ScreenshotNames.expand("shot_%width%x%height%_%format%_2026", "", "", 3840, 2160, FileFormat.PNG));
+        assertEquals("shot_jpg", ScreenshotNames.expand("shot_%format%", "", "", 0, 0, FileFormat.JPG));
+    }
+
+    @Test
     void removesPathSeparatorsAndReservedCharacters() {
         assertEquals("a_b_c_d_e_f", ScreenshotNames.expand("a/b\\c:d*e?f", "", ""));
     }

@@ -12,17 +12,26 @@ public final class NeoshotConfig {
     public static final int MIN_WINDOW_SCALE = 1;
     public static final int MAX_WINDOW_SCALE = 4;
     public static final int MAX_DIMENSION = 65535;
+    public static final int DEFAULT_JPEG_QUALITY = 90;
+    public static final int MIN_JPEG_QUALITY = 1;
+    public static final int MAX_JPEG_QUALITY = 100;
+    public static final int DEFAULT_COUNTDOWN_SECONDS = 0;
+    public static final int MIN_COUNTDOWN_SECONDS = 0;
+    public static final int MAX_COUNTDOWN_SECONDS = 30;
 
     public String filenamePattern = DEFAULT_FILENAME_PATTERN;
     public boolean overrideScreenshotKey = false;
     public boolean hideHud = false;
     public boolean saveFile = true;
+    public boolean copyToClipboard = true;
     public boolean disableGuiScaling = false;
     public ResolutionMode resolutionMode = ResolutionMode.CUSTOM;
     public int width = DEFAULT_WIDTH;
     public int height = DEFAULT_HEIGHT;
     public int windowScale = DEFAULT_WINDOW_SCALE;
     public int delayFrames = DEFAULT_DELAY_FRAMES;
+    public int countdownSeconds = DEFAULT_COUNTDOWN_SECONDS;
+    public int jpegQuality = DEFAULT_JPEG_QUALITY;
     public FileFormat format = FileFormat.PNG;
 
     public static NeoshotConfig defaults() {
@@ -35,12 +44,15 @@ public final class NeoshotConfig {
         copy.overrideScreenshotKey = this.overrideScreenshotKey;
         copy.hideHud = this.hideHud;
         copy.saveFile = this.saveFile;
+        copy.copyToClipboard = this.copyToClipboard;
         copy.disableGuiScaling = this.disableGuiScaling;
         copy.resolutionMode = this.resolutionMode;
         copy.width = this.width;
         copy.height = this.height;
         copy.windowScale = this.windowScale;
         copy.delayFrames = this.delayFrames;
+        copy.countdownSeconds = this.countdownSeconds;
+        copy.jpegQuality = this.jpegQuality;
         copy.format = this.format;
         return copy;
     }
@@ -62,6 +74,8 @@ public final class NeoshotConfig {
         result.height = clamp(result.height, 1, MAX_DIMENSION);
         result.windowScale = clamp(result.windowScale, MIN_WINDOW_SCALE, MAX_WINDOW_SCALE);
         result.delayFrames = clamp(result.delayFrames, MIN_DELAY_FRAMES, MAX_DELAY_FRAMES);
+        result.countdownSeconds = clamp(result.countdownSeconds, MIN_COUNTDOWN_SECONDS, MAX_COUNTDOWN_SECONDS);
+        result.jpegQuality = clamp(result.jpegQuality, MIN_JPEG_QUALITY, MAX_JPEG_QUALITY);
         if (result.format == null) {
             result.format = FileFormat.PNG;
         }
