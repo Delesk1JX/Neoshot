@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Ekran görüntüsü kaydedilemedi: %s",
   "neoshot.message.capture_failed": "Ekran görüntüsü alınamadı: %s",
   "neoshot.message.bad_resolution": "%sx%s ekran görüntüsü alınamaz: bu GPU'nun sınırı kenar başına %s pikseldir.",
-  "neoshot.message.busy": "Zaten bir Neoshot çekimi sürüyor."
+  "neoshot.message.too_many_pixels": "%sx%s ekran görüntüsü çok büyük: Neoshot en fazla %s megapiksel izin verir."
 }

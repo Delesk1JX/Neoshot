@@ -14,10 +14,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.IntBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
@@ -112,7 +115,10 @@ public final class NeoshotLegacy {
         if (task == null) {
             return calculatedScale;
         }
-        if (task.config.disableGuiScaling || requestedScale == 0) {
+        if (task.config.disableGuiScaling) {
+            return Math.max(1, task.originalGuiScale);
+        }
+        if (requestedScale == 0) {
             return calculatedScale;
         }
         float ratio = Math.min(
@@ -138,8 +144,13 @@ public final class NeoshotLegacy {
             targetHeight = resolved[1];
         } catch (CaptureResolution.InvalidResolutionException exception) {
             LOGGER.warn("Capture request rejected: {}", exception.getMessage());
-            sendMessage(Component.translatable("neoshot.message.bad_resolution",
-                    exception.requestedWidth(), exception.requestedHeight(), exception.limit()).withStyle(ChatFormatting.RED));
+            if (exception.reason() == CaptureResolution.Reason.TOO_MANY_PIXELS) {
+                sendMessage(Component.translatable("neoshot.message.too_many_pixels",
+                        exception.requestedWidth(), exception.requestedHeight(), CaptureResolution.MAX_MEGAPIXELS).withStyle(ChatFormatting.RED));
+            } else {
+                sendMessage(Component.translatable("neoshot.message.bad_resolution",
+                        exception.requestedWidth(), exception.requestedHeight(), exception.limit()).withStyle(ChatFormatting.RED));
+            }
             return;
         }
 
@@ -158,8 +169,9 @@ public final class NeoshotLegacy {
             }
         }
 
+        int originalGuiScale = Math.max(1, (int) Math.round(window.getGuiScale()));
         LegacyCaptureTask task = new LegacyCaptureTask(snapshot, file, targetWidth, targetHeight,
-                window.getWidth(), window.getHeight(), minecraft.options.hideGui);
+                window.getWidth(), window.getHeight(), originalGuiScale, minecraft.options.hideGui);
         activeTask = task;
         capturing = true;
         try {
@@ -174,7 +186,7 @@ public final class NeoshotLegacy {
         } catch (Throwable throwable) {
             activeTask = null;
             capturing = false;
-            restoreWindow(minecraft, task, false);
+            restoreWindow(minecraft, task, task.originalWidth, task.originalHeight, false);
             LOGGER.error("Could not start a Neoshot capture", throwable);
             sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(throwable.getMessage())).withStyle(ChatFormatting.RED));
         }
@@ -189,12 +201,20 @@ public final class NeoshotLegacy {
 
         Minecraft minecraft = Minecraft.getInstance();
         Window window = minecraft.getWindow();
-        if (window.getWidth() != task.targetWidth || window.getHeight() != task.targetHeight) {
+        int[] physicalSize = physicalFramebuffer(window);
+        boolean physicalKnown = physicalSize[0] > 0 && physicalSize[1] > 0;
+        boolean sizeChanged = physicalKnown
+                ? physicalSize[0] != task.originalWidth || physicalSize[1] != task.originalHeight
+                : true;
+        if (sizeChanged) {
             // Something else changed the framebuffer while we were waiting (for example a fullscreen toggle).
             activeTask = null;
             capturing = false;
-            restoreWindow(minecraft, task, false);
-            LOGGER.warn("Capture cancelled because the window size changed while waiting");
+            int restoreWidth = physicalKnown ? physicalSize[0] : task.originalWidth;
+            int restoreHeight = physicalKnown ? physicalSize[1] : task.originalHeight;
+            restoreWindow(minecraft, task, restoreWidth, restoreHeight, true);
+            LOGGER.warn("Capture cancelled because the physical window size changed from {}x{} to {}x{}",
+                    task.originalWidth, task.originalHeight, restoreWidth, restoreHeight);
             sendMessage(Component.translatable("neoshot.message.capture_failed", "the window size changed").withStyle(ChatFormatting.RED));
             return;
         }
@@ -213,7 +233,7 @@ public final class NeoshotLegacy {
 
         activeTask = null;
         capturing = false;
-        restoreWindow(minecraft, task, true);
+        restoreWindow(minecraft, task, task.originalWidth, task.originalHeight, true);
 
         if (failure != null) {
             LOGGER.error("Could not grab the Neoshot frame", failure);
@@ -275,13 +295,26 @@ public final class NeoshotLegacy {
         }
     }
 
-    private static void restoreWindow(Minecraft minecraft, LegacyCaptureTask task, boolean resize) {
+    private static void restoreWindow(Minecraft minecraft, LegacyCaptureTask task, int width, int height, boolean resize) {
         Window window = minecraft.getWindow();
-        window.setWidth(task.originalWidth);
-        window.setHeight(task.originalHeight);
+        window.setWidth(width);
+        window.setHeight(height);
         minecraft.options.hideGui = task.originalHideGui;
         if (resize) {
             minecraft.resizeDisplay();
+        }
+    }
+
+    /** Queries the real GLFW framebuffer size, ignoring the temporary capture dimensions. */
+    private static int[] physicalFramebuffer(Window window) {
+        try {
+            IntBuffer width = BufferUtils.createIntBuffer(1);
+            IntBuffer height = BufferUtils.createIntBuffer(1);
+            GLFW.glfwGetFramebufferSize(window.getWindow(), width, height);
+            return new int[]{width.get(0), height.get(0)};
+        } catch (Throwable throwable) {
+            LOGGER.warn("Could not query the physical framebuffer size", throwable);
+            return new int[]{0, 0};
         }
     }
 

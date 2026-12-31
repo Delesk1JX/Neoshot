@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Не ўдалося захаваць здымак: %s",
   "neoshot.message.capture_failed": "Не ўдалося зрабіць здымак: %s",
   "neoshot.message.bad_resolution": "Нельга зрабіць здымак %sx%s: мяжа гэтай відэакарты — %s пікселяў з кожнага боку.",
-  "neoshot.message.busy": "Здымка Neoshot ужо выконваецца."
+  "neoshot.message.too_many_pixels": "Здымак %sx%s занадта вялікі: Neoshot дазваляе не больш за %s мегапікселяў."
 }

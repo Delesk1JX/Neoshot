@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Kon de schermafbeelding niet opslaan: %s",
   "neoshot.message.capture_failed": "Kon de schermafbeelding niet maken: %s",
   "neoshot.message.bad_resolution": "Kan geen schermafbeelding van %sx%s maken: de limiet van deze GPU is %s pixels per zijde.",
-  "neoshot.message.busy": "Er loopt al een Neoshot-opname."
+  "neoshot.message.too_many_pixels": "Schermafbeelding %sx%s is te groot: Neoshot staat maximaal %s megapixels toe."
 }

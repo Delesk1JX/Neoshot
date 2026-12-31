@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Impossible d'enregistrer la capture d'écran : %s",
   "neoshot.message.capture_failed": "Impossible de prendre la capture d'écran : %s",
   "neoshot.message.bad_resolution": "Impossible de prendre une capture %sx%s : la limite de ce GPU est de %s pixels par côté.",
-  "neoshot.message.busy": "Une capture Neoshot est déjà en cours."
+  "neoshot.message.too_many_pixels": "La capture %sx%s est trop grande : Neoshot autorise au maximum %s mégapixels."
 }

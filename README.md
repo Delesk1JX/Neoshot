@@ -4,7 +4,7 @@
 
 # Neoshot
 
-<img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%2026.1.2%20%7C%2026.3%20%7C%2026.4-62B47A?style=for-the-badge" alt="Minecraft 1.20.1, 1.21.1, 26.1.2, 26.3 and 26.4"/> <img src="https://img.shields.io/badge/Loaders-Forge%20%C2%B7%20NeoForge-DF8A3A?style=for-the-badge" alt="Forge and NeoForge"/> <a href="https://github.com/Delesk1JX/Neoshot/releases"><img src="https://img.shields.io/badge/Release-v0.1.0-2F80ED?style=for-the-badge" alt="Release v0.1.0"/></a> <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
+<img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%2026.1.2%20%7C%2026.3%20%7C%2026.4-62B47A?style=for-the-badge" alt="Minecraft 1.20.1, 1.21.1, 26.1.2, 26.3 and 26.4"/> <img src="https://img.shields.io/badge/Loaders-Forge%20%C2%B7%20NeoForge-DF8A3A?style=for-the-badge" alt="Forge and NeoForge"/> <a href="https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/Release-v0.1.1-2F80ED?style=for-the-badge" alt="Release v0.1.1"/></a> <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
 
 <a href="README.md"><img src="https://img.shields.io/badge/English-3F3D42?style=for-the-badge" alt="English"/></a> <a href="README.ru.md"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-98938F?style=for-the-badge" alt="Русский"/></a>
 
@@ -19,7 +19,7 @@ Neoshot is an independent high-resolution screenshot mod for Forge 1.20.1 and Ne
 - **Any size.** Set an explicit width and height, or choose **Window scale** and let Neoshot multiply the current framebuffer by 1x–4x at capture time. The 1x–4x preset follows your window and fullscreen changes automatically.
 - **Four formats.** PNG, JPG (quality 90), TGA and BMP, encoded off the render thread with `stb_image_write`.
 - **Frame delay.** Number of frames to render at the new resolution before grabbing the image. Raise it for shaders or slow scene loading.
-- **HUD control.** Hide the HUD for captures and restore it afterwards. On 1.20.1, 1.21.1 and 26.1.2 you can also keep the HUD at normal pixel size instead of scaling it with the capture resolution.
+- **HUD control.** Hide the HUD for captures and restore it afterwards. You can also keep the HUD at normal pixel size instead of scaling it with the capture resolution.
 - **Predictable file names.** `neoshot_%time%` by default. `%time%` becomes the local date and time, `%world%` becomes the world or server name (`no_world` outside a world). Reserved characters are replaced, and colliding names get `_2`, `_3`, and so on.
 - **Keybind and override.** A dedicated, rebindable key (F9 by default) works in-game and in menus. An option lets the vanilla screenshot key run Neoshot instead and cancels the vanilla screenshot.
 - **Optional Cloth Config screen.** If Cloth Config is installed, the Configure button in the mod list opens a full settings screen. Without it, Neoshot works normally and shows a short screen with the path to `config/neoshot.json`.
@@ -30,11 +30,11 @@ Neoshot is an independent high-resolution screenshot mod for Forge 1.20.1 and Ne
 
 | Minecraft | Loader | Build against | Java | Jar |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | Forge 47.x | Forge 47.4.10 | 17 | `neoshot-0.1.0+1.20.1-forge.jar` |
-| 1.21.1 | NeoForge 21.1.x | NeoForge 21.1.269 | 21 | `neoshot-0.1.0+1.21.1-neoforge.jar` |
-| 26.1.2 | NeoForge 26.1.2.x | NeoForge 26.1.2.130 | 25 | `neoshot-0.1.0+26.1.2-neoforge.jar` |
-| 26.3 | NeoForge 26.3.x | NeoForge 26.3.0.119 | 25 | `neoshot-0.1.0+26.3-neoforge.jar` |
-| 26.4 and 26.4.1 | NeoForge 26.4.x | NeoForge 26.4.0.34-beta | 25 | `neoshot-0.1.0+26.4-neoforge.jar` |
+| 1.20.1 | Forge 47.x | Forge 47.4.10 | 17 | `neoshot-0.1.1+1.20.1-forge.jar` |
+| 1.21.1 | NeoForge 21.1.x | NeoForge 21.1.269 | 21 | `neoshot-0.1.1+1.21.1-neoforge.jar` |
+| 26.1.2 | NeoForge 26.1.2.x | NeoForge 26.1.2.130 | 25 | `neoshot-0.1.1+26.1.2-neoforge.jar` |
+| 26.3 | NeoForge 26.3.x | NeoForge 26.3.0.119 | 25 | `neoshot-0.1.1+26.3-neoforge.jar` |
+| 26.4 and 26.4.1 | NeoForge 26.4.x | NeoForge 26.4.0.34-beta | 25 | `neoshot-0.1.1+26.4-neoforge.jar` |
 
 The 26.4 jar is compiled against the 26.4 line and declares `[26.4, 26.5)`, so one file serves both 26.4 and 26.4.1. NeoForge builds for 26.4 are still beta; the jar is marked accordingly on download pages. Every build is client-only and does not need to be installed on a server.
 
@@ -78,7 +78,7 @@ Cloth Config is optional on all versions. Tested versions: Cloth Config 11.1.136
 | `overrideScreenshotKey` | `false` | When true, the vanilla screenshot key takes a Neoshot capture and does not create a vanilla screenshot. |
 | `hideHud` | `false` | Hide the HUD while the capture is taken. |
 | `saveFile` | `true` | Write the captured image to disk. Turn off only when another mod consumes the capture event. |
-| `disableGuiScaling` | `false` | Keep the HUD at its normal pixel size instead of scaling it with the capture resolution (1.20.1, 1.21.1 and 26.1.2). |
+| `disableGuiScaling` | `false` | Keep the HUD at its normal pixel size instead of scaling it with the capture resolution. |
 | `resolutionMode` | `CUSTOM` | `CUSTOM` uses `width` and `height`; `WINDOW_SCALE` multiplies the current framebuffer size by `windowScale`. |
 | `width` | `3840` | Capture width in pixels for `CUSTOM`. Must fit the GPU texture limit. |
 | `height` | `2160` | Capture height in pixels for `CUSTOM`. Must fit the GPU texture limit. |
@@ -86,7 +86,7 @@ Cloth Config is optional on all versions. Tested versions: Cloth Config 11.1.136
 | `delayFrames` | `3` | Frames rendered after the resolution switch before reading the image, from 3 to 200. |
 | `format` | `PNG` | One of `PNG`, `JPG`, `TGA`, `BMP`. |
 
-Values outside the safe ranges are clamped on load. A file that cannot be parsed is moved to `neoshot.json.broken` and replaced with defaults. Captures whose size exceeds `min(65535, GPU max texture size)` are refused with a chat message instead of failing inside the renderer.
+Values outside the safe ranges are clamped on load. A file that cannot be parsed is moved to `neoshot.json.broken` and replaced with defaults. Captures whose size exceeds `min(65535, GPU max texture size)` on either side, or whose total area exceeds 64 megapixels (67,108,864 pixels, for example 8192×8192), are refused with a chat message instead of failing inside the renderer.
 
 ### How captures work on each version line
 

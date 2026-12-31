@@ -8,7 +8,7 @@ High-resolution screenshots with your own resolution, format, timing and HUD rul
 
 Neoshot takes screenshots far larger than your window. Choose an exact size or a 1x–4x multiple of the current window, decide whether the HUD should be visible, pick one of four image formats, and let shaders settle before the frame is read. The finished image lands in `screenshots/` with a clickable file link in chat.
 
-Neoshot is an project inspired by Fabrishot and Mineshot.
+Neoshot is a project inspired by Fabrishot and Mineshot.
 
 ### Features
 

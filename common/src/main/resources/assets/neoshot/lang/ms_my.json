@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Tidak dapat menyimpan tangkapan skrin: %s",
   "neoshot.message.capture_failed": "Tidak dapat mengambil tangkapan skrin: %s",
   "neoshot.message.bad_resolution": "Tidak dapat mengambil tangkapan %sx%s: had GPU ini ialah %s piksel setiap sisi.",
-  "neoshot.message.busy": "Tangkapan Neoshot sedang berjalan."
+  "neoshot.message.too_many_pixels": "Tangkapan %sx%s terlalu besar: Neoshot membenarkan paling banyak %s megapiksel."
 }

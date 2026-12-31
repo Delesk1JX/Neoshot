@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Ekraanipilti ei saanud salvestada: %s",
   "neoshot.message.capture_failed": "Ekraanipilti ei saanud teha: %s",
   "neoshot.message.bad_resolution": "Ei saa teha ekraanipilti %sx%s: selle GPU piirang on %s pikslit külje kohta.",
-  "neoshot.message.busy": "Neoshoti pildistamine on juba käimas."
+  "neoshot.message.too_many_pixels": "Ekraanipilt %sx%s on liiga suur: Neoshot lubab kõige rohkem %s megapikslit."
 }

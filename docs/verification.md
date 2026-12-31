@@ -1,61 +1,75 @@
 # Verification
 
-This file records what was checked for the `0.1.0` builds. CI builds and unit-tests every jar, but the GPU checks are done locally in development clients because GitHub runners do not have a GPU suitable for Minecraft.
+This file records what was checked for the `0.1.1` builds and what must still be checked on a real launcher before the store pages are opened.
 
-Local environment: Windows 10, Intel Core i5-4200M, 6 GB RAM, Intel HD Graphics 4600 (OpenGL 4.3, no Vulkan 1.2). On 26.3, 26.4 and 26.4.1 the game therefore falls back to its OpenGL backend; the Vulkan probe errors in those logs come from the GPU and are not related to Neoshot.
-
-## Automated checks
+## Automated checks (0.1.1)
 
 | Check | Result |
 | --- | --- |
-| `:common:test` — config round-trip, broken-file backup, clamping, name sanitising and collision suffixes, resolution presets and GPU limit | PASS |
+| `:common:test` — config round-trip, broken-file backup, clamping, name sanitising and collision suffixes, resolution presets, per-side GPU limit and the 64-megapixel total limit | PASS |
 | `forge-1.20.1:build` + `distJar` | PASS |
 | `neoforge-1.21.1:build` + `distJar` | PASS |
 | `26.1.2:neoforge:build` + `distJar` | PASS |
 | `26.3:neoforge:build` + `distJar` | PASS |
 | `26.4:neoforge:build` + `distJar` | PASS |
-| Jar contents: loader metadata and version ranges, mixin config, Forge refmap, icon, 19 language files, licence; no Cloth Config classes bundled | PASS |
+| Jar contents: loader metadata and version ranges, mixin configs, Forge refmap, icon, 19 language files, licence; no Cloth Config classes bundled | PASS |
 
-`dist/` after the final build contains:
+Version ranges inside the built jars:
 
-- `neoshot-0.1.0+1.20.1-forge.jar` (79 KB)
-- `neoshot-0.1.0+1.21.1-neoforge.jar` (78 KB)
-- `neoshot-0.1.0+26.1.2-neoforge.jar` (76 KB)
-- `neoshot-0.1.0+26.3-neoforge.jar` (77 KB)
-- `neoshot-0.1.0+26.4-neoforge.jar` (77 KB)
+| Jar | Minecraft | Loader dependency |
+| --- | --- | --- |
+| `+1.20.1-forge` | `[1.20.1,1.20.2)` | Forge `[47,48)` |
+| `+1.21.1-neoforge` | `[1.21.1,1.21.2)` | NeoForge `[21.1,21.2)` |
+| `+26.1.2-neoforge` | `[26.1.2,26.2)` | NeoForge `[26.1.2,26.2)` |
+| `+26.3-neoforge` | `[26.3,26.4)` | NeoForge `[26.3,26.4)` |
+| `+26.4-neoforge` | `[26.4,26.5)` | NeoForge `[26.4,26.5)` |
 
-## Development client checks
+NeoForge builds keep `loaderVersion = "[4,)"`, which is the FML loader version, not the NeoForge version. The NeoForge version range is in the `neoforge` dependency entry.
 
-Every capture below was triggered with a real key press in a development client. The resulting file was opened with GDI+ (PNG/JPG/BMP) or its TGA header was parsed, its size was compared with the configured size, and the image was inspected as a downscaled preview for orientation and colour.
+## Production verification — pending
 
-| Target | Client starts | Capture from main menu | Size and pixels | Alternate formats | UI / options | Log |
-| --- | --- | --- | --- | --- | --- | --- |
-| Forge 1.20.1 | PASS | PASS — F9, 3840×2160 PNG, 3.6 MB | PASS | JPG 1708×960 PASS | Window scale 2x, `%world%` → `no_world`, F2 override (no vanilla file), F3 debug overlay hidden by `hideHud`, Cloth screen opened, hideHud toggled to No and saved through **Save & Quit** | No Neoshot errors; the only mixin line is the usual dev-only "refmap could not be read" warning |
-| NeoForge 1.21.1 | PASS | PASS — F9, 3840×2160 PNG, 3.1 MB | PASS | BMP 1280×720 PASS | Cloth Config 15.0.140 loaded; **Mods → Neoshot → Configure** opened and rendered the settings screen | No errors |
-| NeoForge 26.1.2 | PASS | PASS — F9, 3840×2160 PNG, 5.3 MB | PASS | TGA 1920×1080 PASS (32-bit RLE, correct header) | Cloth Config 26.1.170 loaded; invalid size 70000 was clamped to 65535 in the config, then rejected at capture with chat message `Cannot take a 65535x1080 screenshot: the limit on this GPU is 8192 pixels per side.` and no crash | No errors; `pack.mcmeta` warning from the first build was fixed before the final jar |
-| NeoForge 26.3 | PASS (OpenGL fallback) | PASS — F9, 3840×2160 PNG, 3.9 MB | PASS | — | Cloth Config 26.3.172 loaded by the client | No Neoshot errors; OSHI/SystemReport warnings are startup noise |
-| NeoForge 26.4 | PASS (OpenGL fallback) | PASS — F9, 3840×2160 PNG, 2.5 MB | PASS | — | Cloth Config 26.4.162 loaded by the client | No Neoshot errors; Vulkan probe fails on this GPU and the game continues with OpenGL |
-| NeoForge 26.4.1 | PASS (OpenGL fallback) | PASS — the **same** 26.4 jar in `mods/`, 3840×2160 PNG, 4.1 MB | PASS | — | Loaded as a regular mod jar in a NeoForge 26.4.1.8-beta client; main menu reports "NeoForge 26.4.1.8-beta (3 mods)" | No Neoshot errors |
+The `0.1.1` jars have **not** been run in a real launcher or production client yet. Only unit tests and compilation were run for this version. The checks below must be completed on real clients before publishing to Modrinth/CurseForge and recorded here.
 
-### Notes
+`docs/verification.md` from the `0.1.0` cycle only covers development clients; those runs are historical and do not replace the production checks, especially for Forge 1.20.1 (SRG names, reobfuscation and mixin refmap) and for 26.3/26.4 (Vulkan backend).
 
-- Captures came from the main menu (title/onboarding panorama), not from a loaded world. This exercises the full resize, render, grab, restore, filename, chat-message and encoder paths, and the HUD flag was checked with the F3 debug overlay. An in-world HUD screenshot was not part of this run.
-- All four encoders were exercised at least once: PNG and JPG on Forge 1.20.1, BMP on NeoForge 1.21.1, TGA on NeoForge 26.1.2. The encoder code is the same in every module apart from how the image pointer is obtained.
-- The Cloth Config screen was opened and interacted with on Forge 1.20.1 and NeoForge 1.21.1 (the two Cloth API generations used by the legacy modules). On 26.x Cloth Config was loaded by the client but the screen was not clicked through; its builders compile against the exact Cloth version of each target. The no-Cloth fallback screen compiles on every target but was not opened separately in this run.
-- `saveFile=false` / event listeners, fullscreen toggling during the delay, and repeated F9 presses in the same session were not separately exercised; the single-capture guard and event call sites are in the shared capture paths covered above.
-- The 26.4.1 check used the final `dist/neoshot-0.1.0+26.4-neoforge.jar` built against Minecraft 26.4 / NeoForge 26.4.0.34-beta and loaded it unchanged into a NeoForge 26.4.1.8-beta client.
+### Manual checklist per target
 
-## Manual checklist for later releases
+Targets: Forge 1.20.1, NeoForge 1.21.1, NeoForge 26.1.2, NeoForge 26.3, NeoForge 26.4 and NeoForge 26.4.1 (using the `+26.4-neoforge` jar).
 
-1. Start the client with `./gradlew :neoshot-module:runClient` and a clean `run/` directory.
-2. Confirm the main menu appears and `config/neoshot.json` was created with defaults.
-3. Press **F9** once. Wait for the chat message with a clickable file name.
-4. Open the new file in `screenshots/` and confirm it matches the requested size, is correctly oriented, and is not black.
-5. Press F9 twice quickly; only one capture should run.
-6. Set `resolutionMode` to `WINDOW_SCALE` and `windowScale` to 2, restart, capture again and compare with twice the framebuffer size.
-7. Test `format` PNG, JPG, TGA and BMP.
-8. In a world, capture with `hideHud` true and confirm the HUD is absent in the image and visible again in game. Capture with a menu open.
-9. Enable `overrideScreenshotKey`: vanilla F2 produces one Neoshot file and no vanilla `yyyy-MM-dd_HH.mm.ss.png`.
-10. With Cloth Config installed, open **Mods → Neoshot → Configure**, change a value, save, reopen and check `config/neoshot.json`. Remove Cloth Config, start again and confirm the fallback screen shows the config path.
-11. Set an impossible size (above the GPU limit) in `neoshot.json`, capture, and confirm a readable chat error instead of a crash.
-12. Check `run/logs/latest.log` for `ERROR`, `Exception`, mixin failures and OpenGL errors involving Neoshot.
+Use the jars from `dist/` or the GitHub Release `v0.1.1`, not the Gradle `runClient` dev launch, except where a check explicitly needs a test harness.
+
+1. **Launch and load.** Put the jar in a real instance's `mods/` folder (no dev classpath), start the client, confirm the mod is listed with version `0.1.1`, and check `logs/latest.log` for mixin, refmap, missing-dependency and loader errors.
+   - Forge 1.20.1 is the priority: confirm there are no `Mixin` / refmap failures in the production SRG environment.
+2. **Basic capture.** Press F9, wait for the chat message, open the file in `screenshots/`, confirm 3840×2160, correct orientation and colours, and no black frame.
+3. **In-world HUD.** In a world, capture with `hideHud=true`: the HUD must be absent on the image and visible again in game after the capture. Repeat with `hideHud=false`.
+4. **Screenshot-key override.** Enable `overrideScreenshotKey`: F2 must create one Neoshot file and no vanilla `yyyy-MM-dd_HH.mm.ss.png`. Check this on NeoForge 1.21.1 and 26.x as well as Forge.
+5. **Repeated key.** Press F9 several times quickly: exactly one file and one capture event, no exception.
+6. **Cloth and fallback.** With Cloth Config installed open **Mods → Neoshot → Configure**, change a value and save. Remove Cloth Config, restart, open the same button and confirm the fallback screen shows the path to `config/neoshot.json`.
+7. **Formats.** Check JPG, TGA and BMP in addition to PNG (at least one real client per format is enough; all four were exercised in dev clients during the 0.1.0 cycle).
+8. **`disableGuiScaling`.** With a fixed GUI scale (for example 2), compare captures with the option off and on on Forge 1.20.1 and on NeoForge 26.3/26.4: off should let the HUD grow with capture resolution, on should keep it at normal pixel size.
+9. **Fullscreen during delay.** Set `delayFrames` to 120, press F9, then press F11 a few frames later. The capture must be cancelled without a file, the window and GUI must end up correct for the new fullscreen state, and a normal capture afterwards must work.
+10. **Limits.** Set `width = 8192`, `height = 8193`: the capture must be refused with the megapixel message and no crash. Also try a side above the GPU limit (for example 20000) and check the existing per-side message.
+11. **`saveFile=false` and events.** With a small test listener mod (not shipped), confirm that `ScreenshotCapturedEvent` fires with a valid image and `ScreenshotSavedEvent` does not, and that no file is written. With `saveFile=true` both events fire. Confirm that with `saveFile=false` Neoshot still closes the image after the event.
+12. **Server compatibility.** NeoForge builds do not use `displayTest` (NeoForge 1.21.1 and 26.x have no such metadata key; Neoshot registers no network channels, so it should not be required on a server). Confirm: start a dedicated server, join it with Neoshot installed on the client, and join a server without Neoshot. Forge 1.20.1 already declares `displayTest = "IGNORE_ALL_VERSION"`; check that a client with Neoshot can join a server without it.
+13. **Vulkan.** On a machine with a Vulkan 1.2-capable GPU, run NeoForge 26.3, 26.4 and 26.4.1 without forcing OpenGL (the dev laptop only has OpenGL fallback). Repeat basic capture and in-world HUD checks. Until this is done, treat the Vulkan path of the 26.3/26.4 builds as unverified.
+
+### Notes for the person running the checks
+
+- Record the exact loader versions and graphics backend from `latest.log`.
+- Save any failing `latest.log`, screenshot or crash report and open an issue before changing store visibility.
+- `26.1.2` uses `pack_format: 64` in `pack.mcmeta`; that is intentional because 26.1.2 predates the `min_format`/`max_format` metadata fields used by 26.3/26.4.
+- `26.2` is intentionally not a target.
+- The `+26.4-neoforge` jar is compiled against 26.4 and declares `[26.4, 26.5)`; verify the same file on 26.4 and 26.4.1.
+
+## Earlier development-client checks (0.1.0 cycle, historical)
+
+These checks were made in Gradle development clients on 0.1.0 and are the basis for the capture, format and screen code. They do not replace the production checks above.
+
+| Target | Dev-client result |
+| --- | --- |
+| Forge 1.20.1 | 3840×2160 PNG; 1708×960 JPG with 2× window scale; F2 override; HUD hidden via F3 overlay; Cloth screen opened and saved |
+| NeoForge 1.21.1 | 3840×2160 PNG; 1280×720 BMP; Cloth screen opened |
+| NeoForge 26.1.2 | 3840×2160 PNG; 1920×1080 TGA; oversized custom size rejected with a chat message |
+| NeoForge 26.3 | 3840×2160 PNG (OpenGL fallback on the dev laptop; Vulkan not tested) |
+| NeoForge 26.4 | 3840×2160 PNG (OpenGL fallback) |
+| NeoForge 26.4.1 | Same 26.4 jar loaded as a regular mod; 3840×2160 PNG (OpenGL fallback) |

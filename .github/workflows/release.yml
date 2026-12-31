@@ -119,5 +119,3 @@ jobs:
 
             - `neoshot-*+26.4-neoforge.jar` supports both Minecraft 26.4 and 26.4.1. NeoForge builds for 26.4 are still beta.
             - Cloth Config is optional on every version; without it the settings screen shows the path to `config/neoshot.json`.
-
-            Full notes are generated below.

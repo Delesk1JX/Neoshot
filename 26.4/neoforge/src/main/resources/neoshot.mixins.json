@@ -7,7 +7,8 @@
     "GlobalKeyMixin",
     "KeyboardMixin",
     "RenderHookMixin",
-    "WindowMixin"
+    "WindowMixin",
+    "WindowPaddingAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

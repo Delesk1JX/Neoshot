@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "無法儲存截圖：%s",
   "neoshot.message.capture_failed": "無法拍攝截圖：%s",
   "neoshot.message.bad_resolution": "無法拍攝 %sx%s 的截圖：此 GPU 每邊最多支援 %s 像素。",
-  "neoshot.message.busy": "Neoshot 已在拍攝中。"
+  "neoshot.message.too_many_pixels": "截圖 %sx%s 過大：Neoshot 最多允許 %s 百萬像素。"
 }

@@ -12,17 +12,19 @@ final class LegacyCaptureTask {
     final int targetHeight;
     final int originalWidth;
     final int originalHeight;
+    final int originalGuiScale;
     final boolean originalHideGui;
     int framesRendered;
 
     LegacyCaptureTask(NeoshotConfig config, Path targetFile, int targetWidth, int targetHeight,
-                      int originalWidth, int originalHeight, boolean originalHideGui) {
+                      int originalWidth, int originalHeight, int originalGuiScale, boolean originalHideGui) {
         this.config = config;
         this.targetFile = targetFile;
         this.targetWidth = targetWidth;
         this.targetHeight = targetHeight;
         this.originalWidth = originalWidth;
         this.originalHeight = originalHeight;
+        this.originalGuiScale = originalGuiScale;
         this.originalHideGui = originalHideGui;
     }
 

@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "スクリーンショットを保存できませんでした: %s",
   "neoshot.message.capture_failed": "スクリーンショットを撮影できませんでした: %s",
   "neoshot.message.bad_resolution": "%sx%s のスクリーンショットは撮れません: この GPU の上限は一辺 %s ピクセルです。",
-  "neoshot.message.busy": "Neoshot の撮影はすでに実行中です。"
+  "neoshot.message.too_many_pixels": "%sx%s のスクリーンショットは大きすぎます: Neoshot の上限は %s メガピクセルです。"
 }

@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Не удалось сохранить скриншот: %s",
   "neoshot.message.capture_failed": "Не удалось сделать скриншот: %s",
   "neoshot.message.bad_resolution": "Нельзя сделать скриншот %sx%s: предел этой видеокарты — %s пикселей по каждой стороне.",
-  "neoshot.message.busy": "Съёмка Neoshot уже выполняется."
+  "neoshot.message.too_many_pixels": "Скриншот %sx%s слишком большой: Neoshot допускает не более %s мегапикселей."
 }

@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Không thể lưu ảnh chụp: %s",
   "neoshot.message.capture_failed": "Không thể chụp ảnh: %s",
   "neoshot.message.bad_resolution": "Không thể chụp ảnh %sx%s: giới hạn của GPU này là %s pixel mỗi cạnh.",
-  "neoshot.message.busy": "Đang có một lần chụp Neoshot khác."
+  "neoshot.message.too_many_pixels": "Ảnh chụp %sx%s quá lớn: Neoshot cho phép tối đa %s megapixel."
 }

@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Kunde inte spara skärmbilden: %s",
   "neoshot.message.capture_failed": "Kunde inte ta skärmbilden: %s",
   "neoshot.message.bad_resolution": "Kan inte ta en skärmbild på %sx%s: gränsen för detta GPU är %s pixlar per sida.",
-  "neoshot.message.busy": "En Neoshot-tagning pågår redan."
+  "neoshot.message.too_many_pixels": "Skärmbilden %sx%s är för stor: Neoshot tillåter högst %s megapixlar."
 }

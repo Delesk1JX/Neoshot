@@ -29,5 +29,5 @@
   "neoshot.message.save_failed": "Kuvakaappauksen tallentaminen epäonnistui: %s",
   "neoshot.message.capture_failed": "Kuvakaappauksen ottaminen epäonnistui: %s",
   "neoshot.message.bad_resolution": "Kuvakaappausta %sx%s ei voi ottaa: tämän GPU:n raja on %s pikseliä sivua kohti.",
-  "neoshot.message.busy": "Neoshot-kuvaus on jo käynnissä."
+  "neoshot.message.too_many_pixels": "Kuvakaappaus %sx%s on liian suuri: Neoshot sallii enintään %s megapikseliä."
 }

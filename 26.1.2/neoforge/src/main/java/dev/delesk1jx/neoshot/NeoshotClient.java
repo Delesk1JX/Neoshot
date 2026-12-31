@@ -11,9 +11,12 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.IntBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
@@ -135,8 +138,13 @@ public final class NeoshotClient {
             targetHeight = resolved[1];
         } catch (CaptureResolution.InvalidResolutionException exception) {
             LOGGER.warn("Capture request rejected: {}", exception.getMessage());
-            sendMessage(Component.translatable("neoshot.message.bad_resolution",
-                    exception.requestedWidth(), exception.requestedHeight(), exception.limit()).withStyle(ChatFormatting.RED));
+            if (exception.reason() == CaptureResolution.Reason.TOO_MANY_PIXELS) {
+                sendMessage(Component.translatable("neoshot.message.too_many_pixels",
+                        exception.requestedWidth(), exception.requestedHeight(), CaptureResolution.MAX_MEGAPIXELS).withStyle(ChatFormatting.RED));
+            } else {
+                sendMessage(Component.translatable("neoshot.message.bad_resolution",
+                        exception.requestedWidth(), exception.requestedHeight(), exception.limit()).withStyle(ChatFormatting.RED));
+            }
             return;
         }
 
@@ -189,29 +197,60 @@ public final class NeoshotClient {
         if (job == null) {
             return;
         }
+
+        Minecraft minecraft = Minecraft.getInstance();
+        Window window = minecraft.getWindow();
+        int[] physicalSize = physicalFramebuffer(window);
+        boolean known = physicalSize[0] > 0 && physicalSize[1] > 0;
+        if (!known || physicalSize[0] != job.originalFramebufferWidth || physicalSize[1] != job.originalFramebufferHeight) {
+            int restoreWidth = known ? physicalSize[0] : job.originalFramebufferWidth;
+            int restoreHeight = known ? physicalSize[1] : job.originalFramebufferHeight;
+            restore(minecraft, job, restoreWidth, restoreHeight);
+            LOGGER.warn("Capture cancelled because the physical window size changed from {}x{} to {}x{}",
+                    job.originalFramebufferWidth, job.originalFramebufferHeight, restoreWidth, restoreHeight);
+            sendMessage(Component.translatable("neoshot.message.capture_failed", "the window size changed").withStyle(ChatFormatting.RED));
+            return;
+        }
+
         if (!job.frameFinished()) {
             return;
         }
 
-        Minecraft minecraft = Minecraft.getInstance();
         try {
             RenderTarget target = minecraft.getMainRenderTarget();
             Screenshot.takeScreenshot(target, image -> handleImage(job, image));
         } catch (Throwable throwable) {
-            restore(minecraft, job);
+            restore(minecraft, job, job.originalFramebufferWidth, job.originalFramebufferHeight);
             LOGGER.error("Could not grab the Neoshot frame", throwable);
             sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(throwable.getMessage())).withStyle(ChatFormatting.RED));
             return;
         }
 
-        restore(minecraft, job);
+        restore(minecraft, job, job.originalFramebufferWidth, job.originalFramebufferHeight);
     }
 
     private static void restore(Minecraft minecraft, Job job) {
+        restore(minecraft, job, job.originalFramebufferWidth, job.originalFramebufferHeight);
+    }
+
+    private static void restore(Minecraft minecraft, Job job, int width, int height) {
         activeJob = null;
         minecraft.options.hideGui = job.originalHideGui;
         minecraft.resizeGui();
-        minecraft.gameRenderer.resize(job.originalFramebufferWidth, job.originalFramebufferHeight);
+        minecraft.gameRenderer.resize(width, height);
+    }
+
+    /** Queries the real GLFW framebuffer size, ignoring the temporary capture dimensions. */
+    private static int[] physicalFramebuffer(Window window) {
+        try {
+            IntBuffer width = BufferUtils.createIntBuffer(1);
+            IntBuffer height = BufferUtils.createIntBuffer(1);
+            GLFW.glfwGetFramebufferSize(window.handle(), width, height);
+            return new int[]{width.get(0), height.get(0)};
+        } catch (Throwable throwable) {
+            LOGGER.warn("Could not query the physical framebuffer size", throwable);
+            return new int[]{0, 0};
+        }
     }
 
     private static void handleImage(Job job, NativeImage image) {
