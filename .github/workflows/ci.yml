@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: forge-1.20.1
+            mc: 1.20.1
+            loader: forge
+            workdir: .
+            java: 21
+            gradle-args: :common:test :forge-1.20.1:build :forge-1.20.1:distJar
+          - target: neoforge-1.21.1
+            mc: 1.21.1
+            loader: neoforge
+            workdir: .
+            java: 21
+            gradle-args: :common:test :neoforge-1.21.1:build :neoforge-1.21.1:distJar
+          - target: neoforge-26.1.2
+            mc: 26.1.2
+            loader: neoforge
+            workdir: 26.1.2
+            java: 25
+            gradle-args: :neoforge:build :neoforge:distJar
+          - target: neoforge-26.3
+            mc: 26.3
+            loader: neoforge
+            workdir: 26.3
+            java: 25
+            gradle-args: :neoforge:build :neoforge:distJar
+          - target: neoforge-26.4
+            mc: 26.4
+            loader: neoforge
+            workdir: 26.4
+            java: 25
+            gradle-args: :neoforge:build :neoforge:distJar
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17 toolchain for the legacy build
+        if: matrix.java == 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # ForgeGradle 6.0.54 still asks for installertools 1.2.0, which was removed from
+      # maven.minecraftforge.net. Put the API-compatible 1.2.1 fatjar under the old name.
+      - name: Add ForgeGradle installertools shim
+        if: matrix.workdir == '.'
+        run: |
+          dir="$HOME/.gradle/caches/forge_gradle/maven_downloader/net/minecraftforge/installertools/1.2.0"
+          mkdir -p "$dir"
+          curl -fsSL -o "$dir/installertools-1.2.0-fatjar.jar" \
+            "https://maven.minecraftforge.net/net/minecraftforge/installertools/1.2.1/installertools-1.2.1-fatjar.jar"
+          md5sum "$dir/installertools-1.2.0-fatjar.jar" | awk '{print $1}' | tr -d '\n' \
+            > "$dir/installertools-1.2.0-fatjar.jar.md5"
+
+      - name: Build ${{ matrix.target }}
+        working-directory: ${{ matrix.workdir }}
+        run: |
+          chmod +x gradlew
+          ./gradlew ${{ matrix.gradle-args }} --no-daemon --console=plain
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoshot-${{ matrix.mc }}-${{ matrix.loader }}
+          path: dist/neoshot-*+${{ matrix.mc }}-${{ matrix.loader }}.jar
+          if-no-files-found: error

@@ -1,0 +1,23 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = mod_group_id
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+tasks.named('build') {
+    dependsOn subprojects.collect { it.tasks.matching { task -> task.name == 'build' } }
+}
+
+gradle.projectsEvaluated {
+    tasks.register('dist') {
+        group = 'distribution'
+        description = 'Copies the built 1.20.1 and 1.21.1 mod jars into dist/ with release names.'
+        dependsOn subprojects.findAll { it.tasks.findByName('distJar') != null }.collect { it.tasks.named('distJar') }
+    }
+}

@@ -1,0 +1,15 @@
+plugins {
+    id 'base'
+}
+
+tasks.named('build') {
+    dependsOn subprojects.collect { it.tasks.matching { task -> task.name == 'build' } }
+}
+
+gradle.projectsEvaluated {
+    tasks.register('dist') {
+        group = 'distribution'
+        description = 'Copies the built 26.1.2 mod jar into ../dist with its release name.'
+        dependsOn subprojects.findAll { it.tasks.findByName('distJar') != null }.collect { it.tasks.named('distJar') }
+    }
+}

@@ -1,0 +1,34 @@
+package dev.delesk1jx.neoshot.legacy;
+
+import dev.delesk1jx.neoshot.NeoshotConfig;
+
+import java.nio.file.Path;
+
+/** State of a single capture while the game renders at the temporary resolution. */
+final class LegacyCaptureTask {
+    final NeoshotConfig config;
+    final Path targetFile;
+    final int targetWidth;
+    final int targetHeight;
+    final int originalWidth;
+    final int originalHeight;
+    final boolean originalHideGui;
+    int framesRendered;
+
+    LegacyCaptureTask(NeoshotConfig config, Path targetFile, int targetWidth, int targetHeight,
+                      int originalWidth, int originalHeight, boolean originalHideGui) {
+        this.config = config;
+        this.targetFile = targetFile;
+        this.targetWidth = targetWidth;
+        this.targetHeight = targetHeight;
+        this.originalWidth = originalWidth;
+        this.originalHeight = originalHeight;
+        this.originalHideGui = originalHideGui;
+    }
+
+    /** Counts a finished frame and reports whether the image should be grabbed now. */
+    boolean frameFinished() {
+        framesRendered++;
+        return framesRendered >= config.delayFrames;
+    }
+}

@@ -1,0 +1,133 @@
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'org.spongepowered.mixin'
+}
+
+version = "${mod_version}+${mc1201_minecraft_version}-forge"
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+sourceSets {
+    main {
+        java.srcDir rootProject.file('common/src/main/java')
+        java.srcDir rootProject.file('legacy/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: mc1201_minecraft_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', ''
+            property 'forge.logging.console.level', 'info'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            workingDirectory rootProject.file('run/forge-1.20.1/client')
+            args '--mixin.config', 'neoshot.forge.mixins.json'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Shedaniel'
+        url = 'https://maven.shedaniel.me/'
+    }
+    maven {
+        name = 'Sponge'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+        content {
+            includeGroup 'org.spongepowered'
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${mc1201_minecraft_version}-${mc1201_forge_version}"
+
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // Cloth Config is optional at runtime; it is only on the dev classpath so the screen can be tested.
+    compileOnly fg.deobf("me.shedaniel.cloth:cloth-config-forge:${mc1201_cloth_config_version}")
+    runtimeOnly fg.deobf("me.shedaniel.cloth:cloth-config-forge:${mc1201_cloth_config_version}")
+}
+
+mixin {
+    add sourceSets.main, 'neoshot.forge.refmap.json'
+    config 'neoshot.forge.mixins.json'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def replaceProperties = [
+            minecraft_version      : mc1201_minecraft_version,
+            minecraft_version_range: mc1201_minecraft_version_range,
+            forge_loader_range     : mc1201_forge_loader_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            version                : project.version,
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'    : mod_id,
+                'Specification-Vendor'   : mod_authors,
+                'Specification-Version'  : '1',
+                'Implementation-Title'   : project.name,
+                'Implementation-Version' : project.jar.archiveVersion,
+                'Implementation-Vendor'  : mod_authors,
+                'Implementation-URL'     : 'https://github.com/Delesk1JX/Neoshot',
+                'MixinConfigs'           : 'neoshot.forge.mixins.json',
+        ])
+    }
+
+    from(rootProject.file('LICENSE')) {
+        rename { 'LICENSE_neoshot' }
+    }
+}
+
+tasks.register('distJar', Copy) {
+    group = 'distribution'
+    dependsOn 'reobfJar'
+    from(layout.buildDirectory.file("libs/${mod_id}-${project.version}.jar"))
+    into rootProject.file('dist')
+    rename { "${mod_id}-${mod_version}+${mc1201_minecraft_version}-forge.jar" }
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.delesk1jx.neoshot.legacy.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KeyboardMixin",
+    "NativeImageAccessor",
+    "RenderHookMixin",
+    "WindowScaleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

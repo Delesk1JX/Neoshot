@@ -1,0 +1,29 @@
+# Gradle and build output
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Development runs and test worlds
+run/
+runs/
+*.log
+
+# Release jars collected by the dist task
+dist/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+bin/
+out/
+.vscode/
+.eclipse/
+
+# OS
+.DS_Store
+Thumbs.db
