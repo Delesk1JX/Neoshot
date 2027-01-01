@@ -1,6 +1,6 @@
 # Verification
 
-This file records automated checks and the manual checks that must still be completed on a real launcher before the store pages are opened.
+This file records automated checks and the manual checks that must still be completed on a real launcher before the mod is distributed publicly.
 
 ## Automated checks (0.2.0)
 
@@ -29,7 +29,7 @@ NeoForge builds keep `loaderVersion = "[4,)"`, which is the FML loader version, 
 
 ## Production verification — pending
 
-The `0.2.0` jars have **not** been run in a real launcher or production client yet. Only unit tests and compilation were run for this version. The checks below must be completed on real clients before publishing to Modrinth/CurseForge and recorded here.
+The `0.2.0` jars have **not** been run in a real launcher or production client yet. Only unit tests and compilation were run for this version. The checks below must be completed on real clients before public distribution and recorded here.
 
 Earlier development-client runs from the `0.1.0` cycle are historical and do not replace production checks, especially for Forge 1.20.1 (SRG names, reobfuscation and mixin refmap) and for 26.3/26.4 (Vulkan backend).
 
@@ -67,7 +67,7 @@ Use the jars from `dist/` or the GitHub Release `v0.2.0`, not the Gradle `runCli
 ### Notes for the person running the checks
 
 - Record the exact loader versions and graphics backend from `latest.log`.
-- Save any failing `latest.log`, screenshot or crash report and open an issue before changing store visibility.
+- Save any failing `latest.log`, screenshot or crash report and open an issue before changing public availability.
 - `26.1.2` uses `pack_format: 64` in `pack.mcmeta`; that is intentional because 26.1.2 predates the `min_format`/`max_format` metadata fields used by 26.3/26.4.
 - `26.2` is intentionally not a target.
 - The `+26.4-neoforge` jar is compiled against 26.4 and declares `[26.4, 26.5)`; verify the same file on 26.4 and 26.4.1.

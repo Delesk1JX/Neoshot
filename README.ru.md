@@ -49,7 +49,7 @@ Cloth Config необязателен на всех версиях. Провер
 
 1. Установите лоадер для своей версии Minecraft: Forge 47.x для 1.20.1, NeoForge 21.1.x для 1.21.1 или NeoForge 26.x для сборок 26.x.
 2. Положите подходящий `neoshot-...+<mc>-<loader>.jar` в папку `mods/`.
-3. При желании установите [Cloth Config](https://modrinth.com/mod/cloth-config) для экрана настроек в игре.
+3. При желании установите [Cloth Config](https://www.curseforge.com/minecraft/mc-mods/cloth-config) для экрана настроек в игре.
 
 ## Использование
 
