@@ -82,7 +82,8 @@ public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
         int mouseX = graphics.mouseX();
         int mouseY = graphics.mouseY();
         if (tooltip.length > 0 && isMouseInside(mouseX, mouseY, x, y, entryWidth, entryHeight)) {
-            addTooltip(Tooltip.of(new Point(mouseX, mouseY), tooltip));
+            int wrapWidth = getConfigScreen() == null ? 320 : Math.max(80, getConfigScreen().width - 16);
+            addTooltip(Tooltip.of(new Point(mouseX, mouseY), wrapLines(tooltip, wrapWidth)));
         }
     }
 

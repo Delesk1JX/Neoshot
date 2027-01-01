@@ -22,6 +22,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -231,12 +232,12 @@ final class ClothScreens {
         CapturePreview.Result result = CapturePreview.resolve(preview, window.getWidth(), window.getHeight(), maxDimension);
         List<Component> lines = new ArrayList<>();
         if (!result.valid) {
-            Component reason = result.reason == CaptureResolution.Reason.TOO_MANY_PIXELS
+            MutableComponent reason = result.reason == CaptureResolution.Reason.TOO_MANY_PIXELS
                     ? Component.translatable("neoshot.message.too_many_pixels",
                     result.requestedWidth, result.requestedHeight, CaptureResolution.MAX_MEGAPIXELS)
                     : Component.translatable("neoshot.message.bad_resolution",
                     result.requestedWidth, result.requestedHeight, result.limit);
-            lines.add(Component.translatable("neoshot.config.preview.invalid", reason).withStyle(ChatFormatting.RED));
+            lines.add(reason.withStyle(ChatFormatting.RED));
             return lines;
         }
         lines.add(Component.translatable("neoshot.config.preview.resolution",

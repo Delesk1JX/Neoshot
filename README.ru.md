@@ -4,7 +4,7 @@
 
 # Neoshot
 
-<img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%2026.1.2%20%7C%2026.3%20%7C%2026.4-62B47A?style=for-the-badge" alt="Minecraft 1.20.1, 1.21.1, 26.1.2, 26.3 и 26.4"/> <img src="https://img.shields.io/badge/Loaders-Forge%20%C2%B7%20NeoForge-DF8A3A?style=for-the-badge" alt="Forge и NeoForge"/> <a href="https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-2F80ED?style=for-the-badge" alt="Релиз v1.0.0"/></a> <a href="https://www.curseforge.com/minecraft/mc-mods/neoshot"><img src="https://img.shields.io/badge/CurseForge-Neoshot-F16436?style=for-the-badge" alt="CurseForge"/></a> <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
+<img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%2026.1.2%20%7C%2026.3%20%7C%2026.4-62B47A?style=for-the-badge" alt="Minecraft 1.20.1, 1.21.1, 26.1.2, 26.3 и 26.4"/> <img src="https://img.shields.io/badge/Loaders-Forge%20%C2%B7%20NeoForge-DF8A3A?style=for-the-badge" alt="Forge и NeoForge"/> <a href="https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1-2F80ED?style=for-the-badge" alt="Релиз v1.0.1"/></a> <a href="https://www.curseforge.com/minecraft/mc-mods/neoshot"><img src="https://img.shields.io/badge/CurseForge-Neoshot-F16436?style=for-the-badge" alt="CurseForge"/></a> <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
 
 <a href="README.md"><img src="https://img.shields.io/badge/English-98938F?style=for-the-badge" alt="English"/></a> <a href="README.ru.md"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-3F3D42?style=for-the-badge" alt="Русский"/></a>
 
@@ -37,11 +37,11 @@ Neoshot — самостоятельный мод для скриншотов в
 
 | Minecraft | Лоадер | Собрано против | Java | Jar |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | Forge 47.x | Forge 47.4.10 | 17 | `neoshot-1.0.0+1.20.1-forge.jar` |
-| 1.21.1 | NeoForge 21.1.x | NeoForge 21.1.269 | 21 | `neoshot-1.0.0+1.21.1-neoforge.jar` |
-| 26.1.2 | NeoForge 26.1.2.x | NeoForge 26.1.2.130 | 25 | `neoshot-1.0.0+26.1.2-neoforge.jar` |
-| 26.3 | NeoForge 26.3.x | NeoForge 26.3.0.119 | 25 | `neoshot-1.0.0+26.3-neoforge.jar` |
-| 26.4 и 26.4.1 | NeoForge 26.4.x | NeoForge 26.4.0.34-beta | 25 | `neoshot-1.0.0+26.4-neoforge.jar` |
+| 1.20.1 | Forge 47.x | Forge 47.4.10 | 17 | `neoshot-1.0.1+1.20.1-forge.jar` |
+| 1.21.1 | NeoForge 21.1.x | NeoForge 21.1.269 | 21 | `neoshot-1.0.1+1.21.1-neoforge.jar` |
+| 26.1.2 | NeoForge 26.1.2.x | NeoForge 26.1.2.130 | 25 | `neoshot-1.0.1+26.1.2-neoforge.jar` |
+| 26.3 | NeoForge 26.3.x | NeoForge 26.3.0.119 | 25 | `neoshot-1.0.1+26.3-neoforge.jar` |
+| 26.4 и 26.4.1 | NeoForge 26.4.x | NeoForge 26.4.0.34-beta | 25 | `neoshot-1.0.1+26.4-neoforge.jar` |
 
 Jar для 26.4 собран под линию 26.4 и заявляет диапазон `[26.4, 26.5)`, поэтому один файл подходит и для 26.4, и для 26.4.1. Сборки NeoForge для 26.4 пока бета-версии; на страницах загрузки такой jar помечается соответственно. Все сборки клиентские, на сервер их ставить не нужно.
 

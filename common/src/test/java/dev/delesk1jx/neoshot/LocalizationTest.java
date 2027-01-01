@@ -51,6 +51,26 @@ class LocalizationTest {
         }
     }
 
+    @Test
+    void filenameTooltipEscapesLiteralPercents() throws Exception {
+        Path directory = localeDirectory();
+        List<Path> files;
+        try (var stream = Files.list(directory)) {
+            files = stream.filter(path -> path.getFileName().toString().endsWith(".json")).sorted().toList();
+        }
+        for (Path file : files) {
+            String text = read(file).get("neoshot.config.filename.tooltip").getAsString();
+            assertFalse(text.replace("%%", "").contains("%"),
+                    file.getFileName() + " has unescaped percent in filename tooltip: " + text);
+            String displayed = text.replace("%%", "%");
+            for (String placeholder : List.of("%time%", "%date%", "%world%", "%dimension%",
+                    "%biome%", "%player%", "%counter%", "%width%", "%height%", "%format%")) {
+                assertTrue(displayed.contains(placeholder),
+                        file.getFileName() + " missing " + placeholder + " in filename tooltip");
+            }
+        }
+    }
+
     private static Path localeDirectory() throws Exception {
         var url = LocalizationTest.class.getClassLoader().getResource("assets/neoshot/lang/en_us.json");
         assertNotNull(url, "en_us.json not found on the test classpath");

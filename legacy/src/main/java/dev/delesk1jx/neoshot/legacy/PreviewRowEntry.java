@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.FormattedCharSequence;
 
 import java.util.Collections;
 import java.util.List;
@@ -15,7 +16,8 @@ import java.util.function.Supplier;
 
 /** Read-only Cloth Config row that displays live capture estimates. */
 public final class PreviewRowEntry extends AbstractConfigListEntry<Void> {
-    private static final int ROW_HEIGHT = 60;
+    private static final int ROW_HEIGHT = 72;
+    private static final int MAX_LINES = 5;
     private final Supplier<List<Component>> lines;
 
     public PreviewRowEntry(Component fieldName, Supplier<List<Component>> lines) {
@@ -44,12 +46,20 @@ public final class PreviewRowEntry extends AbstractConfigListEntry<Void> {
         super.render(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isHovered, delta);
         Minecraft minecraft = Minecraft.getInstance();
         graphics.drawString(minecraft.font, getFieldName(), x + 6, y + 4, getPreferredTextColor());
-        List<Component> preview = lines.get();
+        int wrapWidth = Math.max(40, entryWidth - 12);
         int lineY = y + 17;
-        for (int i = 0; i < preview.size() && i < 4; i++) {
-            Component line = preview.get(i);
-            graphics.drawString(minecraft.font, line, x + 6, lineY, colorOf(line, getPreferredTextColor()));
-            lineY += 11;
+        int drawn = 0;
+        outer:
+        for (Component line : lines.get()) {
+            int color = colorOf(line, getPreferredTextColor());
+            for (FormattedCharSequence part : minecraft.font.split(line, wrapWidth)) {
+                if (drawn >= MAX_LINES) {
+                    break outer;
+                }
+                graphics.drawString(minecraft.font, part, x + 6, lineY, color);
+                lineY += 11;
+                drawn++;
+            }
         }
     }
 

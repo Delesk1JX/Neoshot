@@ -4,6 +4,18 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [1.0.1] - 2027-01-01
+
+### Fixed
+
+- Literal percent signs in the filename-pattern tooltip are now escaped (`%%`) in all 19 languages, so placeholder names render reliably as `%time%`, `%dimension%` and so on instead of being treated as format specifiers.
+- The settings-screen capture preview now wraps long lines inside its row and uses a taller row; validation errors show the concrete message in red without the redundant "Capture size is unavailable" prefix.
+- Tooltips on custom settings rows (resolution source, aspect ratio) now wrap to the screen width instead of being clipped at the right edge.
+
+### Changed
+
+- Added a localization regression test for the escaped percent placeholders; 48 common tests pass.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
@@ -113,6 +125,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[1.0.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.0
 [0.3.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.3.0
 [0.2.4]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.4
