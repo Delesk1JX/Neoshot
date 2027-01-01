@@ -203,7 +203,8 @@ final class ClothScreens {
     }
 
     private static Component filenameTooltip() {
-        return Component.literal(Language.getInstance().getOrDefault("neoshot.config.filename.tooltip"));
+        String localized = Language.getInstance().getOrDefault("neoshot.config.filename.tooltip");
+        return Component.literal(FilenameTooltip.restorePlaceholders(localized));
     }
 
     private static List<Component> buildPreview(NeoshotConfig draft, StringListEntry filenameEntry,

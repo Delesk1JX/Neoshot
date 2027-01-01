@@ -8,7 +8,8 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
 ### Fixed
 
-- The filename-pattern tooltip is now built from the raw translation string with `Component.literal(...)` instead of `Component.translatable(...)`, so literal placeholders such as `%dimension%` bypass Minecraft's translation format parser entirely and are rendered exactly as written, including the letter `d`.
+- The filename-pattern tooltip is now built from the raw translation string with `Component.literal(...)` instead of `Component.translatable(...)`, so literal placeholders bypass Minecraft's translation format parser entirely.
+- Restored the `%date%`, `%dimension%` and `%format%` placeholders after Forge/NeoForge's language loader rewrites unsupported `%d`/`%f` specifiers to `%s` (`%sate%`, `%simension%`, `%sormat%`), so the tooltip shows the correct placeholder names on every loader version.
 
 ## [1.0.1] - 2027-01-01
 

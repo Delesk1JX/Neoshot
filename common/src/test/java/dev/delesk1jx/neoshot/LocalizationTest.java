@@ -67,7 +67,12 @@ class LocalizationTest {
                 assertTrue(text.contains(placeholder),
                         file.getFileName() + " missing " + placeholder + " in filename tooltip");
             }
+            String rewritten = Pattern.compile("%(\\d+\\$)?[\\d.]*[df]").matcher(text)
+                    .replaceAll(match -> match.group(1) == null ? "%s" : "%" + match.group(1) + "s");
+            assertEquals(text, FilenameTooltip.restorePlaceholders(rewritten),
+                    file.getFileName() + " tooltip restoration mismatch");
         }
+        assertEquals("", FilenameTooltip.restorePlaceholders(null));
     }
 
     private static Path localeDirectory() throws Exception {

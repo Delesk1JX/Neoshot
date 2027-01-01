@@ -5,6 +5,7 @@ import dev.delesk1jx.neoshot.AspectRatios;
 import dev.delesk1jx.neoshot.CapturePreview;
 import dev.delesk1jx.neoshot.CaptureResolution;
 import dev.delesk1jx.neoshot.FileFormat;
+import dev.delesk1jx.neoshot.FilenameTooltip;
 import dev.delesk1jx.neoshot.NeoshotConfig;
 import dev.delesk1jx.neoshot.ResolutionMode;
 import dev.delesk1jx.neoshot.legacy.ButtonRowEntry;
@@ -214,7 +215,8 @@ final class ClothScreens {
     }
 
     private static Component filenameTooltip() {
-        return Component.literal(Language.getInstance().getOrDefault("neoshot.config.filename.tooltip"));
+        String localized = Language.getInstance().getOrDefault("neoshot.config.filename.tooltip");
+        return Component.literal(FilenameTooltip.restorePlaceholders(localized));
     }
 
     private static List<Component> buildPreview(NeoshotConfig draft, StringListEntry filenameEntry,
