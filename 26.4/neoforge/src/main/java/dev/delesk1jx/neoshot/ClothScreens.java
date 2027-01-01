@@ -65,7 +65,8 @@ final class ClothScreens {
             modeButton[0].setMessage(modeLabel(draft.resolutionMode));
         });
         category.addEntry(new ButtonRowEntry(Component.translatable("neoshot.config.resolution_mode"), modeButton[0])
-                .setEditedSupplier(() -> modeEdited[0]));
+                .setEditedSupplier(() -> modeEdited[0])
+                .setTooltip(Component.translatable("neoshot.config.resolution_mode.tooltip")));
 
         int maxDimension = NeoshotClient.maxDimension();
 

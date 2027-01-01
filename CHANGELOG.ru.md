@@ -3,6 +3,12 @@
 Здесь описаны заметные изменения Neoshot. Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии следуют [семантическому версионированию](https://semver.org/lang/ru/).
 Английская версия — в [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.2] — 2027-01-01
+
+### Исправлено
+
+- Возвращена всплывающая подсказка при наведении на строку выбора источника разрешения в Cloth Config (`neoshot.config.resolution_mode.tooltip`). `ButtonRowEntry` теперь поддерживает публичный API тултипов Cloth Config и показывает пояснение при наведении на строку — без рефлексии и без возврата к enum-селектору.
+
 ## [0.2.1] — 2027-01-01
 
 ### Исправлено
@@ -67,6 +73,7 @@
 - Первый выпуск для Forge 1.20.1 и NeoForge 1.21.1, 26.1.2, 26.3 и 26.4/26.4.1.
 - Свой размер снимка, множитель размера окна, форматы PNG/JPG/TGA/BMP, задержка в кадрах, скрытие HUD, управление масштабом GUI, шаблоны имён файлов, переназначаемая клавиша съёмки, замена обычной клавиши скриншота, необязательный экран Cloth Config, API событий и 19 языков.
 
+[0.2.2]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.2
 [0.2.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.0
 [0.1.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.1

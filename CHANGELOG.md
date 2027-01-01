@@ -4,6 +4,12 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [0.2.2] - 2027-01-01
+
+### Fixed
+
+- Restored the hover tooltip for the resolution source row in Cloth Config (`neoshot.config.resolution_mode.tooltip`). `ButtonRowEntry` now supports Cloth Config's public tooltip API and shows the explanation when the row is hovered, without reflection or reverting to the enum selector.
+
 ## [0.2.1] - 2027-01-01
 
 ### Fixed
@@ -68,6 +74,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[0.2.2]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.2
 [0.2.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.0
 [0.1.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.1

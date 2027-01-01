@@ -1,6 +1,8 @@
 package dev.delesk1jx.neoshot.legacy;
 
 import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
+import me.shedaniel.clothconfig2.api.Tooltip;
+import me.shedaniel.math.Point;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -20,6 +22,7 @@ public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
 
     private final List<Button> buttons;
     private BooleanSupplier editedSupplier = () -> false;
+    private Component[] tooltip = new Component[0];
 
     public ButtonRowEntry(Component fieldName, Button... buttons) {
         super(fieldName, false);
@@ -34,6 +37,11 @@ public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
 
     public ButtonRowEntry setEditedSupplier(BooleanSupplier editedSupplier) {
         this.editedSupplier = editedSupplier;
+        return this;
+    }
+
+    public ButtonRowEntry setTooltip(Component... tooltip) {
+        this.tooltip = tooltip == null ? new Component[0] : tooltip;
         return this;
     }
 
@@ -70,6 +78,9 @@ public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
             button.setY(buttonY);
             button.render(graphics, mouseX, mouseY, delta);
             buttonX += button.getWidth() + GAP;
+        }
+        if (tooltip.length > 0 && isMouseInside(mouseX, mouseY, x, y, entryWidth, entryHeight)) {
+            addTooltip(Tooltip.of(new Point(mouseX, mouseY), tooltip));
         }
     }
 
