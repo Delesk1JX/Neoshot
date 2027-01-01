@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Ekraanipildid",
   "neoshot.config.filename": "Failinime mall",
-  "neoshot.config.filename.tooltip": "%%time%% lisab kuupäeva ja kellaaja, %%date%% kuupäeva, %%world%% maailma või serveri nime, %%dimension%% mõõtme, %%biome%% bioomi, %%player%% mängija nime, %%counter%% seansi pildinumbri, %%width%% ja %%height%% pildi suuruse ning %%format%% failivormingu.",
+  "neoshot.config.filename.tooltip": "%time% lisab kuupäeva ja kellaaja, %date% kuupäeva, %world% maailma või serveri nime, %dimension% mõõtme, %biome% bioomi, %player% mängija nime, %counter% seansi pildinumbri, %width% ja %height% pildi suuruse ning %format% failivormingu.",
   "neoshot.config.override": "Kasuta Neoshoti tavalise ekraanipildi klahvi jaoks",
   "neoshot.config.hide_hud": "Peida HUD piltidel",
   "neoshot.config.hide_hud.tooltip": "HUD peidetakse pildistamise ajaks ja taastatakse pärast.",

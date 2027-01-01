@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Знімки екрана",
   "neoshot.config.filename": "Шаблон назви файлу",
-  "neoshot.config.filename.tooltip": "%%time%% додає дату й час, %%date%% — дату, %%world%% — назву світу або сервера, %%dimension%% — вимір, %%biome%% — біом, %%player%% — ім’я гравця, %%counter%% — номер знімка за сесію, %%width%% і %%height%% — розмір знімка, %%format%% — формат файлу.",
+  "neoshot.config.filename.tooltip": "%time% додає дату й час, %date% — дату, %world% — назву світу або сервера, %dimension% — вимір, %biome% — біом, %player% — ім’я гравця, %counter% — номер знімка за сесію, %width% і %height% — розмір знімка, %format% — формат файлу.",
   "neoshot.config.override": "Використовувати Neoshot для звичайної клавіші знімка",
   "neoshot.config.hide_hud": "Ховати HUD на знімках",
   "neoshot.config.hide_hud.tooltip": "HUD ховається на час зйомки, а потім повертається.",

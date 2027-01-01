@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Скриншоты",
   "neoshot.config.filename": "Шаблон имени файла",
-  "neoshot.config.filename.tooltip": "%%time%% добавляет дату и время, %%date%% — дату, %%world%% — название мира или сервера, %%dimension%% — измерение, %%biome%% — биом, %%player%% — имя игрока, %%counter%% — номер снимка за сессию, %%width%% и %%height%% — размер снимка, %%format%% — формат файла.",
+  "neoshot.config.filename.tooltip": "%time% добавляет дату и время, %date% — дату, %world% — название мира или сервера, %dimension% — измерение, %biome% — биом, %player% — имя игрока, %counter% — номер снимка за сессию, %width% и %height% — размер снимка, %format% — формат файла.",
   "neoshot.config.override": "Использовать Neoshot для обычной клавиши скриншота",
   "neoshot.config.hide_hud": "Скрывать HUD на снимках",
   "neoshot.config.hide_hud.tooltip": "HUD скрывается на время съёмки и возвращается после неё.",

@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Screenshots",
   "neoshot.config.filename": "Filename pattern",
-  "neoshot.config.filename.tooltip": "%%time%% adds the date and time, %%date%% the date, %%world%% the world or server name, %%dimension%% the dimension, %%biome%% the biome, %%player%% the player name, %%counter%% the session capture number, %%width%% and %%height%% the capture size, and %%format%% the file format.",
+  "neoshot.config.filename.tooltip": "%time% adds the date and time, %date% the date, %world% the world or server name, %dimension% the dimension, %biome% the biome, %player% the player name, %counter% the session capture number, %width% and %height% the capture size, and %format% the file format.",
   "neoshot.config.override": "Use Neoshot for the vanilla screenshot key",
   "neoshot.config.hide_hud": "Hide the HUD in captures",
   "neoshot.config.hide_hud.tooltip": "The HUD is hidden while the capture is taken and restored afterwards.",

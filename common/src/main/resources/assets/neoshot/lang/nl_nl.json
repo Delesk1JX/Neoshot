@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Schermafbeeldingen",
   "neoshot.config.filename": "Bestandsnaampatroon",
-  "neoshot.config.filename.tooltip": "%%time%% voegt datum en tijd toe, %%date%% de datum, %%world%% de naam van de wereld of server, %%dimension%% de dimensie, %%biome%% het bioom, %%player%% de spelersnaam, %%counter%% het opnamenummer van de sessie, %%width%% en %%height%% de opnamegrootte en %%format%% het bestandsformaat.",
+  "neoshot.config.filename.tooltip": "%time% voegt datum en tijd toe, %date% de datum, %world% de naam van de wereld of server, %dimension% de dimensie, %biome% het bioom, %player% de spelersnaam, %counter% het opnamenummer van de sessie, %width% en %height% de opnamegrootte en %format% het bestandsformaat.",
   "neoshot.config.override": "Neoshot gebruiken voor de normale screenshottoets",
   "neoshot.config.hide_hud": "HUD verbergen op opnamen",
   "neoshot.config.hide_hud.tooltip": "De HUD wordt tijdens de opname verborgen en daarna hersteld.",

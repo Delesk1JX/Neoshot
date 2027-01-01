@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Kuvakaappaukset",
   "neoshot.config.filename": "Tiedostonimimalli",
-  "neoshot.config.filename.tooltip": "%%time%% lisää päivämäärän ja kellonajan, %%date%% päivämäärän, %%world%% maailman tai palvelimen nimen, %%dimension%% ulottuvuuden, %%biome%% biomin, %%player%% pelaajan nimen, %%counter%% istunnon kuvanumeron, %%width%% ja %%height%% kuvan koon ja %%format%% tiedostomuodon.",
+  "neoshot.config.filename.tooltip": "%time% lisää päivämäärän ja kellonajan, %date% päivämäärän, %world% maailman tai palvelimen nimen, %dimension% ulottuvuuden, %biome% biomin, %player% pelaajan nimen, %counter% istunnon kuvanumeron, %width% ja %height% kuvan koon ja %format% tiedostomuodon.",
   "neoshot.config.override": "Käytä Neoshotia tavallisella kuvakaappausnäppäimellä",
   "neoshot.config.hide_hud": "Piilota HUD kuvakaappauksissa",
   "neoshot.config.hide_hud.tooltip": "HUD piilotetaan kuvauksen ajaksi ja palautetaan sen jälkeen.",

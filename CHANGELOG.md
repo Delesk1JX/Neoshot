@@ -4,6 +4,12 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [1.0.2] - 2027-01-01
+
+### Fixed
+
+- The filename-pattern tooltip is now built from the raw translation string with `Component.literal(...)` instead of `Component.translatable(...)`, so literal placeholders such as `%dimension%` bypass Minecraft's translation format parser entirely and are rendered exactly as written, including the letter `d`.
+
 ## [1.0.1] - 2027-01-01
 
 ### Fixed
@@ -125,6 +131,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[1.0.2]: https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.0
 [0.3.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.3.0

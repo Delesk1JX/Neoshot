@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "截图",
   "neoshot.config.filename": "文件名格式",
-  "neoshot.config.filename.tooltip": "%%time%% 替换为日期和时间，%%date%% 替换为日期，%%world%% 替换为世界或服务器名称，%%dimension%% 替换为维度，%%biome%% 替换为生物群系，%%player%% 替换为玩家名称，%%counter%% 替换为本次会话的截图编号，%%width%% 和 %%height%% 替换为截图尺寸，%%format%% 替换为文件格式。",
+  "neoshot.config.filename.tooltip": "%time% 替换为日期和时间，%date% 替换为日期，%world% 替换为世界或服务器名称，%dimension% 替换为维度，%biome% 替换为生物群系，%player% 替换为玩家名称，%counter% 替换为本次会话的截图编号，%width% 和 %height% 替换为截图尺寸，%format% 替换为文件格式。",
   "neoshot.config.override": "使用 Neoshot 处理原版截图按键",
   "neoshot.config.hide_hud": "截图时隐藏 HUD",
   "neoshot.config.hide_hud.tooltip": "拍摄期间隐藏 HUD，完成后恢复。",

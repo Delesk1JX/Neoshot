@@ -2,18 +2,18 @@
 
 This file records automated checks and manual checks made on real launchers.
 
-## Automated checks (1.0.1)
+## Automated checks (1.0.2)
 
 | Check | Result |
 | --- | --- |
-| `:common:test` — 48 tests: config round-trip, clamping, migration of old configs (including `aspectRatio` and `showSaveIndicator`), write-failure handling and unique broken backups; filename placeholders including `%date%`, `%dimension%`, `%biome%`, `%player%` and `%counter%`, Unicode/UTF-8 limits and Windows reserved names; concurrent atomic name reservation; countdown stepping at low FPS and capped gaps; capture queue limits, cleanup and shutdown; atomic image file writing and temp cleanup; legacy ABGR to ARGB conversion and image wrapping; resolution presets, per-side GPU limit and 64-megapixel total limit; aspect-ratio linking (including 4:3 at 3840×2880 and 2160×2880, window ratio and clamping); capture preview estimates and invalid-size reasons; locale key and placeholder consistency plus escaped literal percents in the filename tooltip across all 19 files | PASS |
+| `:common:test` — 48 tests: config round-trip, clamping, migration of old configs (including `aspectRatio` and `showSaveIndicator`), write-failure handling and unique broken backups; filename placeholders including `%date%`, `%dimension%`, `%biome%`, `%player%` and `%counter%`, Unicode/UTF-8 limits and Windows reserved names; concurrent atomic name reservation; countdown stepping at low FPS and capped gaps; capture queue limits, cleanup and shutdown; atomic image file writing and temp cleanup; legacy ABGR to ARGB conversion and image wrapping; resolution presets, per-side GPU limit and 64-megapixel total limit; aspect-ratio linking (including 4:3 at 3840×2880 and 2160×2880, window ratio and clamping); capture preview estimates and invalid-size reasons; locale key and placeholder consistency plus literal percent placeholders in the filename tooltip across all 19 files | PASS |
 | `forge-1.20.1:build` + `distJar` | PASS |
 | `neoforge-1.21.1:build` + `distJar` | PASS |
 | `26.1.2:neoforge:build` + `distJar` | PASS |
 | `26.3:neoforge:build` + `distJar` | PASS |
 | `26.4:neoforge:build` + `distJar` | PASS |
-| Jar contents: mod version `1.0.1`, loader metadata and version ranges, mixin configs including `MainMixin`, Forge refmap, icon, 19 valid language files with 68 keys, new aspect-ratio/preview/helper classes, clipboard/queue/storage classes, licence; no Cloth Config classes bundled | PASS |
-| Local `dist/` contents after build: five `neoshot-1.0.1+...` jars only | PASS |
+| Jar contents: mod version `1.0.2`, loader metadata and version ranges, mixin configs including `MainMixin`, Forge refmap, icon, 19 valid language files with 68 keys, new aspect-ratio/preview/helper classes, clipboard/queue/storage classes, licence; no Cloth Config classes bundled | PASS |
+| Local `dist/` contents after build: five `neoshot-1.0.2+...` jars only | PASS |
 
 Version ranges inside the built jars:
 
@@ -33,17 +33,17 @@ NeoForge builds keep `loaderVersion = "[4,)"`, which is the FML loader version, 
 
 - Recorded 2027-01-01: the user manually confirmed that the mod works on other Minecraft versions and that clipboard copying works normally in a real client.
 
-### Remaining checks for 1.0.1
+### Remaining checks for 1.0.2
 
-The `1.0.1` jars have passed unit tests, compilation and jar metadata checks. The checklist below has not been repeated on every target for `1.0.1`; complete it on the release jars (`dist/` or GitHub Release `v1.0.1`) before publishing 1.0.1 on CurseForge and record results here. Earlier development-client runs from the `0.1.0` cycle are historical and do not replace production checks, especially for Forge 1.20.1 (SRG names, reobfuscation and mixin refmap) and for 26.3/26.4 (Vulkan backend).
+The `1.0.2` jars have passed unit tests, compilation and jar metadata checks. The checklist below has not been repeated on every target for `1.0.2`; complete it on the release jars (`dist/` or GitHub Release `v1.0.2`) before publishing 1.0.2 on CurseForge and record results here. Earlier development-client runs from the `0.1.0` cycle are historical and do not replace production checks, especially for Forge 1.20.1 (SRG names, reobfuscation and mixin refmap) and for 26.3/26.4 (Vulkan backend).
 
 ### Manual checklist per target
 
 Targets: Forge 1.20.1, NeoForge 1.21.1, NeoForge 26.1.2, NeoForge 26.3, NeoForge 26.4 and NeoForge 26.4.1 (using the `+26.4-neoforge` jar).
 
-Use the jars from `dist/` or the GitHub Release `v1.0.1`, not the Gradle `runClient` dev launch, except where a check explicitly needs a test harness.
+Use the jars from `dist/` or the GitHub Release `v1.0.2`, not the Gradle `runClient` dev launch, except where a check explicitly needs a test harness.
 
-1. **Launch and load.** Put the jar in a real instance's `mods/` folder (no dev classpath), start the client, confirm the mod is listed as version `1.0.1` with the icon, and check `logs/latest.log` for mixin, refmap, missing-dependency and loader errors.
+1. **Launch and load.** Put the jar in a real instance's `mods/` folder (no dev classpath), start the client, confirm the mod is listed as version `1.0.2` with the icon, and check `logs/latest.log` for mixin, refmap, missing-dependency and loader errors.
    - Forge 1.20.1 is the priority: confirm there are no `Mixin` / refmap failures in the production SRG environment.
 2. **Basic capture and clipboard.** Press F9, wait for the chat message, open the file in `screenshots/`, confirm 3840×2160, correct orientation and colours, and no black frame. Paste the clipboard into Discord, Telegram and an image editor; it must paste as an image (PNG copy), not as a file path.
    - Test on each OS available: Windows and Linux use the AWT system clipboard, macOS uses `osascript` because of `-XstartOnFirstThread`.
@@ -61,7 +61,7 @@ Use the jars from `dist/` or the GitHub Release `v1.0.1`, not the Gradle `runCli
 10. **Resolution mode and presets.** In Cloth Config click `4K`, `8K` and `Ultrawide`: width and height fields must fill with 3840×2160, 7680×4320 and 3440×1440, the resolution source button must switch to **Custom size**, and saving must write `resolutionMode: "CUSTOM"` with those dimensions. Then click the resolution source button itself to cycle through all five modes and save; each mode must persist. Check direct config values `UHD_4K`, `UHD_8K`, `ULTRAWIDE`: captures must use the fixed sizes regardless of width/height fields. Repeat on each Cloth Config generation: Forge 1.20.1, NeoForge 1.21.1, 26.1.2, 26.3 and 26.4.
 11. **Open screenshots folder.** Check the **Open folder** button in the Cloth Config screen, the fallback screen without Cloth Config, and the `/neoshot folder` command on Windows (and Linux/macOS if available). If the `screenshots/` folder is absent, it must be created and opened.
 12. **Client commands.** In chat and in multiplayer, check `/neoshot` help, Tab completion for `capture` and `folder`, `/neoshot capture` starting a capture, and `/neoshot capture` canceling a countdown. With `countdownSeconds=0` in the config, `/neoshot capture 3` must show a 3-second countdown without changing `neoshot.json`; with `countdownSeconds=10`, `/neoshot capture 0` must capture immediately. `/neoshot capture 31` and `/neoshot capture -1` must be rejected as invalid arguments. Commands must work without operator permissions and must not send anything to the server. When capture preparation fails (for example the screenshot folder cannot be created), `/neoshot capture` must fail rather than report success.
-13. **Cloth, fallback and config migration.** With Cloth Config installed open **Mods → Neoshot → Configure**, change the new settings and save. Take a `0.1.1` or `0.3.0` `neoshot.json` without the new fields: `1.0.1` must keep old values and use defaults `copyToClipboard=true`, `countdownSeconds=0`, `jpegQuality=90`, `showSaveIndicator=true`, `aspectRatio="OFF"`. Remove Cloth Config, restart, open the same button and confirm the fallback screen shows the path to `config/neoshot.json` and the Open folder button.
+13. **Cloth, fallback and config migration.** With Cloth Config installed open **Mods → Neoshot → Configure**, change the new settings and save. Take a `0.1.1` or `0.3.0` `neoshot.json` without the new fields: `1.0.2` must keep old values and use defaults `copyToClipboard=true`, `countdownSeconds=0`, `jpegQuality=90`, `showSaveIndicator=true`, `aspectRatio="OFF"`. Remove Cloth Config, restart, open the same button and confirm the fallback screen shows the path to `config/neoshot.json` and the Open folder button.
 14. **Unwritable configuration.** Make `config/neoshot.json` read-only (or otherwise prevent writing): starting the game must keep the original file, load its values, and log a warning instead of renaming it to `.broken`.
 15. **Shutdown during saving.** Take a large capture (8K or larger) and immediately close Minecraft: allow up to 10 seconds; the file should be complete, not truncated. If a queued capture cannot be saved, it must be removed rather than left as an empty file.
 16. **`disableGuiScaling`.** With a fixed GUI scale (for example 2), compare captures with the option off and on on Forge 1.20.1 and on NeoForge 26.3/26.4: off should let the HUD grow with capture resolution, on should keep it at normal pixel size. Also check GUI Scale = Auto on 1.20.1/1.21.1 with the option on.
@@ -85,8 +85,9 @@ Use the jars from `dist/` or the GitHub Release `v1.0.1`, not the Gradle `runCli
 - The `+26.4-neoforge` jar is compiled against 26.4 and declares `[26.4, 26.5)`; verify the same file on 26.4 and 26.4.1.
 - The Cloth Config preview, aspect-ratio, preset and resolution-mode rows use custom Cloth entries; verify them on every Cloth generation listed in item 10 before release.
 
-## Earlier automated checks (1.0.0, 0.3.0, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.1)
+## Earlier automated checks (1.0.1, 1.0.0, 0.3.0, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.1)
 
+- `1.0.1`: 48 common tests passed; all five builds and jar metadata checks passed.
 - `1.0.0`: 47 common tests passed; all five builds and jar metadata checks passed.
 - `0.3.0`: 39 common tests passed; all five builds and jar metadata checks passed.
 - `0.2.4`: 39 common tests passed; all five builds and jar metadata checks passed.

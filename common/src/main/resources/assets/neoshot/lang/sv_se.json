@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Skärmbilder",
   "neoshot.config.filename": "Mönster för filnamn",
-  "neoshot.config.filename.tooltip": "%%time%% lägger till datum och tid, %%date%% datumet, %%world%% namnet på världen eller servern, %%dimension%% dimensionen, %%biome%% bion, %%player%% spelarnamnet, %%counter%% sessionens bildnummer, %%width%% och %%height%% bildens storlek och %%format%% filformatet.",
+  "neoshot.config.filename.tooltip": "%time% lägger till datum och tid, %date% datumet, %world% namnet på världen eller servern, %dimension% dimensionen, %biome% bion, %player% spelarnamnet, %counter% sessionens bildnummer, %width% och %height% bildens storlek och %format% filformatet.",
   "neoshot.config.override": "Använd Neoshot för den vanliga skärmbildsknappen",
   "neoshot.config.hide_hud": "Dölj HUD:en i tagningar",
   "neoshot.config.hide_hud.tooltip": "HUD:en döljs under tagningen och återställs efteråt.",

@@ -119,7 +119,7 @@ jobs:
 
             - Copy captures to the clipboard as PNG (on by default), configurable JPEG quality, capture countdown, 4K/8K/Ultrawide presets, `/neoshot capture [seconds]` and `/neoshot folder`, and an Open folder button.
             - Live capture preview in the settings screen, aspect-ratio lock for custom sizes (including 4:3), new filename placeholders `%date%`, `%dimension%`, `%biome%`, `%player%` and `%counter%`, and a configurable save indicator.
-            - Fixed literal percent signs in the filename tooltip, wrapped long settings preview lines, and wrapped tooltips on custom settings rows.
+            - Settings fixes: the filename-pattern tooltip renders placeholders literally (including `%dimension%`), long preview lines wrap inside the preview row, and tooltips on custom settings rows wrap to the screen width.
             - `neoshot-*+26.4-neoforge.jar` supports both Minecraft 26.4 and 26.4.1. NeoForge builds for 26.4 are still beta.
             - Cloth Config is optional on every version; without it the settings screen shows the path to `config/neoshot.json` and an Open folder button.
             - Full notes for every release are in [CHANGELOG.md](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.md) ([по-русски](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.ru.md)).

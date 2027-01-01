@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Tangkapan skrin",
   "neoshot.config.filename": "Corak nama fail",
-  "neoshot.config.filename.tooltip": "%%time%% menambah tarikh dan masa, %%date%% tarikh, %%world%% nama dunia atau pelayan, %%dimension%% dimensi, %%biome%% biom, %%player%% nama pemain, %%counter%% nombor tangkapan sesi, %%width%% dan %%height%% saiz tangkapan, dan %%format%% format fail.",
+  "neoshot.config.filename.tooltip": "%time% menambah tarikh dan masa, %date% tarikh, %world% nama dunia atau pelayan, %dimension% dimensi, %biome% biom, %player% nama pemain, %counter% nombor tangkapan sesi, %width% dan %height% saiz tangkapan, dan %format% format fail.",
   "neoshot.config.override": "Guna Neoshot untuk kekunci tangkapan skrin biasa",
   "neoshot.config.hide_hud": "Sembunyikan HUD dalam tangkapan",
   "neoshot.config.hide_hud.tooltip": "HUD disembunyikan semasa tangkapan dan dipulihkan selepas itu.",

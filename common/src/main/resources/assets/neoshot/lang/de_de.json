@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Bildschirmfotos",
   "neoshot.config.filename": "Dateinamensmuster",
-  "neoshot.config.filename.tooltip": "%%time%% fügt Datum und Uhrzeit ein, %%date%% das Datum, %%world%% den Welt- oder Servernamen, %%dimension%% die Dimension, %%biome%% das Biom, %%player%% den Spielernamen, %%counter%% die Aufnahmenummer der Sitzung, %%width%% und %%height%% die Aufnahmegröße und %%format%% das Dateiformat.",
+  "neoshot.config.filename.tooltip": "%time% fügt Datum und Uhrzeit ein, %date% das Datum, %world% den Welt- oder Servernamen, %dimension% die Dimension, %biome% das Biom, %player% den Spielernamen, %counter% die Aufnahmenummer der Sitzung, %width% und %height% die Aufnahmegröße und %format% das Dateiformat.",
   "neoshot.config.override": "Neoshot für die normale Screenshot-Taste verwenden",
   "neoshot.config.hide_hud": "HUD auf Aufnahmen ausblenden",
   "neoshot.config.hide_hud.tooltip": "Das HUD wird während der Aufnahme ausgeblendet und danach wiederhergestellt.",

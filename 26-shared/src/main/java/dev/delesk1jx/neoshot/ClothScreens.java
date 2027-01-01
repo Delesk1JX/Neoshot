@@ -12,6 +12,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.locale.Language;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,7 @@ final class ClothScreens {
 
         StringListEntry filenameEntry = entries.startStrField(Component.translatable("neoshot.config.filename"), draft.filenamePattern)
                 .setDefaultValue(NeoshotConfig.DEFAULT_FILENAME_PATTERN)
-                .setTooltip(Component.translatable("neoshot.config.filename.tooltip"))
+                .setTooltip(filenameTooltip())
                 .setSaveConsumer(value -> draft.filenamePattern = value)
                 .build();
 
@@ -199,6 +200,10 @@ final class ClothScreens {
                         NeoshotClient::openScreenshotsFolder)));
 
         return builder.build();
+    }
+
+    private static Component filenameTooltip() {
+        return Component.literal(Language.getInstance().getOrDefault("neoshot.config.filename.tooltip"));
     }
 
     private static List<Component> buildPreview(NeoshotConfig draft, StringListEntry filenameEntry,
