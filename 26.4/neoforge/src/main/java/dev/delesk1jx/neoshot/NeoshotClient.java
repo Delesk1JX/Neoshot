@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.delesk1jx.neoshot.mixin.WindowPaddingAccessor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
@@ -137,6 +138,11 @@ public final class NeoshotClient {
      * @return true when the request was accepted, a countdown was cancelled, or a capture started
      */
     public static boolean requestCapture(boolean reportBusy) {
+        return requestCapture(reportBusy, null);
+    }
+
+    /** Optional countdown override is used only for this request and does not change the saved config. */
+    public static boolean requestCapture(boolean reportBusy, Integer countdownOverride) {
         if (activeJob != null) {
             if (reportBusy) {
                 sendMessage(Component.translatable("neoshot.command.busy").withStyle(ChatFormatting.RED));
@@ -151,6 +157,10 @@ public final class NeoshotClient {
         Minecraft minecraft = Minecraft.getInstance();
         Window window = minecraft.getWindow();
         NeoshotConfig snapshot = config.copy();
+        if (countdownOverride != null) {
+            snapshot.countdownSeconds = NeoshotConfig.clamp(countdownOverride,
+                    NeoshotConfig.MIN_COUNTDOWN_SECONDS, NeoshotConfig.MAX_COUNTDOWN_SECONDS);
+        }
         int[] resolved = resolveOrReport(snapshot, window);
         if (resolved == null) {
             return false;
@@ -616,8 +626,11 @@ public final class NeoshotClient {
                     context.getSource().sendSuccess(() -> Component.translatable("neoshot.command.help"), false);
                     return 1;
                 })
-                .then(Commands.literal("capture").executes(context ->
-                        requestCapture(true) ? 1 : 0))
+                .then(Commands.literal("capture")
+                        .executes(context -> requestCapture(true) ? 1 : 0)
+                        .then(Commands.argument("seconds", IntegerArgumentType.integer(0, 30))
+                                .executes(context -> requestCapture(true,
+                                        IntegerArgumentType.getInteger(context, "seconds")) ? 1 : 0)))
                 .then(Commands.literal("folder").executes(context -> {
                     if (openScreenshotsFolder()) {
                         context.getSource().sendSuccess(() -> Component.translatable("neoshot.command.folder_opened"), false);

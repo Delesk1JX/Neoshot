@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Tidak dapat membuka folder tangkapan skrin: %s",
   "neoshot.message.countdown": "Tangkapan skrin dalam %s s",
   "neoshot.message.countdown_cancelled": "Kira detik tangkapan skrin dibatalkan.",
-  "neoshot.command.help": "/neoshot capture — ambil tangkapan skrin; /neoshot folder — buka folder tangkapan skrin.",
+  "neoshot.command.help": "/neoshot capture [saat] ? ambil tangkapan skrin dengan kira detik pilihan 0?30 s; /neoshot folder ? buka folder tangkapan skrin.",
   "neoshot.command.busy": "Tangkapan skrin sedang diambil.",
   "neoshot.command.folder_opened": "Folder tangkapan skrin dibuka.",
   "neoshot.message.queue_full": "Tangkapan skrin sebelumnya masih disimpan. Cuba lagi sebentar lagi."

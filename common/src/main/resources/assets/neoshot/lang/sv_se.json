@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Kunde inte öppna skärmbildsmappen: %s",
   "neoshot.message.countdown": "Skärmbild om %s s",
   "neoshot.message.countdown_cancelled": "Nedräkningen för skärmbilden avbröts.",
-  "neoshot.command.help": "/neoshot capture — ta en skärmbild; /neoshot folder — öppna skärmbildsmappen.",
+  "neoshot.command.help": "/neoshot capture [sekunder] ? ta en sk?rmbild med en valfri nedr?kning p? 0?30 s; /neoshot folder ? ?ppna sk?rmbildsmappen.",
   "neoshot.command.busy": "En skärmbild tas redan.",
   "neoshot.command.folder_opened": "Skärmbildsmappen öppnades.",
   "neoshot.message.queue_full": "Den f?rra sk?rmbilden sparas fortfarande. F?rs?k igen om en stund."

@@ -4,7 +4,7 @@
 
 # Neoshot
 
-<img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%2026.1.2%20%7C%2026.3%20%7C%2026.4-62B47A?style=for-the-badge" alt="Minecraft 1.20.1, 1.21.1, 26.1.2, 26.3 and 26.4"/> <img src="https://img.shields.io/badge/Loaders-Forge%20%C2%B7%20NeoForge-DF8A3A?style=for-the-badge" alt="Forge and NeoForge"/> <a href="https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.4"><img src="https://img.shields.io/badge/Release-v0.2.4-2F80ED?style=for-the-badge" alt="Release v0.2.4"/></a> <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
+<img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%2026.1.2%20%7C%2026.3%20%7C%2026.4-62B47A?style=for-the-badge" alt="Minecraft 1.20.1, 1.21.1, 26.1.2, 26.3 and 26.4"/> <img src="https://img.shields.io/badge/Loaders-Forge%20%C2%B7%20NeoForge-DF8A3A?style=for-the-badge" alt="Forge and NeoForge"/> <a href="https://github.com/Delesk1JX/Neoshot/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/Release-v0.3.0-2F80ED?style=for-the-badge" alt="Release v0.3.0"/></a> <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
 
 <a href="README.md"><img src="https://img.shields.io/badge/English-3F3D42?style=for-the-badge" alt="English"/></a> <a href="README.ru.md"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-98938F?style=for-the-badge" alt="Русский"/></a>
 
@@ -25,7 +25,7 @@ Neoshot is an independent high-resolution screenshot mod for Forge 1.20.1 and Ne
 - **HUD control.** Hide the HUD for captures and restore it afterwards. You can also keep the HUD at normal pixel size instead of scaling it with the capture resolution.
 - **Predictable file names.** `neoshot_%time%` by default. `%time%` becomes the local date and time, `%world%` becomes the world or server name (`no_world` outside a world), `%width%` and `%height%` become the capture size, and `%format%` becomes the lowercase format name. Reserved characters are replaced, and colliding names get `_2`, `_3`, and so on.
 - **Keybind and override.** A dedicated, rebindable key (F9 by default) works in-game and in menus. An option lets the vanilla screenshot key run Neoshot instead and cancels the vanilla screenshot.
-- **Client commands.** `/neoshot` shows help, `/neoshot capture` starts or cancels a capture, and `/neoshot folder` opens the screenshots folder. They are client-side and need no operator permissions.
+- **Client commands.** `/neoshot` shows help, `/neoshot capture` starts or cancels a capture, `/neoshot capture <0-30>` overrides the configured countdown for that capture only (`0` skips it), and `/neoshot folder` opens the screenshots folder. They are client-side and need no operator permissions.
 - **Settings and screenshots folder.** If Cloth Config is installed, the Configure button in the mod list opens a full settings screen, including buttons for the resolution presets and opening the screenshots folder. Without Cloth Config, Neoshot works normally and shows a short screen with the path to `config/neoshot.json` and the same open-folder button.
 - **Small public API.** Other mods can listen to capture and save events on their loader's event bus. See [For mod authors](#for-mod-authors).
 - **19 languages**, including English, Russian, Ukrainian, Belarusian, German, French, Spanish (Mexico), Japanese, Chinese (Simplified and Traditional), Dutch, Portuguese (Brazil), Swedish, Finnish, Estonian, Turkish, Malay, Vietnamese and Malay (Jawi).
@@ -35,11 +35,11 @@ Neoshot is an independent high-resolution screenshot mod for Forge 1.20.1 and Ne
 
 | Minecraft | Loader | Build against | Java | Jar |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | Forge 47.x | Forge 47.4.10 | 17 | `neoshot-0.2.4+1.20.1-forge.jar` |
-| 1.21.1 | NeoForge 21.1.x | NeoForge 21.1.269 | 21 | `neoshot-0.2.4+1.21.1-neoforge.jar` |
-| 26.1.2 | NeoForge 26.1.2.x | NeoForge 26.1.2.130 | 25 | `neoshot-0.2.4+26.1.2-neoforge.jar` |
-| 26.3 | NeoForge 26.3.x | NeoForge 26.3.0.119 | 25 | `neoshot-0.2.4+26.3-neoforge.jar` |
-| 26.4 and 26.4.1 | NeoForge 26.4.x | NeoForge 26.4.0.34-beta | 25 | `neoshot-0.2.4+26.4-neoforge.jar` |
+| 1.20.1 | Forge 47.x | Forge 47.4.10 | 17 | `neoshot-0.3.0+1.20.1-forge.jar` |
+| 1.21.1 | NeoForge 21.1.x | NeoForge 21.1.269 | 21 | `neoshot-0.3.0+1.21.1-neoforge.jar` |
+| 26.1.2 | NeoForge 26.1.2.x | NeoForge 26.1.2.130 | 25 | `neoshot-0.3.0+26.1.2-neoforge.jar` |
+| 26.3 | NeoForge 26.3.x | NeoForge 26.3.0.119 | 25 | `neoshot-0.3.0+26.3-neoforge.jar` |
+| 26.4 and 26.4.1 | NeoForge 26.4.x | NeoForge 26.4.0.34-beta | 25 | `neoshot-0.3.0+26.4-neoforge.jar` |
 
 The 26.4 jar is compiled against the 26.4 line and declares `[26.4, 26.5)`, so one file serves both 26.4 and 26.4.1. NeoForge builds for 26.4 are still beta; the jar is marked accordingly on download pages. Every build is client-only and does not need to be installed on a server.
 
@@ -55,7 +55,7 @@ Cloth Config is optional on all versions. Tested versions: Cloth Config 11.1.136
 
 - Press **F9** (or your bound key under **Options → Controls → Misc**) to take a large screenshot.
 - Set `countdownSeconds` above `0` to get a countdown before the capture; press the capture key again during the countdown to cancel it.
-- Use `/neoshot capture` to start or cancel a capture from chat or a macro, and `/neoshot folder` to open the screenshots folder.
+- Use `/neoshot capture` to start or cancel a capture from chat or a macro, `/neoshot capture 3` to run a one-off 3-second countdown (or `/neoshot capture 0` to skip the configured countdown), and `/neoshot folder` to open the screenshots folder.
 - Change the key, the resolution, the format and the HUD options in `config/neoshot.json`, or through **Mods → Neoshot → Configure** when Cloth Config is installed.
 - Screenshots are written to `.minecraft/screenshots/` (or the instance's game directory). The chat shows a clickable file name when the image is saved, and by default the image is also copied to the system clipboard.
 

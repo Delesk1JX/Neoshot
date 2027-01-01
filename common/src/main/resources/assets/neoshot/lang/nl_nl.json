@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Kon de schermafbeeldingenmap niet openen: %s",
   "neoshot.message.countdown": "Schermafbeelding over %s s",
   "neoshot.message.countdown_cancelled": "Aftelling voor schermafbeelding geannuleerd.",
-  "neoshot.command.help": "/neoshot capture — schermafbeelding maken; /neoshot folder — schermafbeeldingenmap openen.",
+  "neoshot.command.help": "/neoshot capture [seconden] ? schermafbeelding maken met een optionele aftelling van 0?30 s; /neoshot folder ? schermafbeeldingenmap openen.",
   "neoshot.command.busy": "Er wordt al een schermafbeelding gemaakt.",
   "neoshot.command.folder_opened": "Schermafbeeldingenmap geopend.",
   "neoshot.message.queue_full": "De vorige schermafbeelding wordt nog opgeslagen. Probeer het zo opnieuw."

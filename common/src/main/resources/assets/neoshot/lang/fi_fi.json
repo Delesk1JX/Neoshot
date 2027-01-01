@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Kuvakaappauskansion avaaminen epäonnistui: %s",
   "neoshot.message.countdown": "Kuvakaappaus %s s kuluttua",
   "neoshot.message.countdown_cancelled": "Kuvakaappauksen lähtölaskenta peruttiin.",
-  "neoshot.command.help": "/neoshot capture — ota kuvakaappaus; /neoshot folder — avaa kuvakaappauskansio.",
+  "neoshot.command.help": "/neoshot capture [sekuntia] ? ota kuvakaappaus valinnaisella 0?30 s l?ht?laskennalla; /neoshot folder ? avaa kuvakaappauskansio.",
   "neoshot.command.busy": "Kuvakaappausta otetaan jo.",
   "neoshot.command.folder_opened": "Kuvakaappauskansio avattiin.",
   "neoshot.message.queue_full": "Edellist? kuvakaappausta tallennetaan yh?. Yrit? hetken kuluttua uudelleen."

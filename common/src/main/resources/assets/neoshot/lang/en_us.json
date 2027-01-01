@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Could not open the screenshots folder: %s",
   "neoshot.message.countdown": "Screenshot in %s s",
   "neoshot.message.countdown_cancelled": "Screenshot countdown cancelled.",
-  "neoshot.command.help": "/neoshot capture — take a screenshot; /neoshot folder — open the screenshots folder.",
+  "neoshot.command.help": "/neoshot capture [seconds] ? take a screenshot after an optional 0?30 s countdown; /neoshot folder ? open the screenshots folder.",
   "neoshot.command.busy": "A screenshot is already being taken.",
   "neoshot.command.folder_opened": "Opened the screenshots folder.",
   "neoshot.message.queue_full": "The previous screenshot is still being saved. Try again in a moment."

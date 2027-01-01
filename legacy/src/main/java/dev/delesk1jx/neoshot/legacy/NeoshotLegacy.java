@@ -146,6 +146,11 @@ public final class NeoshotLegacy {
      * @return true when the request was accepted, a countdown was cancelled, or a capture started
      */
     public static boolean requestCapture(boolean reportBusy) {
+        return requestCapture(reportBusy, null);
+    }
+
+    /** Optional countdown override is used only for this request and does not change the saved config. */
+    public static boolean requestCapture(boolean reportBusy, Integer countdownOverride) {
         if (activeTask != null) {
             if (reportBusy) {
                 sendMessage(Component.translatable("neoshot.command.busy").withStyle(ChatFormatting.RED));
@@ -160,6 +165,10 @@ public final class NeoshotLegacy {
         Minecraft minecraft = Minecraft.getInstance();
         Window window = minecraft.getWindow();
         NeoshotConfig snapshot = config.copy();
+        if (countdownOverride != null) {
+            snapshot.countdownSeconds = NeoshotConfig.clamp(countdownOverride,
+                    NeoshotConfig.MIN_COUNTDOWN_SECONDS, NeoshotConfig.MAX_COUNTDOWN_SECONDS);
+        }
         int[] resolved = resolveOrReport(snapshot, window);
         if (resolved == null) {
             return false;

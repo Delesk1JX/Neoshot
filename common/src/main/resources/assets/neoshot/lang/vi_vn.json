@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Không thể mở thư mục ảnh chụp: %s",
   "neoshot.message.countdown": "Chụp ảnh sau %s giây",
   "neoshot.message.countdown_cancelled": "Đã hủy đếm ngược chụp ảnh.",
-  "neoshot.command.help": "/neoshot capture — chụp ảnh; /neoshot folder — mở thư mục ảnh chụp.",
+  "neoshot.command.help": "/neoshot capture [gi?y] ? ch?p ?nh v?i ??m ng??c t?y ch?n 0?30 gi?y; /neoshot folder ? m? th? m?c ?nh ch?p.",
   "neoshot.command.busy": "Đang chụp ảnh rồi.",
   "neoshot.command.folder_opened": "Đã mở thư mục ảnh chụp.",
   "neoshot.message.queue_full": "?nh ch?p tr??c v?n ?ang ???c l?u. H?y th? l?i sau gi?y l?t."

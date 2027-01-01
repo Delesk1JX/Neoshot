@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "Ekraanipiltide kausta ei saanud avada: %s",
   "neoshot.message.countdown": "Ekraanipilt %s s pärast",
   "neoshot.message.countdown_cancelled": "Ekraanipildi loendus tühistati.",
-  "neoshot.command.help": "/neoshot capture — tee ekraanipilt; /neoshot folder — ava ekraanipiltide kaust.",
+  "neoshot.command.help": "/neoshot capture [sekundit] ? tee ekraanipilt valikulise 0?30 s loendusega; /neoshot folder ? ava ekraanipiltide kaust.",
   "neoshot.command.busy": "Ekraanipilti tehakse juba.",
   "neoshot.command.folder_opened": "Ekraanipiltide kaust avati.",
   "neoshot.message.queue_full": "Eelmist ekraanipilti salvestatakse veel. Proovi hetke p?rast uuesti."

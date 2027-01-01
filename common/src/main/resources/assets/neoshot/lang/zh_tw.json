@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "無法開啟截圖資料夾：%s",
   "neoshot.message.countdown": "%s 秒後拍攝",
   "neoshot.message.countdown_cancelled": "已取消截圖倒數。",
-  "neoshot.command.help": "/neoshot capture — 拍攝截圖；/neoshot folder — 開啟截圖資料夾。",
+  "neoshot.command.help": "/neoshot capture [?] ? ??????? 0?30 ?????/neoshot folder ? ????????",
   "neoshot.command.busy": "正在拍攝截圖。",
   "neoshot.command.folder_opened": "已開啟截圖資料夾。",
   "neoshot.message.queue_full": "?????????????????"

@@ -51,7 +51,7 @@
   "neoshot.message.folder_failed": "No se pudo abrir la carpeta de capturas: %s",
   "neoshot.message.countdown": "Captura en %s s",
   "neoshot.message.countdown_cancelled": "Cuenta atrás cancelada.",
-  "neoshot.command.help": "/neoshot capture — tomar una captura; /neoshot folder — abrir la carpeta de capturas.",
+  "neoshot.command.help": "/neoshot capture [segundos] ? tomar una captura con una cuenta atr?s opcional de 0 a 30 s; /neoshot folder ? abrir la carpeta de capturas.",
   "neoshot.command.busy": "Ya se está tomando una captura.",
   "neoshot.command.folder_opened": "Carpeta de capturas abierta.",
   "neoshot.message.queue_full": "La captura anterior a?n se est? guardando. Int?ntalo de nuevo en un momento."

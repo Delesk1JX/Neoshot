@@ -10,7 +10,7 @@ The finished screenshot is saved to `screenshots/` and copied to the system clip
 
 ## How to use it?
 
-Press F9 (rebindable) or run `/neoshot capture`. With a countdown enabled, press the key or run the command again to cancel it. `/neoshot folder` or the Open folder button in the settings opens the screenshots folder.
+Press F9 (rebindable) or run `/neoshot capture`. Use `/neoshot capture 3` for a one-off 3-second countdown or `/neoshot capture 0` to skip a configured countdown. With a countdown enabled, press the key or run the command again to cancel it. `/neoshot folder` or the Open folder button in the settings opens the screenshots folder.
 
 Change settings in `config/neoshot.json`. Cloth Config is optional.
 
