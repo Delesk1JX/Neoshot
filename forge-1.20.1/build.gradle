@@ -51,6 +51,10 @@ minecraft {
 repositories {
     mavenCentral()
     maven {
+        name = 'Forge'
+        url = 'https://maven.minecraftforge.net/'
+    }
+    maven {
         name = 'Shedaniel'
         url = 'https://maven.shedaniel.me/'
     }
