@@ -39,7 +39,9 @@ class ConfigStoreTest {
         config.saveFile = false;
         config.copyToClipboard = false;
         config.disableGuiScaling = true;
+        config.showSaveIndicator = false;
         config.resolutionMode = ResolutionMode.ULTRAWIDE;
+        config.aspectRatio = AspectRatioMode.RATIO_4_3;
         config.windowScale = 4;
         config.delayFrames = 12;
         config.countdownSeconds = 7;
@@ -55,7 +57,9 @@ class ConfigStoreTest {
         assertEquals(false, loaded.saveFile);
         assertEquals(false, loaded.copyToClipboard);
         assertEquals(true, loaded.disableGuiScaling);
+        assertEquals(false, loaded.showSaveIndicator);
         assertEquals(ResolutionMode.ULTRAWIDE, loaded.resolutionMode);
+        assertEquals(AspectRatioMode.RATIO_4_3, loaded.aspectRatio);
         assertEquals(4, loaded.windowScale);
         assertEquals(12, loaded.delayFrames);
         assertEquals(7, loaded.countdownSeconds);
@@ -101,6 +105,8 @@ class ConfigStoreTest {
         assertEquals(1920, loaded.width);
         assertEquals(1080, loaded.height);
         assertTrue(loaded.copyToClipboard);
+        assertTrue(loaded.showSaveIndicator);
+        assertEquals(AspectRatioMode.OFF, loaded.aspectRatio);
         assertEquals(NeoshotConfig.DEFAULT_COUNTDOWN_SECONDS, loaded.countdownSeconds);
         assertEquals(NeoshotConfig.DEFAULT_JPEG_QUALITY, loaded.jpegQuality);
     }

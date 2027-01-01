@@ -13,6 +13,7 @@ import java.util.Set;
 /** Builds safe, unique screenshot file names. */
 public final class ScreenshotNames {
     private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss");
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final int MAX_PREFIX_BYTES = 180;
     private static final Set<String> WINDOWS_RESERVED = Set.of(
             "CON", "PRN", "AUX", "NUL",
@@ -26,15 +27,38 @@ public final class ScreenshotNames {
         return TIMESTAMP.format(now);
     }
 
+    public static String date(LocalDateTime now) {
+        return DATE.format(now);
+    }
+
+    public static String counter(int value) {
+        return String.format(Locale.ROOT, "%05d", Math.max(0, value));
+    }
+
     public static String expand(String pattern, String timestamp, String worldName) {
         return expand(pattern, timestamp, worldName, 0, 0, null);
     }
 
     public static String expand(String pattern, String timestamp, String worldName,
                                 int width, int height, FileFormat format) {
+        String date = timestamp != null && timestamp.length() >= 10 ? timestamp.substring(0, 10) : "";
+        return expand(pattern, new ScreenshotContext(timestamp, date, worldName, "", "", "", ""),
+                width, height, format);
+    }
+
+    public static String expand(String pattern, ScreenshotContext context,
+                                int width, int height, FileFormat format) {
+        ScreenshotContext values = context == null
+                ? new ScreenshotContext("", "", "", "", "", "", "")
+                : context;
         String value = pattern == null ? "" : pattern;
-        value = value.replace("%time%", timestamp == null ? "" : timestamp);
-        value = value.replace("%world%", worldName == null ? "" : worldName);
+        value = value.replace("%time%", values.timestamp());
+        value = value.replace("%date%", values.date());
+        value = value.replace("%world%", values.world());
+        value = value.replace("%dimension%", values.dimension());
+        value = value.replace("%biome%", values.biome());
+        value = value.replace("%player%", values.player());
+        value = value.replace("%counter%", values.counter());
         if (width > 0) {
             value = value.replace("%width%", Integer.toString(width));
         }
@@ -108,8 +132,7 @@ public final class ScreenshotNames {
     }
 
     private static boolean isWindowsReserved(String value) {
-        String upper = value.toUpperCase(Locale.ROOT);
-        return WINDOWS_RESERVED.contains(upper);
+        return WINDOWS_RESERVED.contains(value.toUpperCase(Locale.ROOT));
     }
 
     /**

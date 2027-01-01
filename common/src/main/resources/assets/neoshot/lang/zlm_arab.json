@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Tangkapan skrin",
   "neoshot.config.filename": "Corak nama fail",
-  "neoshot.config.filename.tooltip": "%time% menambah tarikh dan masa, %world% nama dunia atau pelayan, %width% dan %height% saiz tangkapan, dan %format% format fail.",
+  "neoshot.config.filename.tooltip": "%time% menambah tarikh dan masa, %date% tarikh, %world% nama dunia atau pelayan, %dimension% dimensi, %biome% biom, %player% nama pemain, %counter% nombor tangkapan sesi, %width% dan %height% saiz tangkapan, dan %format% format fail.",
   "neoshot.config.override": "Guna Neoshot untuk kekunci tangkapan skrin biasa",
   "neoshot.config.hide_hud": "Sembunyikan HUD dalam tangkapan",
   "neoshot.config.hide_hud.tooltip": "HUD disembunyikan semasa tangkapan dan dipulihkan selepas itu.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [saat] ? ambil tangkapan skrin dengan kira detik pilihan 0?30 s; /neoshot folder ? buka folder tangkapan skrin.",
   "neoshot.command.busy": "Tangkapan skrin sedang diambil.",
   "neoshot.command.folder_opened": "Folder tangkapan skrin dibuka.",
-  "neoshot.message.queue_full": "Tangkapan skrin sebelumnya masih disimpan. Cuba lagi sebentar lagi."
+  "neoshot.message.queue_full": "Tangkapan skrin sebelumnya masih disimpan. Cuba lagi sebentar lagi.",
+  "neoshot.config.aspect_ratio": "Nisbah aspek (saiz tersuai)",
+  "neoshot.config.aspect_ratio.tooltip": "Memautkan lebar dan tinggi semasa menyunting saiz tersuai pada skrin ini. Tangkapan menggunakan lebar dan tinggi yang disimpan.",
+  "neoshot.config.aspect_ratio.off": "Bebas",
+  "neoshot.config.aspect_ratio.window": "Ikut tetingkap",
+  "neoshot.config.preview": "Pratonton tangkapan",
+  "neoshot.config.preview.resolution": "Tangkapan: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "Penimbal RGBA: %s MiB",
+  "neoshot.config.preview.filename": "Nama fail: %s",
+  "neoshot.config.preview.invalid": "Saiz tangkapan tidak tersedia: %s",
+  "neoshot.config.show_save_indicator": "Tunjukkan penunjuk simpanan",
+  "neoshot.config.show_save_indicator.tooltip": "Menunjukkan mesej ringkas pada bar tindakan semasa tangkapan skrin disimpan atau disalin.",
+  "neoshot.message.saving": "Menyimpan tangkapan skrin…",
+  "neoshot.message.copying": "Menyalin tangkapan skrin…"
 }

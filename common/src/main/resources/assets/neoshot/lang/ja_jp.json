@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "スクリーンショット",
   "neoshot.config.filename": "ファイル名のパターン",
-  "neoshot.config.filename.tooltip": "%time% は日時、%world% はワールド名またはサーバー名、%width% と %height% は撮影サイズ、%format% はファイル形式に置き換わります。",
+  "neoshot.config.filename.tooltip": "%time% は日時、%date% は日付、%world% はワールド名またはサーバー名、%dimension% はディメンション、%biome% はバイオーム、%player% はプレイヤー名、%counter% はセッション内の撮影番号、%width% と %height% は撮影サイズ、%format% はファイル形式に置き換わります。",
   "neoshot.config.override": "通常のスクリーンショットキーで Neoshot を使う",
   "neoshot.config.hide_hud": "撮影時に HUD を隠す",
   "neoshot.config.hide_hud.tooltip": "撮影中だけ HUD を隠し、終わったら元に戻します。",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [?] ? ???0?30 ?????????????; /neoshot folder ? ??????????????????",
   "neoshot.command.busy": "すでに撮影中です。",
   "neoshot.command.folder_opened": "スクリーンショットフォルダーを開きました。",
-  "neoshot.message.queue_full": "???????????????????????????????????????"
+  "neoshot.message.queue_full": "???????????????????????????????????????",
+  "neoshot.config.aspect_ratio": "アスペクト比（カスタムサイズ）",
+  "neoshot.config.aspect_ratio.tooltip": "この画面でカスタムサイズを編集する際、幅と高さを連動させます。撮影には保存された幅と高さが使われます。",
+  "neoshot.config.aspect_ratio.off": "自由",
+  "neoshot.config.aspect_ratio.window": "ウィンドウに合わせる",
+  "neoshot.config.preview": "撮影プレビュー",
+  "neoshot.config.preview.resolution": "撮影: %s × %s（%s MP）",
+  "neoshot.config.preview.memory": "RGBA バッファ: %s MiB",
+  "neoshot.config.preview.filename": "ファイル名: %s",
+  "neoshot.config.preview.invalid": "撮影サイズを利用できません: %s",
+  "neoshot.config.show_save_indicator": "保存インジケーターを表示",
+  "neoshot.config.show_save_indicator.tooltip": "スクリーンショットの保存またはコピー中に、アクションバーへ短いメッセージを表示します。",
+  "neoshot.message.saving": "スクリーンショットを保存中…",
+  "neoshot.message.copying": "スクリーンショットをコピー中…"
 }

@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Ekran görüntüleri",
   "neoshot.config.filename": "Dosya adı deseni",
-  "neoshot.config.filename.tooltip": "%time% tarih ve saati, %world% dünya veya sunucu adını, %width% ve %height% çekim boyutunu, %format% dosya biçimini ekler.",
+  "neoshot.config.filename.tooltip": "%time% tarih ve saati, %date% tarihi, %world% dünya veya sunucu adını, %dimension% boyutu, %biome% biyomu, %player% oyuncu adını, %counter% oturumdaki çekim numarasını, %width% ve %height% çekim boyutunu, %format% dosya biçimini ekler.",
   "neoshot.config.override": "Normal ekran görüntüsü tuşu için Neoshot kullan",
   "neoshot.config.hide_hud": "Çekimlerde HUD'u gizle",
   "neoshot.config.hide_hud.tooltip": "HUD çekim sırasında gizlenir ve sonrasında geri getirilir.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [saniye] ? iste?e ba?l? 0?30 sn geri say?mla ekran g?r?nt?s? al; /neoshot folder ? ekran g?r?nt?leri klas?r?n? a?.",
   "neoshot.command.busy": "Zaten bir ekran görüntüsü alınıyor.",
   "neoshot.command.folder_opened": "Ekran görüntüleri klasörü açıldı.",
-  "neoshot.message.queue_full": "?nceki ekran g?r?nt?s? h?l? kaydediliyor. Birazdan tekrar deneyin."
+  "neoshot.message.queue_full": "?nceki ekran g?r?nt?s? h?l? kaydediliyor. Birazdan tekrar deneyin.",
+  "neoshot.config.aspect_ratio": "En-boy oranı (özel boyut)",
+  "neoshot.config.aspect_ratio.tooltip": "Bu ekranda özel boyutu düzenlerken genişlik ve yüksekliği birbirine bağlar. Çekimler kaydedilen genişlik ve yüksekliği kullanır.",
+  "neoshot.config.aspect_ratio.off": "Serbest",
+  "neoshot.config.aspect_ratio.window": "Pencere gibi",
+  "neoshot.config.preview": "Çekim önizlemesi",
+  "neoshot.config.preview.resolution": "Çekim: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "RGBA tamponu: %s MiB",
+  "neoshot.config.preview.filename": "Dosya adı: %s",
+  "neoshot.config.preview.invalid": "Çekim boyutu kullanılamıyor: %s",
+  "neoshot.config.show_save_indicator": "Kaydetme göstergesini göster",
+  "neoshot.config.show_save_indicator.tooltip": "Ekran görüntüsü kaydedilirken veya kopyalanırken eylem çubuğunda kısa bir mesaj gösterir.",
+  "neoshot.message.saving": "Ekran görüntüsü kaydediliyor…",
+  "neoshot.message.copying": "Ekran görüntüsü kopyalanıyor…"
 }

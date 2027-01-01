@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Captures d'écran",
   "neoshot.config.filename": "Modèle de nom de fichier",
-  "neoshot.config.filename.tooltip": "%time% ajoute la date et l'heure, %world% le nom du monde ou du serveur, %width% et %height% la taille de la capture, et %format% le format du fichier.",
+  "neoshot.config.filename.tooltip": "%time% ajoute la date et l'heure, %date% la date, %world% le nom du monde ou du serveur, %dimension% la dimension, %biome% le biome, %player% le nom du joueur, %counter% le numéro de capture de la session, %width% et %height% la taille de la capture, et %format% le format du fichier.",
   "neoshot.config.override": "Utiliser Neoshot pour la touche de capture normale",
   "neoshot.config.hide_hud": "Masquer le HUD dans les captures",
   "neoshot.config.hide_hud.tooltip": "Le HUD est masqué pendant la capture puis restauré.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [secondes] ? prendre une capture avec un compte ? rebours facultatif de 0 ? 30 s ; /neoshot folder ? ouvrir le dossier des captures.",
   "neoshot.command.busy": "Une capture est déjà en cours.",
   "neoshot.command.folder_opened": "Dossier des captures ouvert.",
-  "neoshot.message.queue_full": "La capture pr?c?dente est encore en cours d'enregistrement. R?essayez dans un instant."
+  "neoshot.message.queue_full": "La capture pr?c?dente est encore en cours d'enregistrement. R?essayez dans un instant.",
+  "neoshot.config.aspect_ratio": "Proportions (taille personnalisée)",
+  "neoshot.config.aspect_ratio.tooltip": "Lie la largeur et la hauteur lors de la modification de la taille personnalisée sur cet écran. Les captures utilisent les valeurs enregistrées.",
+  "neoshot.config.aspect_ratio.off": "Libre",
+  "neoshot.config.aspect_ratio.window": "Comme la fenêtre",
+  "neoshot.config.preview": "Aperçu de la capture",
+  "neoshot.config.preview.resolution": "Capture : %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "Tampon RGBA : %s Mio",
+  "neoshot.config.preview.filename": "Nom du fichier : %s",
+  "neoshot.config.preview.invalid": "Taille de capture indisponible : %s",
+  "neoshot.config.show_save_indicator": "Afficher l'indicateur d'enregistrement",
+  "neoshot.config.show_save_indicator.tooltip": "Affiche un court message dans la barre d'action pendant l'enregistrement ou la copie de la capture.",
+  "neoshot.message.saving": "Enregistrement de la capture…",
+  "neoshot.message.copying": "Copie de la capture…"
 }

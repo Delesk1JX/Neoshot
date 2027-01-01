@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Ảnh chụp màn hình",
   "neoshot.config.filename": "Mẫu tên tệp",
-  "neoshot.config.filename.tooltip": "%time% thêm ngày và giờ, %world% tên thế giới hoặc máy chủ, %width% và %height% kích thước ảnh chụp, %format% định dạng tệp.",
+  "neoshot.config.filename.tooltip": "%time% thêm ngày và giờ, %date% ngày, %world% tên thế giới hoặc máy chủ, %dimension% chiều không gian, %biome% quần xã sinh vật, %player% tên người chơi, %counter% số ảnh trong phiên, %width% và %height% kích thước ảnh chụp, %format% định dạng tệp.",
   "neoshot.config.override": "Dùng Neoshot cho phím chụp màn hình mặc định",
   "neoshot.config.hide_hud": "Ẩn HUD khi chụp",
   "neoshot.config.hide_hud.tooltip": "HUD bị ẩn trong lúc chụp và được khôi phục sau đó.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [gi?y] ? ch?p ?nh v?i ??m ng??c t?y ch?n 0?30 gi?y; /neoshot folder ? m? th? m?c ?nh ch?p.",
   "neoshot.command.busy": "Đang chụp ảnh rồi.",
   "neoshot.command.folder_opened": "Đã mở thư mục ảnh chụp.",
-  "neoshot.message.queue_full": "?nh ch?p tr??c v?n ?ang ???c l?u. H?y th? l?i sau gi?y l?t."
+  "neoshot.message.queue_full": "?nh ch?p tr??c v?n ?ang ???c l?u. H?y th? l?i sau gi?y l?t.",
+  "neoshot.config.aspect_ratio": "Tỉ lệ khung hình (kích thước tùy chỉnh)",
+  "neoshot.config.aspect_ratio.tooltip": "Liên kết chiều rộng và chiều cao khi chỉnh kích thước tùy chỉnh trên màn hình này. Ảnh chụp dùng chiều rộng và chiều cao đã lưu.",
+  "neoshot.config.aspect_ratio.off": "Tự do",
+  "neoshot.config.aspect_ratio.window": "Theo cửa sổ",
+  "neoshot.config.preview": "Xem trước ảnh chụp",
+  "neoshot.config.preview.resolution": "Ảnh chụp: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "Bộ đệm RGBA: %s MiB",
+  "neoshot.config.preview.filename": "Tên tệp: %s",
+  "neoshot.config.preview.invalid": "Không thể dùng kích thước ảnh chụp: %s",
+  "neoshot.config.show_save_indicator": "Hiển thị chỉ báo lưu",
+  "neoshot.config.show_save_indicator.tooltip": "Hiển thị thông báo ngắn trên thanh hành động trong khi ảnh chụp đang được lưu hoặc sao chép.",
+  "neoshot.message.saving": "Đang lưu ảnh chụp…",
+  "neoshot.message.copying": "Đang sao chép ảnh chụp…"
 }

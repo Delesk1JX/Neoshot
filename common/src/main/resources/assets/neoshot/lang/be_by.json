@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Здымкі экрана",
   "neoshot.config.filename": "Шаблон назвы файла",
-  "neoshot.config.filename.tooltip": "%time% дадае дату і час, %world% — назву свету або сервера, %width% і %height% — памер здымка, %format% — фармат файла.",
+  "neoshot.config.filename.tooltip": "%time% дадае дату і час, %date% — дату, %world% — назву свету або сервера, %dimension% — вымярэнне, %biome% — біём, %player% — імя гульца, %counter% — нумар здымка за сесію, %width% і %height% — памер здымка, %format% — фармат файла.",
   "neoshot.config.override": "Выкарыстоўваць Neoshot для звычайнай клавішы здымка",
   "neoshot.config.hide_hud": "Хаваць HUD на здымках",
   "neoshot.config.hide_hud.tooltip": "HUD хаваецца на час здымка і потым вяртаецца.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [???????] ? ??????? ?????? ? ????????????? ??????? 0?30 ?; /neoshot folder ? ??????? ????? ???????.",
   "neoshot.command.busy": "Здымак ужо робіцца.",
   "neoshot.command.folder_opened": "Папка здымкаў адкрыта.",
-  "neoshot.message.queue_full": "????????? ?????? ???? ???????????. ??????????? ???? ????????."
+  "neoshot.message.queue_full": "????????? ?????? ???? ???????????. ??????????? ???? ????????.",
+  "neoshot.config.aspect_ratio": "Прапорцыі (уласны памер)",
+  "neoshot.config.aspect_ratio.tooltip": "Звязвае шырыню і вышыню падчас рэдагавання ўласнага памеру на гэтым экране. Для здымка выкарыстоўваюцца захаваныя шырыня і вышыня.",
+  "neoshot.config.aspect_ratio.off": "Свабодна",
+  "neoshot.config.aspect_ratio.window": "Як у акна",
+  "neoshot.config.preview": "Перадпрагляд здымка",
+  "neoshot.config.preview.resolution": "Здымак: %s × %s (%s Мп)",
+  "neoshot.config.preview.memory": "Буфер RGBA: %s МіБ",
+  "neoshot.config.preview.filename": "Імя файла: %s",
+  "neoshot.config.preview.invalid": "Памер здымка недаступны: %s",
+  "neoshot.config.show_save_indicator": "Паказваць індыкатар захавання",
+  "neoshot.config.show_save_indicator.tooltip": "Паказвае кароткае паведамленне ў action bar, пакуль здымак захоўваецца або капіюецца.",
+  "neoshot.message.saving": "Захаванне здымка…",
+  "neoshot.message.copying": "Капіяванне здымка…"
 }

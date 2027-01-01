@@ -25,7 +25,7 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.concurrent.TimeUnit;
 
-/** Client logic for the 26.3 build. The window framebuffer size drives the renderer's capture-sized targets. */
+/** Client logic for the 26.3 and 26.4 builds. The window framebuffer size drives the renderer's capture-sized targets. */
 public final class NeoshotClient {
     public static final String MOD_ID = "neoshot";
     private static final Logger LOGGER = LoggerFactory.getLogger("neoshot");
@@ -38,6 +38,7 @@ public final class NeoshotClient {
     private static volatile Job activeJob;
     private static Countdown countdown;
     private static int lastCountdownSecond;
+    private static int captureCounter;
     private static long lastCountdownNanos;
 
     private NeoshotClient() {
@@ -222,7 +223,7 @@ public final class NeoshotClient {
         Component message = Component.translatable("neoshot.message.countdown", seconds);
         try {
             minecraft.gui.hud.setOverlayMessage(message, false);
-        } catch (Throwable throwable) {
+        } catch (RuntimeException throwable) {
             LOGGER.warn("Could not show the countdown on the action bar", throwable);
         }
         if (minecraft.level == null) {
@@ -234,7 +235,7 @@ public final class NeoshotClient {
     private static void clearOverlay() {
         try {
             Minecraft.getInstance().gui.hud.setOverlayMessage(Component.empty(), false);
-        } catch (Throwable ignored) {
+        } catch (RuntimeException ignored) {
             // The screen or HUD may be unavailable while the client is closing.
         }
     }
@@ -250,12 +251,13 @@ public final class NeoshotClient {
         }
 
         Path file = null;
+        int nextCounter = captureCounter + 1;
         if (snapshot.saveFile) {
             try {
                 Path directory = screenshotsDirectory();
                 Files.createDirectories(directory);
-                String timestamp = ScreenshotNames.timestamp(LocalDateTime.now());
-                String prefix = ScreenshotNames.expand(snapshot.filenamePattern, timestamp, currentWorldName(minecraft),
+                ScreenshotContext context = nameContext(minecraft, LocalDateTime.now(), nextCounter);
+                String prefix = ScreenshotNames.expand(snapshot.filenamePattern, context,
                         targetWidth, targetHeight, snapshot.format);
                 file = ScreenshotNames.reservePath(directory, prefix, snapshot.format);
             } catch (Exception exception) {
@@ -292,14 +294,18 @@ public final class NeoshotClient {
                 minecraft.gui.hud.toggle();
             }
             minecraft.resizeGui();
+            captureCounter = nextCounter;
             LOGGER.info("Starting {}x{} capture (window was {}x{})", targetWidth, targetHeight,
                     job.originalFramebufferWidth, job.originalFramebufferHeight);
             return true;
-        } catch (Throwable throwable) {
+        } catch (RuntimeException | Error throwable) {
             try {
                 restore(minecraft, job);
             } finally {
                 cancelReservation(job);
+            }
+            if (throwable instanceof Error error) {
+                throw error;
             }
             LOGGER.error("Could not start a Neoshot capture", throwable);
             sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(throwable.getMessage())).withStyle(ChatFormatting.RED));
@@ -331,7 +337,7 @@ public final class NeoshotClient {
                     int padding = ((WindowPaddingAccessor) (Object) window).neoshot$framebufferWidthPadding();
                     restoreWidth = Math.max(1, rawPhysical[0] - padding);
                     restoreHeight = rawPhysical[1];
-                } catch (Throwable throwable) {
+                } catch (RuntimeException throwable) {
                     LOGGER.warn("Could not compute the restored framebuffer size", throwable);
                 }
             }
@@ -353,11 +359,14 @@ public final class NeoshotClient {
         try {
             RenderTarget target = minecraft.gameRenderer.mainRenderTarget();
             Screenshot.takeScreenshot(target, image -> handleImage(job, image));
-        } catch (Throwable throwable) {
+        } catch (RuntimeException | Error throwable) {
             try {
                 restore(minecraft, job, job.originalFramebufferWidth, job.originalFramebufferHeight);
             } finally {
                 cancelReservation(job);
+            }
+            if (throwable instanceof Error error) {
+                throw error;
             }
             LOGGER.error("Could not grab the Neoshot frame", throwable);
             sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(throwable.getMessage())).withStyle(ChatFormatting.RED));
@@ -413,7 +422,7 @@ public final class NeoshotClient {
         try {
             Window.FramebufferSize size = window.queryFramebufferSize();
             return new int[]{size.width(), size.height()};
-        } catch (Throwable throwable) {
+        } catch (RuntimeException throwable) {
             LOGGER.warn("Could not query the physical framebuffer size", throwable);
             return new int[]{0, 0};
         }
@@ -426,7 +435,7 @@ public final class NeoshotClient {
             if (platform != null) {
                 try {
                     platform.onImageCaptured(image, job.targetFile, job.config.copy());
-                } catch (Throwable listenerFailure) {
+                } catch (RuntimeException listenerFailure) {
                     LOGGER.error("A Neoshot capture listener failed", listenerFailure);
                 }
             }
@@ -442,13 +451,17 @@ public final class NeoshotClient {
 
             FileFormat format = job.config.format;
             int jpegQuality = job.config.jpegQuality;
+            boolean showIndicator = job.config.showSaveIndicator;
             Path file = job.targetFile;
             handedOff = IO.submit(job.reservation,
-                    () -> finishImage(image, file, save, copy, format, jpegQuality),
+                    () -> finishImage(image, file, save, copy, format, jpegQuality, showIndicator),
                     () -> {
                         image.close();
                         deleteReservedFile(file);
                     });
+            if (handedOff && showIndicator) {
+                showOverlay(Component.translatable(save ? "neoshot.message.saving" : "neoshot.message.copying"));
+            }
             if (!handedOff) {
                 image.close();
                 closedHere = true;
@@ -466,17 +479,17 @@ public final class NeoshotClient {
     }
 
     private static void finishImage(NativeImage image, Path file, boolean save, boolean copy,
-                                    FileFormat format, int jpegQuality) {
+                                    FileFormat format, int jpegQuality, boolean showIndicator) {
         boolean saved = false;
-        Throwable saveFailure = null;
+        Exception saveFailure = null;
         boolean copied = false;
-        Throwable copyFailure = null;
+        Exception copyFailure = null;
         try {
             if (save) {
                 try {
                     ImageWriter.write(image, file, format, jpegQuality);
                     saved = true;
-                } catch (Throwable writeFailure) {
+                } catch (Exception writeFailure) {
                     saveFailure = writeFailure;
                     deleteReservedFile(file);
                     LOGGER.error("Could not write Neoshot screenshot to {}", file, writeFailure);
@@ -487,7 +500,7 @@ public final class NeoshotClient {
                     int[] pixels = image.getPixels();
                     NeoshotClipboard.copyArgb(pixels, image.getWidth(), image.getHeight());
                     copied = true;
-                } catch (Throwable clipboardFailure) {
+                } catch (Exception clipboardFailure) {
                     copyFailure = clipboardFailure;
                     LOGGER.warn("Could not copy the Neoshot screenshot to the clipboard", clipboardFailure);
                 }
@@ -498,16 +511,19 @@ public final class NeoshotClient {
 
         final boolean wasSaved = saved;
         final boolean wasCopied = copied;
-        final Throwable writeFailure = saveFailure;
-        final Throwable clipboardFailure = copyFailure;
+        final Exception writeFailure = saveFailure;
+        final Exception clipboardFailure = copyFailure;
         Minecraft minecraft = Minecraft.getInstance();
         try {
             minecraft.execute(() -> {
+            if (showIndicator) {
+                clearOverlay();
+            }
             if (wasSaved) {
                 if (platform != null) {
                     try {
                         platform.onFileSaved(file);
-                    } catch (Throwable listenerFailure) {
+                    } catch (RuntimeException listenerFailure) {
                         LOGGER.error("A Neoshot save listener failed", listenerFailure);
                     }
                 }
@@ -557,10 +573,56 @@ public final class NeoshotClient {
             if (limit > 0) {
                 return limit;
             }
-        } catch (Throwable throwable) {
+        } catch (RuntimeException throwable) {
             LOGGER.warn("Could not query the GPU texture limit", throwable);
         }
         return 16384;
+    }
+
+    public static String previewFileName(NeoshotConfig config, int width, int height) {
+        FileFormat format = config.format == null ? FileFormat.PNG : config.format;
+        ScreenshotContext context = nameContext(Minecraft.getInstance(), LocalDateTime.now(), captureCounter + 1);
+        return ScreenshotNames.expand(config.filenamePattern, context, width, height, format) + format.extension();
+    }
+
+    private static ScreenshotContext nameContext(Minecraft minecraft, LocalDateTime now, int counter) {
+        String dimension = "no_world";
+        String biome = "no_world";
+        String player = "no_player";
+        try {
+            if (minecraft.player != null) {
+                player = minecraft.player.getScoreboardName();
+                dimension = minecraft.player.level().dimension().identifier().getPath();
+                biome = minecraft.player.level().getBiome(minecraft.player.blockPosition()).unwrapKey()
+                        .map(key -> key.identifier().getPath()).orElse("unknown");
+            } else if (minecraft.level != null) {
+                dimension = minecraft.level.dimension().identifier().getPath();
+            }
+        } catch (RuntimeException ignored) {
+            // The world or player can disappear while settings are being rendered.
+        }
+        return new ScreenshotContext(ScreenshotNames.timestamp(now), ScreenshotNames.date(now),
+                currentWorldName(minecraft), dimension, biome, player, ScreenshotNames.counter(counter));
+    }
+
+    private static void showOverlay(Component message) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Runnable task = () -> {
+            try {
+                minecraft.gui.hud.setOverlayMessage(message, false);
+            } catch (RuntimeException throwable) {
+                LOGGER.warn("Could not show the action bar message", throwable);
+            }
+        };
+        if (minecraft.isSameThread()) {
+            task.run();
+        } else {
+            try {
+                minecraft.execute(task);
+            } catch (RuntimeException exception) {
+                LOGGER.warn("Could not schedule the action bar message", exception);
+            }
+        }
     }
 
     private static String currentWorldName(Minecraft minecraft) {
@@ -571,7 +633,7 @@ public final class NeoshotClient {
             if (minecraft.getCurrentServer() != null) {
                 return minecraft.getCurrentServer().name;
             }
-        } catch (Throwable ignored) {
+        } catch (RuntimeException ignored) {
             // The world can disappear while a capture is being prepared.
         }
         return "no_world";
@@ -601,7 +663,7 @@ public final class NeoshotClient {
                     .withStyle(style -> style.withClickEvent(new ClickEvent.OpenFile(file)));
             minecraft.gui.hud.getChat().addClientSystemMessage(
                     Component.translatable(copied ? "neoshot.message.saved_and_copied" : "neoshot.message.saved", link));
-        } catch (Throwable throwable) {
+        } catch (RuntimeException throwable) {
             LOGGER.warn("Could not show the screenshot chat message", throwable);
         }
     }
@@ -615,7 +677,7 @@ public final class NeoshotClient {
             } else {
                 minecraft.execute(task);
             }
-        } catch (Throwable throwable) {
+        } catch (RuntimeException throwable) {
             LOGGER.warn("Could not show a Neoshot message", throwable);
         }
     }

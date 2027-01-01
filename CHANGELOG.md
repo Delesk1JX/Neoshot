@@ -4,6 +4,23 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [1.0.0] - 2027-01-01
+
+### Added
+
+- **Live capture preview** in the Cloth Config settings screen: resolved capture width and height with megapixels, estimated RGBA buffer size in MiB and the resulting file name. The preview updates as width, height, format, filename pattern or aspect ratio change and shows a red validation error when a side exceeds the GPU texture limit or the total size exceeds 64 megapixels.
+- **Aspect-ratio lock** setting `aspectRatio` (default `OFF`) with values `OFF`, `WINDOW`, `RATIO_16_9`, `RATIO_16_10`, `RATIO_4_3`, `RATIO_21_9`, `RATIO_32_9`, `RATIO_1_1` and `RATIO_9_16`. While editing custom size in the settings screen, the other field follows live; 4:3 gives 3840×2880 from a width of 3840 and 2160×2880 from a height of 2160. Captures use the saved `width` and `height`, and presets keep their exact dimensions and reset the lock to `OFF`.
+- **More filename placeholders**: `%date%` (`yyyy-MM-dd`), `%dimension%`, `%biome%`, `%player%` and `%counter%` (five-digit per-session capture number: `00001`, `00002`, …). Outside a world the world, dimension and biome placeholders use `no_world` and the player placeholder uses `no_player`.
+- **Save indicator** setting `showSaveIndicator` (default `true`): shows "Saving screenshot…" or "Copying screenshot…" on the action bar while a capture is being saved or copied, with a toggle in the Cloth Config screen and `neoshot.json`.
+
+### Changed
+
+- All new labels, tooltips, preview lines and action-bar messages are translated into all 19 supported languages.
+- 26.x shared sources were consolidated into `26-shared/` (platform, image writer, events, mixin, Cloth screen and helpers) and `26.3-4-shared/` (26.3/26.4 client code) to remove duplicated copies.
+- Audited and narrowed `catch (Throwable)` blocks across the capture and UI code to `RuntimeException` or `Exception`, so fatal `Error`s are no longer swallowed; capture setup and frame-grab cleanup still restores the window and resources before rethrowing an `Error`.
+- Existing configs receive defaults `showSaveIndicator = true` and `aspectRatio = OFF` on load; presets in the settings screen store exact dimensions and set `aspectRatio = OFF`.
+- Added the CurseForge badge and links to the English and Russian READMEs, updated the store descriptions and verification notes, and recorded the user's manual confirmation that the mod works on other versions and that clipboard copying works normally.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
@@ -96,6 +113,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[1.0.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v1.0.0
 [0.3.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.3.0
 [0.2.4]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.4
 [0.2.3]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.3

@@ -175,7 +175,7 @@ public final class CaptureQueue {
             if (started.compareAndSet(false, true)) {
                 try {
                     cleanup.run();
-                } catch (Throwable ignored) {
+                } catch (RuntimeException ignored) {
                     // The image and file are best-effort cleanup during shutdown.
                 } finally {
                     release(reservation);

@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Ekraanipildid",
   "neoshot.config.filename": "Failinime mall",
-  "neoshot.config.filename.tooltip": "%time% lisab kuupäeva ja kellaaja, %world% maailma või serveri nime, %width% ja %height% pildi suuruse ning %format% failivormingu.",
+  "neoshot.config.filename.tooltip": "%time% lisab kuupäeva ja kellaaja, %date% kuupäeva, %world% maailma või serveri nime, %dimension% mõõtme, %biome% bioomi, %player% mängija nime, %counter% seansi pildinumbri, %width% ja %height% pildi suuruse ning %format% failivormingu.",
   "neoshot.config.override": "Kasuta Neoshoti tavalise ekraanipildi klahvi jaoks",
   "neoshot.config.hide_hud": "Peida HUD piltidel",
   "neoshot.config.hide_hud.tooltip": "HUD peidetakse pildistamise ajaks ja taastatakse pärast.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [sekundit] ? tee ekraanipilt valikulise 0?30 s loendusega; /neoshot folder ? ava ekraanipiltide kaust.",
   "neoshot.command.busy": "Ekraanipilti tehakse juba.",
   "neoshot.command.folder_opened": "Ekraanipiltide kaust avati.",
-  "neoshot.message.queue_full": "Eelmist ekraanipilti salvestatakse veel. Proovi hetke p?rast uuesti."
+  "neoshot.message.queue_full": "Eelmist ekraanipilti salvestatakse veel. Proovi hetke p?rast uuesti.",
+  "neoshot.config.aspect_ratio": "Kuvasuhe (kohandatud suurus)",
+  "neoshot.config.aspect_ratio.tooltip": "Seob laiuse ja kõrguse kohandatud suuruse muutmisel sellel ekraanil. Pildistamisel kasutatakse salvestatud laiust ja kõrgust.",
+  "neoshot.config.aspect_ratio.off": "Vaba",
+  "neoshot.config.aspect_ratio.window": "Akna järgi",
+  "neoshot.config.preview": "Pildi eelvaade",
+  "neoshot.config.preview.resolution": "Pilt: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "RGBA-puhver: %s MiB",
+  "neoshot.config.preview.filename": "Failinimi: %s",
+  "neoshot.config.preview.invalid": "Pildi suurus pole saadaval: %s",
+  "neoshot.config.show_save_indicator": "Näita salvestamise indikaatorit",
+  "neoshot.config.show_save_indicator.tooltip": "Näitab tegevusribal lühikest teadet, kuni ekraanipilti salvestatakse või kopeeritakse.",
+  "neoshot.message.saving": "Ekraanipildi salvestamine…",
+  "neoshot.message.copying": "Ekraanipildi kopeerimine…"
 }

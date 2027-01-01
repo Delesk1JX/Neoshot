@@ -60,6 +60,7 @@ repositories {
 sourceSets {
     main {
         java.srcDir rootProject.file('../common/src/main/java')
+        java.srcDir rootProject.file('../26-shared/src/main/java')
         resources.srcDir rootProject.file('../common/src/main/resources')
     }
 }

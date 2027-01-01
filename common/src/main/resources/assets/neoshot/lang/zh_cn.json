@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "截图",
   "neoshot.config.filename": "文件名格式",
-  "neoshot.config.filename.tooltip": "%time% 替换为日期和时间，%world% 替换为世界或服务器名称，%width% 和 %height% 替换为截图尺寸，%format% 替换为文件格式。",
+  "neoshot.config.filename.tooltip": "%time% 替换为日期和时间，%date% 替换为日期，%world% 替换为世界或服务器名称，%dimension% 替换为维度，%biome% 替换为生物群系，%player% 替换为玩家名称，%counter% 替换为本次会话的截图编号，%width% 和 %height% 替换为截图尺寸，%format% 替换为文件格式。",
   "neoshot.config.override": "使用 Neoshot 处理原版截图按键",
   "neoshot.config.hide_hud": "截图时隐藏 HUD",
   "neoshot.config.hide_hud.tooltip": "拍摄期间隐藏 HUD，完成后恢复。",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [?] ? ??????? 0?30 ??????/neoshot folder ? ????????",
   "neoshot.command.busy": "正在拍摄截图。",
   "neoshot.command.folder_opened": "已打开截图文件夹。",
-  "neoshot.message.queue_full": "?????????????????"
+  "neoshot.message.queue_full": "?????????????????",
+  "neoshot.config.aspect_ratio": "宽高比（自定义尺寸）",
+  "neoshot.config.aspect_ratio.tooltip": "在此界面编辑自定义尺寸时联动宽度和高度。截图使用保存的宽度和高度。",
+  "neoshot.config.aspect_ratio.off": "自由",
+  "neoshot.config.aspect_ratio.window": "跟随窗口",
+  "neoshot.config.preview": "截图预览",
+  "neoshot.config.preview.resolution": "截图：%s × %s（%s 百万像素）",
+  "neoshot.config.preview.memory": "RGBA 缓冲区：%s MiB",
+  "neoshot.config.preview.filename": "文件名：%s",
+  "neoshot.config.preview.invalid": "无法使用该截图尺寸：%s",
+  "neoshot.config.show_save_indicator": "显示保存指示器",
+  "neoshot.config.show_save_indicator.tooltip": "保存或复制截图时在动作栏显示简短消息。",
+  "neoshot.message.saving": "正在保存截图…",
+  "neoshot.message.copying": "正在复制截图…"
 }

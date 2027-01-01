@@ -25,7 +25,9 @@ public final class NeoshotConfig {
     public boolean saveFile = true;
     public boolean copyToClipboard = true;
     public boolean disableGuiScaling = false;
+    public boolean showSaveIndicator = true;
     public ResolutionMode resolutionMode = ResolutionMode.CUSTOM;
+    public AspectRatioMode aspectRatio = AspectRatioMode.OFF;
     public int width = DEFAULT_WIDTH;
     public int height = DEFAULT_HEIGHT;
     public int windowScale = DEFAULT_WINDOW_SCALE;
@@ -46,7 +48,9 @@ public final class NeoshotConfig {
         copy.saveFile = this.saveFile;
         copy.copyToClipboard = this.copyToClipboard;
         copy.disableGuiScaling = this.disableGuiScaling;
+        copy.showSaveIndicator = this.showSaveIndicator;
         copy.resolutionMode = this.resolutionMode;
+        copy.aspectRatio = this.aspectRatio;
         copy.width = this.width;
         copy.height = this.height;
         copy.windowScale = this.windowScale;
@@ -69,6 +73,9 @@ public final class NeoshotConfig {
         }
         if (result.resolutionMode == null) {
             result.resolutionMode = ResolutionMode.CUSTOM;
+        }
+        if (result.aspectRatio == null) {
+            result.aspectRatio = AspectRatioMode.OFF;
         }
         result.width = clamp(result.width, 1, MAX_DIMENSION);
         result.height = clamp(result.height, 1, MAX_DIMENSION);

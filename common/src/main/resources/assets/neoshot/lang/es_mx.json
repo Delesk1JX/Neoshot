@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Capturas de pantalla",
   "neoshot.config.filename": "Patrón de nombre de archivo",
-  "neoshot.config.filename.tooltip": "%time% añade la fecha y la hora, %world% el nombre del mundo o servidor, %width% y %height% el tamaño de la captura, y %format% el formato del archivo.",
+  "neoshot.config.filename.tooltip": "%time% añade la fecha y la hora, %date% la fecha, %world% el nombre del mundo o servidor, %dimension% la dimensión, %biome% el bioma, %player% el nombre del jugador, %counter% el número de captura de la sesión, %width% y %height% el tamaño de la captura, y %format% el formato del archivo.",
   "neoshot.config.override": "Usar Neoshot para la tecla normal de captura",
   "neoshot.config.hide_hud": "Ocultar el HUD en las capturas",
   "neoshot.config.hide_hud.tooltip": "El HUD se oculta durante la captura y se restaura después.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [segundos] ? tomar una captura con una cuenta atr?s opcional de 0 a 30 s; /neoshot folder ? abrir la carpeta de capturas.",
   "neoshot.command.busy": "Ya se está tomando una captura.",
   "neoshot.command.folder_opened": "Carpeta de capturas abierta.",
-  "neoshot.message.queue_full": "La captura anterior a?n se est? guardando. Int?ntalo de nuevo en un momento."
+  "neoshot.message.queue_full": "La captura anterior a?n se est? guardando. Int?ntalo de nuevo en un momento.",
+  "neoshot.config.aspect_ratio": "Proporción (tamaño personalizado)",
+  "neoshot.config.aspect_ratio.tooltip": "Vincula el ancho y la altura al editar el tamaño personalizado en esta pantalla. Las capturas usan los valores guardados.",
+  "neoshot.config.aspect_ratio.off": "Libre",
+  "neoshot.config.aspect_ratio.window": "Como la ventana",
+  "neoshot.config.preview": "Vista previa de la captura",
+  "neoshot.config.preview.resolution": "Captura: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "Búfer RGBA: %s MiB",
+  "neoshot.config.preview.filename": "Nombre del archivo: %s",
+  "neoshot.config.preview.invalid": "Tamaño de captura no disponible: %s",
+  "neoshot.config.show_save_indicator": "Mostrar indicador de guardado",
+  "neoshot.config.show_save_indicator.tooltip": "Muestra un mensaje breve en la barra de acción mientras se guarda o copia la captura.",
+  "neoshot.message.saving": "Guardando captura…",
+  "neoshot.message.copying": "Copiando captura…"
 }

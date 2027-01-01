@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Skärmbilder",
   "neoshot.config.filename": "Mönster för filnamn",
-  "neoshot.config.filename.tooltip": "%time% lägger till datum och tid, %world% namnet på världen eller servern, %width% och %height% bildens storlek och %format% filformatet.",
+  "neoshot.config.filename.tooltip": "%time% lägger till datum och tid, %date% datumet, %world% namnet på världen eller servern, %dimension% dimensionen, %biome% bion, %player% spelarnamnet, %counter% sessionens bildnummer, %width% och %height% bildens storlek och %format% filformatet.",
   "neoshot.config.override": "Använd Neoshot för den vanliga skärmbildsknappen",
   "neoshot.config.hide_hud": "Dölj HUD:en i tagningar",
   "neoshot.config.hide_hud.tooltip": "HUD:en döljs under tagningen och återställs efteråt.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [sekunder] ? ta en sk?rmbild med en valfri nedr?kning p? 0?30 s; /neoshot folder ? ?ppna sk?rmbildsmappen.",
   "neoshot.command.busy": "En skärmbild tas redan.",
   "neoshot.command.folder_opened": "Skärmbildsmappen öppnades.",
-  "neoshot.message.queue_full": "Den f?rra sk?rmbilden sparas fortfarande. F?rs?k igen om en stund."
+  "neoshot.message.queue_full": "Den f?rra sk?rmbilden sparas fortfarande. F?rs?k igen om en stund.",
+  "neoshot.config.aspect_ratio": "Bildförhållande (egen storlek)",
+  "neoshot.config.aspect_ratio.tooltip": "Länkar bredd och höjd när du redigerar egen storlek på den här skärmen. Tagningar använder den sparade bredden och höjden.",
+  "neoshot.config.aspect_ratio.off": "Fritt",
+  "neoshot.config.aspect_ratio.window": "Som fönstret",
+  "neoshot.config.preview": "Förhandsvisning",
+  "neoshot.config.preview.resolution": "Tagning: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "RGBA-buffert: %s MiB",
+  "neoshot.config.preview.filename": "Filnamn: %s",
+  "neoshot.config.preview.invalid": "Tagningens storlek är inte tillgänglig: %s",
+  "neoshot.config.show_save_indicator": "Visa sparindikator",
+  "neoshot.config.show_save_indicator.tooltip": "Visar ett kort meddelande i åtgärdsfältet medan skärmbilden sparas eller kopieras.",
+  "neoshot.message.saving": "Sparar skärmbild…",
+  "neoshot.message.copying": "Kopierar skärmbild…"
 }

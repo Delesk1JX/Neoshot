@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Скриншоты",
   "neoshot.config.filename": "Шаблон имени файла",
-  "neoshot.config.filename.tooltip": "%time% добавляет дату и время, %world% — название мира или сервера, %width% и %height% — размер снимка, %format% — формат файла.",
+  "neoshot.config.filename.tooltip": "%time% добавляет дату и время, %date% — дату, %world% — название мира или сервера, %dimension% — измерение, %biome% — биом, %player% — имя игрока, %counter% — номер снимка за сессию, %width% и %height% — размер снимка, %format% — формат файла.",
   "neoshot.config.override": "Использовать Neoshot для обычной клавиши скриншота",
   "neoshot.config.hide_hud": "Скрывать HUD на снимках",
   "neoshot.config.hide_hud.tooltip": "HUD скрывается на время съёмки и возвращается после неё.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [???????] ? ??????? ???????? ? ?????????????? ???????? 0?30 ?; /neoshot folder ? ??????? ????? ??????????.",
   "neoshot.command.busy": "Скриншот уже снимается.",
   "neoshot.command.folder_opened": "Папка скриншотов открыта.",
-  "neoshot.message.queue_full": "?????????? ???????? ??? ???????????. ?????????? ????? ???? ??????."
+  "neoshot.message.queue_full": "?????????? ???????? ??? ???????????. ?????????? ????? ???? ??????.",
+  "neoshot.config.aspect_ratio": "Пропорции (свой размер)",
+  "neoshot.config.aspect_ratio.tooltip": "Связывает ширину и высоту при редактировании своего размера на этом экране. Для съёмки используются сохранённые ширина и высота.",
+  "neoshot.config.aspect_ratio.off": "Свободно",
+  "neoshot.config.aspect_ratio.window": "Как у окна",
+  "neoshot.config.preview": "Превью снимка",
+  "neoshot.config.preview.resolution": "Снимок: %s × %s (%s Мп)",
+  "neoshot.config.preview.memory": "Буфер RGBA: %s МиБ",
+  "neoshot.config.preview.filename": "Имя файла: %s",
+  "neoshot.config.preview.invalid": "Размер снимка недоступен: %s",
+  "neoshot.config.show_save_indicator": "Показывать индикатор сохранения",
+  "neoshot.config.show_save_indicator.tooltip": "Показывает короткое сообщение в action bar, пока скриншот сохраняется или копируется.",
+  "neoshot.message.saving": "Сохранение скриншота…",
+  "neoshot.message.copying": "Копирование скриншота…"
 }

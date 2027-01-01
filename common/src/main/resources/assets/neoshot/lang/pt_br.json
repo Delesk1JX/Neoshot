@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Capturas de tela",
   "neoshot.config.filename": "Padrão do nome do arquivo",
-  "neoshot.config.filename.tooltip": "%time% adiciona data e hora, %world% o nome do mundo ou servidor, %width% e %height% o tamanho da captura e %format% o formato do arquivo.",
+  "neoshot.config.filename.tooltip": "%time% adiciona data e hora, %date% a data, %world% o nome do mundo ou servidor, %dimension% a dimensão, %biome% o bioma, %player% o nome do jogador, %counter% o número da captura na sessão, %width% e %height% o tamanho da captura e %format% o formato do arquivo.",
   "neoshot.config.override": "Usar o Neoshot na tecla normal de captura",
   "neoshot.config.hide_hud": "Ocultar o HUD nas capturas",
   "neoshot.config.hide_hud.tooltip": "O HUD fica oculto durante a captura e é restaurado depois.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [segundos] ? tirar uma captura com uma contagem regressiva opcional de 0 a 30 s; /neoshot folder ? abrir a pasta de capturas.",
   "neoshot.command.busy": "Uma captura já está sendo feita.",
   "neoshot.command.folder_opened": "Pasta de capturas aberta.",
-  "neoshot.message.queue_full": "A captura anterior ainda est? sendo salva. Tente novamente em instantes."
+  "neoshot.message.queue_full": "A captura anterior ainda est? sendo salva. Tente novamente em instantes.",
+  "neoshot.config.aspect_ratio": "Proporção (tamanho personalizado)",
+  "neoshot.config.aspect_ratio.tooltip": "Vincula largura e altura ao editar o tamanho personalizado nesta tela. As capturas usam os valores salvos.",
+  "neoshot.config.aspect_ratio.off": "Livre",
+  "neoshot.config.aspect_ratio.window": "Como a janela",
+  "neoshot.config.preview": "Prévia da captura",
+  "neoshot.config.preview.resolution": "Captura: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "Buffer RGBA: %s MiB",
+  "neoshot.config.preview.filename": "Nome do arquivo: %s",
+  "neoshot.config.preview.invalid": "Tamanho da captura indisponível: %s",
+  "neoshot.config.show_save_indicator": "Mostrar indicador de salvamento",
+  "neoshot.config.show_save_indicator.tooltip": "Mostra uma mensagem curta na barra de ação enquanto a captura é salva ou copiada.",
+  "neoshot.message.saving": "Salvando captura…",
+  "neoshot.message.copying": "Copiando captura…"
 }

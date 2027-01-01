@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Schermafbeeldingen",
   "neoshot.config.filename": "Bestandsnaampatroon",
-  "neoshot.config.filename.tooltip": "%time% voegt datum en tijd toe, %world% de naam van de wereld of server, %width% en %height% de opnamegrootte en %format% het bestandsformaat.",
+  "neoshot.config.filename.tooltip": "%time% voegt datum en tijd toe, %date% de datum, %world% de naam van de wereld of server, %dimension% de dimensie, %biome% het bioom, %player% de spelersnaam, %counter% het opnamenummer van de sessie, %width% en %height% de opnamegrootte en %format% het bestandsformaat.",
   "neoshot.config.override": "Neoshot gebruiken voor de normale screenshottoets",
   "neoshot.config.hide_hud": "HUD verbergen op opnamen",
   "neoshot.config.hide_hud.tooltip": "De HUD wordt tijdens de opname verborgen en daarna hersteld.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [seconden] ? schermafbeelding maken met een optionele aftelling van 0?30 s; /neoshot folder ? schermafbeeldingenmap openen.",
   "neoshot.command.busy": "Er wordt al een schermafbeelding gemaakt.",
   "neoshot.command.folder_opened": "Schermafbeeldingenmap geopend.",
-  "neoshot.message.queue_full": "De vorige schermafbeelding wordt nog opgeslagen. Probeer het zo opnieuw."
+  "neoshot.message.queue_full": "De vorige schermafbeelding wordt nog opgeslagen. Probeer het zo opnieuw.",
+  "neoshot.config.aspect_ratio": "Beeldverhouding (eigen grootte)",
+  "neoshot.config.aspect_ratio.tooltip": "Koppelt breedte en hoogte bij het bewerken van de eigen grootte op dit scherm. Opnamen gebruiken de opgeslagen breedte en hoogte.",
+  "neoshot.config.aspect_ratio.off": "Vrij",
+  "neoshot.config.aspect_ratio.window": "Zoals venster",
+  "neoshot.config.preview": "Opnamevoorbeeld",
+  "neoshot.config.preview.resolution": "Opname: %s × %s (%s MP)",
+  "neoshot.config.preview.memory": "RGBA-buffer: %s MiB",
+  "neoshot.config.preview.filename": "Bestandsnaam: %s",
+  "neoshot.config.preview.invalid": "Opnamegrootte niet beschikbaar: %s",
+  "neoshot.config.show_save_indicator": "Opslagindicator tonen",
+  "neoshot.config.show_save_indicator.tooltip": "Toont een korte actiebalkmelding terwijl de schermafbeelding wordt opgeslagen of gekopieerd.",
+  "neoshot.message.saving": "Schermafbeelding opslaan…",
+  "neoshot.message.copying": "Schermafbeelding kopiëren…"
 }

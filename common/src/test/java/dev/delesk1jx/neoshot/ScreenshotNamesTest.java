@@ -33,6 +33,17 @@ class ScreenshotNamesTest {
     }
 
     @Test
+    void expandsExtendedPlaceholders() {
+        ScreenshotContext context = new ScreenshotContext(
+                "2027-01-01_12.30.00", "2027-01-01", "My World", "the_nether", "cherry_grove", "Steve", "00042");
+        assertEquals("shot_2027-01-01_the_nether_cherry_grove_Steve_00042_1920x1080_png",
+                ScreenshotNames.expand("shot_%date%_%dimension%_%biome%_%player%_%counter%_%width%x%height%_%format%",
+                        context, 1920, 1080, FileFormat.PNG));
+        assertEquals("00001", ScreenshotNames.counter(1));
+        assertEquals("2027-01-01", ScreenshotNames.date(java.time.LocalDateTime.of(2027, 1, 1, 12, 30)));
+    }
+
+    @Test
     void removesPathSeparatorsAndReservedCharacters() {
         assertEquals("a_b_c_d_e_f", ScreenshotNames.expand("a/b\\c:d*e?f", "", ""));
     }

@@ -3,7 +3,7 @@
   "neoshot.config.title": "Neoshot",
   "neoshot.config.category": "Знімки екрана",
   "neoshot.config.filename": "Шаблон назви файлу",
-  "neoshot.config.filename.tooltip": "%time% додає дату й час, %world% — назву світу або сервера, %width% і %height% — розмір знімка, %format% — формат файлу.",
+  "neoshot.config.filename.tooltip": "%time% додає дату й час, %date% — дату, %world% — назву світу або сервера, %dimension% — вимір, %biome% — біом, %player% — ім’я гравця, %counter% — номер знімка за сесію, %width% і %height% — розмір знімка, %format% — формат файлу.",
   "neoshot.config.override": "Використовувати Neoshot для звичайної клавіші знімка",
   "neoshot.config.hide_hud": "Ховати HUD на знімках",
   "neoshot.config.hide_hud.tooltip": "HUD ховається на час зйомки, а потім повертається.",
@@ -54,5 +54,18 @@
   "neoshot.command.help": "/neoshot capture [???????] ? ??????? ?????? ?? ?????????????? ???????? 0?30 ?; /neoshot folder ? ???????? ????? ???????.",
   "neoshot.command.busy": "Знімок уже робиться.",
   "neoshot.command.folder_opened": "Папку знімків відкрито.",
-  "neoshot.message.queue_full": "?????????? ?????? ?? ????????????. ????????? ?? ????."
+  "neoshot.message.queue_full": "?????????? ?????? ?? ????????????. ????????? ?? ????.",
+  "neoshot.config.aspect_ratio": "Пропорції (власний розмір)",
+  "neoshot.config.aspect_ratio.tooltip": "Пов’язує ширину й висоту під час редагування власного розміру на цьому екрані. Для зйомки використовуються збережені ширина й висота.",
+  "neoshot.config.aspect_ratio.off": "Вільно",
+  "neoshot.config.aspect_ratio.window": "Як у вікна",
+  "neoshot.config.preview": "Попередній перегляд знімка",
+  "neoshot.config.preview.resolution": "Знімок: %s × %s (%s Мп)",
+  "neoshot.config.preview.memory": "Буфер RGBA: %s МіБ",
+  "neoshot.config.preview.filename": "Ім’я файлу: %s",
+  "neoshot.config.preview.invalid": "Розмір знімка недоступний: %s",
+  "neoshot.config.show_save_indicator": "Показувати індикатор збереження",
+  "neoshot.config.show_save_indicator.tooltip": "Показує коротке повідомлення в action bar, поки знімок зберігається або копіюється.",
+  "neoshot.message.saving": "Збереження знімка…",
+  "neoshot.message.copying": "Копіювання знімка…"
 }
