@@ -109,17 +109,31 @@ jobs:
           pattern: neoshot-*
           merge-multiple: true
 
+      - name: Prepare release notes from CHANGELOG
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          tag = os.environ["GITHUB_REF_NAME"]
+          version = tag.removeprefix("v")
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|^\[[^\]]+\]: |\Z)", text, re.M | re.S)
+          if not match:
+              raise SystemExit(f"No CHANGELOG entry found for {version}")
+          body = (
+              f"Neoshot {tag} — high-resolution screenshots for Forge 1.20.1 and "
+              "NeoForge 1.21.1, 26.1.2, 26.3 and 26.4 (including 26.4.1).\n\n"
+              + match.group(1).strip()
+              + "\n\nJars attached: Forge 1.20.1, NeoForge 1.21.1, 26.1.2, 26.3 and 26.4 "
+              "(the 26.4 jar also supports 26.4.1). Cloth Config is optional. "
+              "Full history: [CHANGELOG.md](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.md) "
+              "([по-русски](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.ru.md)).\n"
+          )
+          pathlib.Path("release-notes.md").write_text(body, encoding="utf-8")
+          PY
+
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           files: release/*.jar
           generate_release_notes: true
-          body: |
-            Neoshot ${{ github.ref_name }} — high-resolution screenshots for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4.
-
-            - Copy captures to the clipboard as PNG (on by default), configurable JPEG quality, capture countdown, 4K/8K/Ultrawide presets, `/neoshot capture [seconds]` and `/neoshot folder`, and an Open folder button.
-            - Live capture preview in the settings screen, aspect-ratio lock for custom sizes (including 4:3), new filename placeholders `%date%`, `%dimension%`, `%biome%`, `%player%` and `%counter%`, and a configurable save indicator.
-            - Settings fixes: the filename-pattern tooltip renders placeholders literally (including `%date%`, `%dimension%` and `%format%`, restored after the loader's format rewrite), long preview lines wrap inside the preview row, and tooltips on custom settings rows wrap to the screen width.
-            - `neoshot-*+26.4-neoforge.jar` supports both Minecraft 26.4 and 26.4.1. NeoForge builds for 26.4 are still beta.
-            - Cloth Config is optional on every version; without it the settings screen shows the path to `config/neoshot.json` and an Open folder button.
-            - Full notes for every release are in [CHANGELOG.md](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.md) ([по-русски](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.ru.md)).
+          body_path: release-notes.md
