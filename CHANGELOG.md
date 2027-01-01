@@ -4,6 +4,26 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [0.2.1] - 2027-01-01
+
+### Fixed
+
+- Screenshot names are now reserved atomically before a capture starts, encoded into a temporary file and moved into place only after encoding succeeds. Cancelled or failed captures remove their placeholder instead of overwriting an earlier screenshot.
+- Screenshot saving and clipboard copying now use a bounded queue: at most two in-flight images and 64 megapixels in total. A capture requested while the queue is full is refused with a chat message instead of letting queued images exhaust memory.
+- The macOS `osascript` clipboard copy now enforces its 15-second timeout even if the process writes output or hangs.
+- Pending screenshot writes are flushed for up to 10 seconds on JVM shutdown; queued tasks that cannot finish are cancelled and their images and reserved files are cleaned up.
+- `ConfigStore` now separates read, parse and write errors. A valid config is no longer moved to `.broken` when a rewrite fails, and older broken backups are kept as `.broken.2`, `.broken.3` and so on.
+- `/neoshot capture` now reports failure when the capture cannot be prepared instead of always returning success.
+- Filename sanitization works on Unicode code points and limits the prefix to 180 UTF-8 bytes, re-checks for empty names after truncation and avoids Windows reserved names (`CON`, `NUL`, `COM1` and others).
+- The capture countdown now uses real elapsed time (capped at one second per frame) and pauses while the window is minimized, so it no longer slows down at low FPS.
+- The Cloth Config resolution mode now uses a custom cycling button instead of reflecting into Cloth Config internals, removing the broken `forceCustom` fallback.
+- `gradlew` scripts are executable in Git again.
+
+### Changed
+
+- `v0.2.0` is marked as a prerelease and superseded by `v0.2.1`.
+- Added automated tests for queue limits and shutdown, atomic file writing, concurrent name reservation, config write failures and migration, Unicode filenames, and locale key/placeholder consistency.
+
 ## [0.2.0] - 2027-01-01
 
 ### Added
@@ -48,6 +68,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[0.2.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.0
 [0.1.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.1.0

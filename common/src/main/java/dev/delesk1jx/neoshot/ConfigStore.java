@@ -27,26 +27,7 @@ public final class ConfigStore {
     }
 
     public NeoshotConfig load(Consumer<String> warningSink) {
-        try {
-            if (!Files.exists(file)) {
-                NeoshotConfig defaults = NeoshotConfig.defaults();
-                save(defaults);
-                return defaults;
-            }
-
-            String json = Files.readString(file, StandardCharsets.UTF_8);
-            NeoshotConfig parsed = GSON.fromJson(json, NeoshotConfig.class);
-            if (parsed == null) {
-                throw new JsonParseException("Configuration is empty");
-            }
-            NeoshotConfig normalized = parsed.normalized();
-            if (!GSON.toJson(normalized).equals(GSON.toJson(parsed))) {
-                save(normalized);
-            }
-            return normalized;
-        } catch (Exception exception) {
-            warningSink.accept("Could not read " + file.getFileName() + " (" + exception.getMessage() + "); using defaults");
-            backupBrokenConfig();
+        if (!Files.exists(file)) {
             NeoshotConfig defaults = NeoshotConfig.defaults();
             try {
                 save(defaults);
@@ -55,6 +36,42 @@ public final class ConfigStore {
             }
             return defaults;
         }
+
+        String json;
+        try {
+            json = Files.readString(file, StandardCharsets.UTF_8);
+        } catch (IOException readException) {
+            warningSink.accept("Could not read " + file.getFileName() + " (" + readException.getMessage() + "); using defaults");
+            return NeoshotConfig.defaults();
+        }
+
+        NeoshotConfig parsed;
+        try {
+            parsed = GSON.fromJson(json, NeoshotConfig.class);
+            if (parsed == null) {
+                throw new JsonParseException("Configuration is empty");
+            }
+        } catch (RuntimeException parseException) {
+            warningSink.accept("Could not parse " + file.getFileName() + " (" + parseException.getMessage() + "); using defaults");
+            backupBrokenConfig(warningSink);
+            NeoshotConfig defaults = NeoshotConfig.defaults();
+            try {
+                save(defaults);
+            } catch (IOException saveException) {
+                warningSink.accept("Could not write default configuration: " + saveException.getMessage());
+            }
+            return defaults;
+        }
+
+        NeoshotConfig normalized = parsed.normalized();
+        if (!GSON.toJson(normalized).equals(GSON.toJson(parsed))) {
+            try {
+                save(normalized);
+            } catch (IOException saveException) {
+                warningSink.accept("Could not rewrite normalized " + file.getFileName() + " (" + saveException.getMessage() + "); keeping loaded values");
+            }
+        }
+        return normalized;
     }
 
     public void save(NeoshotConfig config) throws IOException {
@@ -73,15 +90,20 @@ public final class ConfigStore {
         }
     }
 
-    private void backupBrokenConfig() {
+    private void backupBrokenConfig(Consumer<String> warningSink) {
         if (!Files.exists(file)) {
             return;
         }
         try {
             Path backup = file.resolveSibling(file.getFileName() + ".broken");
-            Files.move(file, backup, StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException ignored) {
-            // The defaults are still written; losing the backup is preferable to blocking startup.
+            int suffix = 2;
+            while (Files.exists(backup)) {
+                backup = file.resolveSibling(file.getFileName() + ".broken." + suffix);
+                suffix++;
+            }
+            Files.move(file, backup);
+        } catch (IOException exception) {
+            warningSink.accept("Could not back up broken configuration: " + exception.getMessage());
         }
     }
 }

@@ -8,15 +8,10 @@ import dev.delesk1jx.neoshot.legacy.NeoshotLegacy;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
-import me.shedaniel.clothconfig2.gui.entries.EnumListEntry;
 import me.shedaniel.clothconfig2.gui.entries.IntegerListEntry;
-import me.shedaniel.clothconfig2.gui.entries.SelectionListEntry;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-
-import java.lang.reflect.Field;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /** Isolated so that Cloth Config classes are only loaded when the mod is installed. */
 final class ClothScreens {
@@ -25,16 +20,11 @@ final class ClothScreens {
 
     static Screen create(Screen parent) {
         NeoshotConfig draft = NeoshotLegacy.config();
-        boolean[] forceCustom = {false};
+        boolean[] modeEdited = {false};
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(parent)
                 .setTitle(Component.translatable("neoshot.config.title"))
-                .setSavingRunnable(() -> {
-                    if (forceCustom[0]) {
-                        draft.resolutionMode = ResolutionMode.CUSTOM;
-                    }
-                    NeoshotLegacy.saveConfig(draft);
-                });
+                .setSavingRunnable(() -> NeoshotLegacy.saveConfig(draft));
         ConfigEntryBuilder entries = builder.entryBuilder();
         ConfigCategory category = builder.getOrCreateCategory(Component.translatable("neoshot.config.category"));
 
@@ -73,14 +63,14 @@ final class ClothScreens {
                 .setSaveConsumer(value -> draft.disableGuiScaling = value)
                 .build());
 
-        EnumListEntry<ResolutionMode> modeEntry = entries.startEnumSelector(Component.translatable("neoshot.config.resolution_mode"),
-                        ResolutionMode.class, draft.resolutionMode)
-                .setDefaultValue(ResolutionMode.CUSTOM)
-                .setEnumNameProvider(mode -> Component.translatable(resolutionModeKey((ResolutionMode) mode)))
-                .setTooltip(Component.translatable("neoshot.config.resolution_mode.tooltip"))
-                .setSaveConsumer(value -> draft.resolutionMode = forceCustom[0] ? ResolutionMode.CUSTOM : value)
-                .build();
-        category.addEntry(modeEntry);
+        Button[] modeButton = new Button[1];
+        modeButton[0] = ButtonRowEntry.button(modeLabel(draft.resolutionMode), 170, () -> {
+            draft.resolutionMode = nextMode(draft.resolutionMode);
+            modeEdited[0] = true;
+            modeButton[0].setMessage(modeLabel(draft.resolutionMode));
+        });
+        category.addEntry(new ButtonRowEntry(Component.translatable("neoshot.config.resolution_mode"), modeButton[0])
+                .setEditedSupplier(() -> modeEdited[0]));
 
         int maxDimension = NeoshotLegacy.maxDimension();
 
@@ -140,11 +130,11 @@ final class ClothScreens {
 
         category.addEntry(new ButtonRowEntry(Component.translatable("neoshot.config.presets"),
                 ButtonRowEntry.button(Component.translatable("neoshot.config.preset.4k"), 58,
-                        () -> applyPreset(ResolutionMode.UHD_4K, draft, widthEntry, heightEntry, modeEntry, forceCustom)),
+                        () -> applyPreset(ResolutionMode.UHD_4K, draft, widthEntry, heightEntry, modeButton[0], modeEdited)),
                 ButtonRowEntry.button(Component.translatable("neoshot.config.preset.8k"), 58,
-                        () -> applyPreset(ResolutionMode.UHD_8K, draft, widthEntry, heightEntry, modeEntry, forceCustom)),
+                        () -> applyPreset(ResolutionMode.UHD_8K, draft, widthEntry, heightEntry, modeButton[0], modeEdited)),
                 ButtonRowEntry.button(Component.translatable("neoshot.config.preset.ultrawide"), 92,
-                        () -> applyPreset(ResolutionMode.ULTRAWIDE, draft, widthEntry, heightEntry, modeEntry, forceCustom))));
+                        () -> applyPreset(ResolutionMode.ULTRAWIDE, draft, widthEntry, heightEntry, modeButton[0], modeEdited))));
 
         category.addEntry(new ButtonRowEntry(Component.translatable("neoshot.config.folder"),
                 ButtonRowEntry.button(Component.translatable("neoshot.config.open_folder"), 120,
@@ -163,36 +153,24 @@ final class ClothScreens {
         };
     }
 
+    private static Component modeLabel(ResolutionMode mode) {
+        return Component.translatable(resolutionModeKey(mode));
+    }
+
+    private static ResolutionMode nextMode(ResolutionMode mode) {
+        ResolutionMode[] values = ResolutionMode.values();
+        return values[(mode.ordinal() + 1) % values.length];
+    }
+
     private static void applyPreset(ResolutionMode preset, NeoshotConfig draft,
                                     IntegerListEntry widthEntry, IntegerListEntry heightEntry,
-                                    EnumListEntry<ResolutionMode> modeEntry, boolean[] forceCustom) {
+                                    Button modeButton, boolean[] modeEdited) {
         draft.resolutionMode = ResolutionMode.CUSTOM;
         draft.width = preset.presetWidth();
         draft.height = preset.presetHeight();
         widthEntry.setValue(Integer.toString(preset.presetWidth()));
         heightEntry.setValue(Integer.toString(preset.presetHeight()));
-        if (!selectEnumValue(modeEntry, ResolutionMode.CUSTOM)) {
-            forceCustom[0] = true;
-        }
-    }
-
-    /** Updates Cloth Config's enum selector without rewriting its UI; field names are stable in Cloth Config. */
-    private static boolean selectEnumValue(EnumListEntry<?> entry, Enum<?> value) {
-        try {
-            Field valuesField = SelectionListEntry.class.getDeclaredField("values");
-            valuesField.setAccessible(true);
-            List<?> values = (List<?>) valuesField.get(entry);
-            int index = values.indexOf(value);
-            if (index < 0) {
-                return false;
-            }
-            Field indexField = SelectionListEntry.class.getDeclaredField("index");
-            indexField.setAccessible(true);
-            ((AtomicInteger) indexField.get(entry)).set(index);
-            return true;
-        } catch (Throwable ignored) {
-            // If Cloth Config internals change, width and height still apply and saving forces Custom size.
-            return false;
-        }
+        modeEdited[0] = true;
+        modeButton.setMessage(modeLabel(ResolutionMode.CUSTOM));
     }
 }

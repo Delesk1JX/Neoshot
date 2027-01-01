@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "已取消截图倒计时。",
   "neoshot.command.help": "/neoshot capture — 拍摄截图；/neoshot folder — 打开截图文件夹。",
   "neoshot.command.busy": "正在拍摄截图。",
-  "neoshot.command.folder_opened": "已打开截图文件夹。"
+  "neoshot.command.folder_opened": "已打开截图文件夹。",
+  "neoshot.message.queue_full": "?????????????????"
 }

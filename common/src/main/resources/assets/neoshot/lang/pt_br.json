@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Contagem regressiva da captura cancelada.",
   "neoshot.command.help": "/neoshot capture — tirar uma captura; /neoshot folder — abrir a pasta de capturas.",
   "neoshot.command.busy": "Uma captura já está sendo feita.",
-  "neoshot.command.folder_opened": "Pasta de capturas aberta."
+  "neoshot.command.folder_opened": "Pasta de capturas aberta.",
+  "neoshot.message.queue_full": "A captura anterior ainda est? sendo salva. Tente novamente em instantes."
 }

@@ -18,21 +18,17 @@ import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /** Client logic for the 26.4 build. The window framebuffer size drives the renderer's capture-sized targets. */
 public final class NeoshotClient {
     public static final String MOD_ID = "neoshot";
     private static final Logger LOGGER = LoggerFactory.getLogger("neoshot");
-    private static final ExecutorService IO = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "Neoshot screenshot writer");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final CaptureQueue IO = new CaptureQueue("Neoshot screenshot writer");
 
     private static volatile NeoshotConfig config = NeoshotConfig.defaults();
     private static ConfigStore configStore;
@@ -50,6 +46,7 @@ public final class NeoshotClient {
         platform = hooks;
         configStore = new ConfigStore(configDirectory);
         config = configStore.load(message -> LOGGER.warn("Neoshot configuration: {}", message));
+        IO.installShutdownHook(10L, TimeUnit.SECONDS);
     }
 
     public static void setCaptureKey(KeyMapping mapping) {
@@ -162,8 +159,7 @@ public final class NeoshotClient {
             startCountdown(snapshot.countdownSeconds);
             return true;
         }
-        startCaptureNow(snapshot, resolved[0], resolved[1]);
-        return true;
+        return startCaptureNow(snapshot, resolved[0], resolved[1]);
     }
 
     private static int[] resolveOrReport(NeoshotConfig snapshot, Window window) {
@@ -233,9 +229,15 @@ public final class NeoshotClient {
         }
     }
 
-    private static void startCaptureNow(NeoshotConfig snapshot, int targetWidth, int targetHeight) {
+    private static boolean startCaptureNow(NeoshotConfig snapshot, int targetWidth, int targetHeight) {
         Minecraft minecraft = Minecraft.getInstance();
         Window window = minecraft.getWindow();
+
+        CaptureQueue.Reservation reservation = IO.tryReserve(targetWidth, targetHeight);
+        if (reservation == null) {
+            sendMessage(Component.translatable("neoshot.message.queue_full").withStyle(ChatFormatting.RED));
+            return false;
+        }
 
         Path file = null;
         if (snapshot.saveFile) {
@@ -245,18 +247,19 @@ public final class NeoshotClient {
                 String timestamp = ScreenshotNames.timestamp(LocalDateTime.now());
                 String prefix = ScreenshotNames.expand(snapshot.filenamePattern, timestamp, currentWorldName(minecraft),
                         targetWidth, targetHeight, snapshot.format);
-                file = ScreenshotNames.uniquePath(directory, prefix, snapshot.format);
+                file = ScreenshotNames.reservePath(directory, prefix, snapshot.format);
             } catch (Exception exception) {
+                reservation.release();
                 LOGGER.error("Could not prepare the screenshot folder", exception);
                 sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(exception.getMessage())).withStyle(ChatFormatting.RED));
-                return;
+                return false;
             }
         }
 
         int[] physicalSize = queryRawFramebuffer(window);
         int physicalWidth = physicalSize[0] > 0 ? physicalSize[0] : window.getWidth();
         int physicalHeight = physicalSize[1] > 0 ? physicalSize[1] : window.getHeight();
-        Job job = new Job(snapshot, file, targetWidth, targetHeight,
+        Job job = new Job(snapshot, file, reservation, targetWidth, targetHeight,
                 window.getWidth(), window.getHeight(), window.getGuiScale(),
                 window.getGuiScaledWidth(), window.getGuiScaledHeight(),
                 window.getScreenWidth(), window.getScreenHeight(), false,
@@ -281,10 +284,16 @@ public final class NeoshotClient {
             minecraft.resizeGui();
             LOGGER.info("Starting {}x{} capture (window was {}x{})", targetWidth, targetHeight,
                     job.originalFramebufferWidth, job.originalFramebufferHeight);
+            return true;
         } catch (Throwable throwable) {
-            restore(minecraft, job);
+            try {
+                restore(minecraft, job);
+            } finally {
+                cancelReservation(job);
+            }
             LOGGER.error("Could not start a Neoshot capture", throwable);
             sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(throwable.getMessage())).withStyle(ChatFormatting.RED));
+            return false;
         }
     }
 
@@ -316,7 +325,11 @@ public final class NeoshotClient {
                     LOGGER.warn("Could not compute the restored framebuffer size", throwable);
                 }
             }
-            restore(minecraft, job, restoreWidth, restoreHeight);
+            try {
+                restore(minecraft, job, restoreWidth, restoreHeight);
+            } finally {
+                cancelReservation(job);
+            }
             LOGGER.warn("Capture cancelled because the physical window size changed from {}x{} to {}x{}",
                     job.originalPhysicalWidth, job.originalPhysicalHeight, rawPhysical[0], rawPhysical[1]);
             sendMessage(Component.translatable("neoshot.message.capture_failed", "the window size changed").withStyle(ChatFormatting.RED));
@@ -331,7 +344,11 @@ public final class NeoshotClient {
             RenderTarget target = minecraft.gameRenderer.mainRenderTarget();
             Screenshot.takeScreenshot(target, image -> handleImage(job, image));
         } catch (Throwable throwable) {
-            restore(minecraft, job, job.originalFramebufferWidth, job.originalFramebufferHeight);
+            try {
+                restore(minecraft, job, job.originalFramebufferWidth, job.originalFramebufferHeight);
+            } finally {
+                cancelReservation(job);
+            }
             LOGGER.error("Could not grab the Neoshot frame", throwable);
             sendMessage(Component.translatable("neoshot.message.capture_failed", String.valueOf(throwable.getMessage())).withStyle(ChatFormatting.RED));
             return;
@@ -346,6 +363,10 @@ public final class NeoshotClient {
             return;
         }
         long now = System.nanoTime();
+        if (Minecraft.getInstance().getWindow().isIconified()) {
+            lastCountdownNanos = now;
+            return;
+        }
         long elapsed = Math.max(0L, now - lastCountdownNanos);
         lastCountdownNanos = now;
         active.advance(elapsed);
@@ -405,17 +426,31 @@ public final class NeoshotClient {
             if (!save && !copy) {
                 image.close();
                 closedHere = true;
+                job.reservation.release();
                 return;
             }
 
-            handedOff = true;
             FileFormat format = job.config.format;
             int jpegQuality = job.config.jpegQuality;
             Path file = job.targetFile;
-            IO.execute(() -> finishImage(image, file, save, copy, format, jpegQuality));
+            handedOff = IO.submit(job.reservation,
+                    () -> finishImage(image, file, save, copy, format, jpegQuality),
+                    () -> {
+                        image.close();
+                        deleteReservedFile(file);
+                    });
+            if (!handedOff) {
+                image.close();
+                closedHere = true;
+                deleteReservedFile(file);
+                job.reservation.release();
+                sendMessage(Component.translatable("neoshot.message.queue_full").withStyle(ChatFormatting.RED));
+            }
         } finally {
             if (!handedOff && !closedHere) {
                 image.close();
+                deleteReservedFile(job.targetFile);
+                job.reservation.release();
             }
         }
     }
@@ -433,6 +468,7 @@ public final class NeoshotClient {
                     saved = true;
                 } catch (Throwable writeFailure) {
                     saveFailure = writeFailure;
+                    deleteReservedFile(file);
                     LOGGER.error("Could not write Neoshot screenshot to {}", file, writeFailure);
                 }
             }
@@ -455,7 +491,8 @@ public final class NeoshotClient {
         final Throwable writeFailure = saveFailure;
         final Throwable clipboardFailure = copyFailure;
         Minecraft minecraft = Minecraft.getInstance();
-        minecraft.execute(() -> {
+        try {
+            minecraft.execute(() -> {
             if (wasSaved) {
                 if (platform != null) {
                     try {
@@ -479,7 +516,29 @@ public final class NeoshotClient {
                 sendMessage(Component.translatable("neoshot.message.clipboard_failed",
                         String.valueOf(clipboardFailure.getMessage())).withStyle(ChatFormatting.RED));
             }
-        });
+            });
+        } catch (RuntimeException scheduleFailure) {
+            LOGGER.warn("Could not schedule the screenshot notification", scheduleFailure);
+        }
+    }
+
+    private static void cancelReservation(Job job) {
+        try {
+            deleteReservedFile(job.targetFile);
+        } finally {
+            job.reservation.release();
+        }
+    }
+
+    private static void deleteReservedFile(Path file) {
+        if (file == null) {
+            return;
+        }
+        try {
+            Files.deleteIfExists(file);
+        } catch (IOException exception) {
+            LOGGER.warn("Could not remove reserved screenshot file {}", file, exception);
+        }
     }
 
     private static int maxTextureSize() {
@@ -571,6 +630,7 @@ public final class NeoshotClient {
     static final class Job {
         final NeoshotConfig config;
         final Path targetFile;
+        final CaptureQueue.Reservation reservation;
         final int targetWidth;
         final int targetHeight;
         final int originalFramebufferWidth;
@@ -589,12 +649,13 @@ public final class NeoshotClient {
         int framesRendered;
         boolean hudToggled;
 
-        Job(NeoshotConfig config, Path targetFile, int targetWidth, int targetHeight,
+        Job(NeoshotConfig config, Path targetFile, CaptureQueue.Reservation reservation, int targetWidth, int targetHeight,
             int originalFramebufferWidth, int originalFramebufferHeight, int originalGuiScale,
             int originalGuiWidth, int originalGuiHeight, int originalScreenWidth, int originalScreenHeight,
             boolean originalHideGui, int originalPhysicalWidth, int originalPhysicalHeight) {
             this.config = config;
             this.targetFile = targetFile;
+            this.reservation = reservation;
             this.targetWidth = targetWidth;
             this.targetHeight = targetHeight;
             this.originalFramebufferWidth = originalFramebufferWidth;

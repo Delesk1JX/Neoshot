@@ -23,8 +23,13 @@ final class ImageWriter {
         int components = image.format().components();
         int quality = Math.max(1, Math.min(100, jpegQuality));
 
-        try (FileChannel channel = FileChannel.open(file, StandardOpenOption.CREATE,
-                StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
+        NeoshotFiles.writeAtomically(file, temp ->
+                encodeTo(temp, pointer, width, height, components, format, quality));
+    }
+
+    private static void encodeTo(Path temp, long pointer, int width, int height, int components,
+                                 FileFormat format, int quality) throws IOException {
+        try (FileChannel channel = FileChannel.open(temp, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
              WriteCallback callback = new WriteCallback(channel)) {
             int written = switch (format) {
                 case PNG -> STBImageWrite.nstbi_write_png_to_func(callback.address(), 0L, width, height, components, pointer, 0);

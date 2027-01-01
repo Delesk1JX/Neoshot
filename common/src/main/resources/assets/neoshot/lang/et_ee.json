@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Ekraanipildi loendus tühistati.",
   "neoshot.command.help": "/neoshot capture — tee ekraanipilt; /neoshot folder — ava ekraanipiltide kaust.",
   "neoshot.command.busy": "Ekraanipilti tehakse juba.",
-  "neoshot.command.folder_opened": "Ekraanipiltide kaust avati."
+  "neoshot.command.folder_opened": "Ekraanipiltide kaust avati.",
+  "neoshot.message.queue_full": "Eelmist ekraanipilti salvestatakse veel. Proovi hetke p?rast uuesti."
 }

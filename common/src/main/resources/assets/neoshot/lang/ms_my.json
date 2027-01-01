@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Kira detik tangkapan skrin dibatalkan.",
   "neoshot.command.help": "/neoshot capture — ambil tangkapan skrin; /neoshot folder — buka folder tangkapan skrin.",
   "neoshot.command.busy": "Tangkapan skrin sedang diambil.",
-  "neoshot.command.folder_opened": "Folder tangkapan skrin dibuka."
+  "neoshot.command.folder_opened": "Folder tangkapan skrin dibuka.",
+  "neoshot.message.queue_full": "Tangkapan skrin sebelumnya masih disimpan. Cuba lagi sebentar lagi."
 }

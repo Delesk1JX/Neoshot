@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Compte à rebours annulé.",
   "neoshot.command.help": "/neoshot capture — prendre une capture ; /neoshot folder — ouvrir le dossier des captures.",
   "neoshot.command.busy": "Une capture est déjà en cours.",
-  "neoshot.command.folder_opened": "Dossier des captures ouvert."
+  "neoshot.command.folder_opened": "Dossier des captures ouvert.",
+  "neoshot.message.queue_full": "La capture pr?c?dente est encore en cours d'enregistrement. R?essayez dans un instant."
 }

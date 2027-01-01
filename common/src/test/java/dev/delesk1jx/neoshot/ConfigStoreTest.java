@@ -77,6 +77,19 @@ class ConfigStoreTest {
     }
 
     @Test
+    void keepsOlderBrokenBackups(@TempDir Path directory) throws Exception {
+        ConfigStore store = new ConfigStore(directory);
+        Files.writeString(directory.resolve("neoshot.json.broken"), "older backup");
+        Files.writeString(store.file(), "{ this is not json");
+
+        store.load(message -> {
+        });
+
+        assertEquals("older backup", Files.readString(directory.resolve("neoshot.json.broken")));
+        assertEquals("{ this is not json", Files.readString(directory.resolve("neoshot.json.broken.2")));
+    }
+
+    @Test
     void oldConfigGetsDefaultsForNewFields(@TempDir Path directory) throws Exception {
         ConfigStore store = new ConfigStore(directory);
         Files.writeString(store.file(), "{\"filenamePattern\":\"old_%time%\",\"width\":1920,\"height\":1080}");
@@ -107,5 +120,22 @@ class ConfigStoreTest {
         assertEquals(NeoshotConfig.MAX_WINDOW_SCALE, loaded.windowScale);
         assertEquals(NeoshotConfig.MAX_COUNTDOWN_SECONDS, loaded.countdownSeconds);
         assertEquals(NeoshotConfig.MIN_JPEG_QUALITY, loaded.jpegQuality);
+    }
+
+    @Test
+    void writeFailureDoesNotBackUpValidConfig(@TempDir Path directory) throws Exception {
+        ConfigStore store = new ConfigStore(directory);
+        Files.writeString(store.file(), "{\"width\":0,\"height\":0}");
+        Files.createDirectory(directory.resolve("neoshot.json.tmp"));
+        List<String> warnings = new ArrayList<>();
+
+        NeoshotConfig loaded = store.load(warnings::add);
+
+        assertEquals(1, loaded.width);
+        assertEquals(1, loaded.height);
+        assertTrue(Files.exists(store.file()));
+        assertFalse(Files.exists(directory.resolve("neoshot.json.broken")));
+        assertFalse(warnings.isEmpty());
+        assertEquals("{\"width\":0,\"height\":0}", Files.readString(store.file()));
     }
 }

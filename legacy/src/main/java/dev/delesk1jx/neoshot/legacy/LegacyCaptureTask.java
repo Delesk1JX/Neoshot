@@ -1,5 +1,6 @@
 package dev.delesk1jx.neoshot.legacy;
 
+import dev.delesk1jx.neoshot.CaptureQueue;
 import dev.delesk1jx.neoshot.NeoshotConfig;
 
 import java.nio.file.Path;
@@ -8,6 +9,7 @@ import java.nio.file.Path;
 final class LegacyCaptureTask {
     final NeoshotConfig config;
     final Path targetFile;
+    final CaptureQueue.Reservation reservation;
     final int targetWidth;
     final int targetHeight;
     final int originalWidth;
@@ -16,10 +18,12 @@ final class LegacyCaptureTask {
     final boolean originalHideGui;
     int framesRendered;
 
-    LegacyCaptureTask(NeoshotConfig config, Path targetFile, int targetWidth, int targetHeight,
-                      int originalWidth, int originalHeight, int originalGuiScale, boolean originalHideGui) {
+    LegacyCaptureTask(NeoshotConfig config, Path targetFile, CaptureQueue.Reservation reservation,
+                      int targetWidth, int targetHeight, int originalWidth, int originalHeight,
+                      int originalGuiScale, boolean originalHideGui) {
         this.config = config;
         this.targetFile = targetFile;
+        this.reservation = reservation;
         this.targetWidth = targetWidth;
         this.targetHeight = targetHeight;
         this.originalWidth = originalWidth;

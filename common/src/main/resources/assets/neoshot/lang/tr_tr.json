@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Ekran görüntüsü geri sayımı iptal edildi.",
   "neoshot.command.help": "/neoshot capture — ekran görüntüsü al; /neoshot folder — ekran görüntüleri klasörünü aç.",
   "neoshot.command.busy": "Zaten bir ekran görüntüsü alınıyor.",
-  "neoshot.command.folder_opened": "Ekran görüntüleri klasörü açıldı."
+  "neoshot.command.folder_opened": "Ekran görüntüleri klasörü açıldı.",
+  "neoshot.message.queue_full": "?nceki ekran g?r?nt?s? h?l? kaydediliyor. Birazdan tekrar deneyin."
 }

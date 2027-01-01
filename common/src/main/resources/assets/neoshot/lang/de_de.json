@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Countdown für das Bildschirmfoto abgebrochen.",
   "neoshot.command.help": "/neoshot capture — Bildschirmfoto aufnehmen; /neoshot folder — Screenshot-Ordner öffnen.",
   "neoshot.command.busy": "Es wird bereits ein Bildschirmfoto aufgenommen.",
-  "neoshot.command.folder_opened": "Screenshot-Ordner geöffnet."
+  "neoshot.command.folder_opened": "Screenshot-Ordner geöffnet.",
+  "neoshot.message.queue_full": "Das vorherige Bildschirmfoto wird noch gespeichert. Versuche es gleich noch einmal."
 }

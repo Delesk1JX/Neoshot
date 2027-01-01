@@ -3,8 +3,16 @@ package dev.delesk1jx.neoshot;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -33,15 +41,65 @@ class ScreenshotNamesTest {
     void fallsBackToNonEmptyPrefix() {
         assertFalse(ScreenshotNames.expand("...", "", "").isEmpty());
         assertEquals("neoshot", ScreenshotNames.expand("", "", ""));
+        assertEquals("neoshot", ScreenshotNames.sanitize(".".repeat(200) + "x"));
     }
 
     @Test
-    void appendsSuffixWhenFileExists(@TempDir Path directory) throws Exception {
+    void limitsNamesByUtf8BytesWithoutSplittingEmoji() {
+        String emoji = "\uD83C\uDF33";
+        String truncated = ScreenshotNames.sanitize("a".repeat(179) + emoji);
+        assertEquals("a".repeat(179), truncated);
+
+        String exact = ScreenshotNames.sanitize("a".repeat(176) + emoji);
+        assertEquals("a".repeat(176) + emoji, exact);
+        assertTrue(exact.getBytes(StandardCharsets.UTF_8).length <= 180);
+    }
+
+    @Test
+    void limitsLongCjkNamesByUtf8Bytes() {
+        String cjk = ScreenshotNames.sanitize("字".repeat(90));
+        assertEquals(60, cjk.codePointCount(0, cjk.length()));
+        assertEquals(180, cjk.getBytes(StandardCharsets.UTF_8).length);
+    }
+
+    @Test
+    void avoidsWindowsReservedNames() {
+        assertEquals("_CON", ScreenshotNames.sanitize("CON"));
+        assertEquals("_nul", ScreenshotNames.sanitize("nul"));
+        assertEquals("_COM1", ScreenshotNames.sanitize("COM1"));
+        assertEquals("CONSOLE", ScreenshotNames.sanitize("CONSOLE"));
+    }
+
+    @Test
+    void reservesSuffixWhenFileExists(@TempDir Path directory) throws Exception {
         Files.createFile(directory.resolve("shot.png"));
         Files.createFile(directory.resolve("shot_2.png"));
 
-        assertEquals(directory.resolve("shot_3.png"),
-                ScreenshotNames.uniquePath(directory, "shot", FileFormat.PNG));
-        assertTrue(Files.exists(directory.resolve("shot.jpg")) == false);
+        Path reserved = ScreenshotNames.reservePath(directory, "shot", FileFormat.PNG);
+
+        assertEquals(directory.resolve("shot_3.png"), reserved);
+        assertTrue(Files.exists(reserved));
+        assertFalse(Files.exists(directory.resolve("shot.jpg")));
+    }
+
+    @Test
+    void reservesUniquePathsUnderConcurrency(@TempDir Path directory) throws Exception {
+        int count = 16;
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        try {
+            List<Future<Path>> futures = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                futures.add(pool.submit(() -> ScreenshotNames.reservePath(directory, "shot", FileFormat.PNG)));
+            }
+            Set<Path> paths = new HashSet<>();
+            for (Future<Path> future : futures) {
+                Path path = future.get();
+                paths.add(path);
+                assertTrue(Files.exists(path));
+            }
+            assertEquals(count, paths.size());
+        } finally {
+            pool.shutdownNow();
+        }
     }
 }

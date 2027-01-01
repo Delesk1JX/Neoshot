@@ -13,16 +13,21 @@ import java.util.concurrent.TimeUnit;
  * where AWT's Toolkit conflicts with the GLFW main thread, so osascript owns the clipboard instead.
  */
 final class MacClipboard {
+    private static final long TIMEOUT_SECONDS = 15L;
+
     private MacClipboard() {
     }
 
     static void copyArgb(int[] pixels, int width, int height) throws Exception {
         BufferedImage image = NeoshotClipboard.createImage(pixels, width, height);
         Path temporary = Files.createTempFile("neoshot-clipboard-", ".png");
+        Path outputLog = null;
+        Process process = null;
         try {
             if (!ImageIO.write(image, "png", temporary.toFile())) {
                 throw new IOException("No PNG encoder is available");
             }
+            outputLog = Files.createTempFile("neoshot-osascript-", ".log");
             ProcessBuilder builder = new ProcessBuilder(
                     "osascript",
                     "-e", "on run argv",
@@ -30,23 +35,34 @@ final class MacClipboard {
                     "-e", "end run",
                     temporary.toAbsolutePath().toString());
             builder.redirectErrorStream(true);
-            Process process = builder.start();
-            byte[] output = process.getInputStream().readAllBytes();
-            if (!process.waitFor(15, TimeUnit.SECONDS)) {
+            builder.redirectOutput(outputLog.toFile());
+            process = builder.start();
+            if (!process.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
                 process.destroyForcibly();
+                process.waitFor(2L, TimeUnit.SECONDS);
                 throw new IOException("osascript timed out while copying the image");
             }
             if (process.exitValue() != 0) {
-                String message = new String(output, StandardCharsets.UTF_8).trim();
+                String message = Files.readString(outputLog, StandardCharsets.UTF_8).trim();
                 throw new IOException(message.isEmpty()
                         ? "osascript exited with code " + process.exitValue()
                         : message);
             }
         } finally {
+            if (process != null && process.isAlive()) {
+                process.destroyForcibly();
+            }
             try {
                 Files.deleteIfExists(temporary);
             } catch (IOException ignored) {
                 // The temporary PNG can stay in the temp folder if the OS still holds it.
+            }
+            if (outputLog != null) {
+                try {
+                    Files.deleteIfExists(outputLog);
+                } catch (IOException ignored) {
+                    // The log is only diagnostic output in the temp folder.
+                }
             }
         }
     }

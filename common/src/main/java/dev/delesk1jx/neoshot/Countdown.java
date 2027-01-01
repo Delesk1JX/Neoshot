@@ -3,12 +3,12 @@ package dev.delesk1jx.neoshot;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Countdown state for delayed captures. Time advances only when {@link #advance(long)} is called,
- * and one call can consume at most {@link #MAX_STEP_NANOS}; this keeps the countdown paused while
- * the game is not rendering frames instead of expiring immediately after the window is restored.
+ * Countdown state for delayed captures. Time advances only when {@link #advance(long)} is called.
+ * Callers pause updates while the window is minimized; a single step is still capped so a long
+ * frame gap cannot swallow the whole countdown at once.
  */
 public final class Countdown {
-    public static final long MAX_STEP_NANOS = 250_000_000L;
+    public static final long MAX_STEP_NANOS = 1_000_000_000L;
 
     private long remainingNanos;
 

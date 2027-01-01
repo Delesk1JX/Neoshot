@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 
 /** A Cloth Config row with a label on the left and one or more buttons aligned to the right. */
 public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
@@ -18,6 +19,7 @@ public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
     private static final int BUTTON_HEIGHT = 18;
 
     private final List<Button> buttons;
+    private BooleanSupplier editedSupplier = () -> false;
 
     public ButtonRowEntry(Component fieldName, Button... buttons) {
         super(fieldName, false);
@@ -28,6 +30,16 @@ public final class ButtonRowEntry extends AbstractConfigListEntry<Void> {
         return Button.builder(label, button -> action.run())
                 .bounds(0, 0, width, BUTTON_HEIGHT)
                 .build();
+    }
+
+    public ButtonRowEntry setEditedSupplier(BooleanSupplier editedSupplier) {
+        this.editedSupplier = editedSupplier;
+        return this;
+    }
+
+    @Override
+    public boolean isEdited() {
+        return editedSupplier.getAsBoolean();
     }
 
     @Override

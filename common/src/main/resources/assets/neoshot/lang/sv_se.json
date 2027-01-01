@@ -53,5 +53,6 @@
   "neoshot.message.countdown_cancelled": "Nedräkningen för skärmbilden avbröts.",
   "neoshot.command.help": "/neoshot capture — ta en skärmbild; /neoshot folder — öppna skärmbildsmappen.",
   "neoshot.command.busy": "En skärmbild tas redan.",
-  "neoshot.command.folder_opened": "Skärmbildsmappen öppnades."
+  "neoshot.command.folder_opened": "Skärmbildsmappen öppnades.",
+  "neoshot.message.queue_full": "Den f?rra sk?rmbilden sparas fortfarande. F?rs?k igen om en stund."
 }
