@@ -4,6 +4,14 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [0.2.4] - 2027-01-01
+
+### Changed
+
+- AWT is now enabled by a `MainMixin` injected at the head of `net.minecraft.client.main.Main.main` on every target (Forge 1.20.1, NeoForge 1.21.1, 26.1.2, 26.3 and 26.4). It clears `java.awt.headless` on non-macOS before any mod or AWT class can initialize it, matching the approach used by established screenshot-clipboard mods.
+- Removed `NeoshotClipboard.prepare()` and the runtime property reset; the mixin is now the single place responsible for enabling AWT on Windows/Linux.
+- Removed the Windows PowerShell fallback and `WindowsClipboard`, so Neoshot no longer launches any external process or PowerShell window. macOS continues to use `osascript`.
+
 ## [0.2.3] - 2027-01-01
 
 ### Fixed
@@ -81,6 +89,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[0.2.4]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.4
 [0.2.3]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.3
 [0.2.2]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.2
 [0.2.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.1

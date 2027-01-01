@@ -6,6 +6,7 @@
   "refmap": "neoshot.forge.refmap.json",
   "mixins": [
     "KeyboardMixin",
+    "MainMixin",
     "NativeImageAccessor",
     "RenderHookMixin",
     "WindowScaleMixin"

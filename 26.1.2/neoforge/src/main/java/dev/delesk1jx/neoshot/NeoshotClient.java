@@ -45,7 +45,6 @@ public final class NeoshotClient {
     }
 
     public static void configure(Path configDirectory, Platform hooks) {
-        NeoshotClipboard.prepare();
         platform = hooks;
         configStore = new ConfigStore(configDirectory);
         config = configStore.load(message -> LOGGER.warn("Neoshot configuration: {}", message));

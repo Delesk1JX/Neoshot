@@ -5,24 +5,11 @@ import java.awt.image.ColorModel;
 import java.awt.image.DataBufferInt;
 import java.awt.image.Raster;
 import java.awt.image.WritableRaster;
-import java.io.IOException;
 import java.util.Locale;
 
 /** Copies an image to the operating system clipboard. */
 public final class NeoshotClipboard {
     private NeoshotClipboard() {
-    }
-
-    /**
-     * Must be called early on the client thread before AWT is initialized.
-     * Minecraft's client main sets {@code java.awt.headless=true}; desktop clipboard access
-     * requires clearing it before {@code GraphicsEnvironment} caches the headless state.
-     * macOS is skipped because AWT conflicts with -XstartOnFirstThread there.
-     */
-    public static void prepare() {
-        if (!isMac()) {
-            System.setProperty("java.awt.headless", "false");
-        }
     }
 
     /**
@@ -35,25 +22,8 @@ public final class NeoshotClipboard {
         }
         if (isMac()) {
             MacClipboard.copyArgb(pixels, width, height);
-            return;
-        }
-        System.setProperty("java.awt.headless", "false");
-        try {
+        } else {
             AwtClipboard.copyArgb(pixels, width, height);
-        } catch (Exception | LinkageError awtFailure) {
-            if (isWindows()) {
-                try {
-                    WindowsClipboard.copyArgb(pixels, width, height);
-                    return;
-                } catch (Exception windowsFailure) {
-                    windowsFailure.addSuppressed(awtFailure);
-                    throw windowsFailure;
-                }
-            }
-            if (awtFailure instanceof Exception exception) {
-                throw exception;
-            }
-            throw new IOException("Clipboard initialization failed", awtFailure);
         }
     }
 
@@ -78,14 +48,6 @@ public final class NeoshotClipboard {
     }
 
     private static boolean isMac() {
-        return osName().contains("mac");
-    }
-
-    private static boolean isWindows() {
-        return osName().contains("win");
-    }
-
-    private static String osName() {
-        return System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+        return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("mac");
     }
 }

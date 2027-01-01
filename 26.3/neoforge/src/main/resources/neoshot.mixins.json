@@ -6,6 +6,7 @@
   "mixins": [
     "GlobalKeyMixin",
     "KeyboardMixin",
+    "MainMixin",
     "RenderHookMixin",
     "WindowMixin",
     "WindowPaddingAccessor"

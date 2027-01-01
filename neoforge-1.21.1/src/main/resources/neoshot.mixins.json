@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "KeyboardMixin",
+    "MainMixin",
     "NativeImageAccessor",
     "RenderHookMixin",
     "WindowScaleMixin"

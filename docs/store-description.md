@@ -1,49 +1,28 @@
-# Neoshot — store description (English)
+# Neoshot
 
-## Short summary
+Neoshot takes high-resolution screenshots in Minecraft with your own resolution, format, timing and HUD rules — and copies the finished image to the clipboard. For Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 
-High-resolution screenshots with your own resolution, format, timing, countdown and clipboard copy. Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
+## What does this mod do?
 
-## Description
+Neoshot captures a frame much larger than your window: choose an exact size, a fixed 4K (3840×2160), 8K (7680×4320) or Ultrawide (3440×1440) preset, or a 1x–4x scale of the current window. Pick PNG, JPG (quality 1–100), TGA or BMP, hide the HUD or keep it at normal pixel size, wait for shaders with a configurable frame delay, and optionally add a 0–30 second countdown before the capture.
 
-Neoshot takes screenshots far larger than your window. Choose an exact size, a 4K/8K/Ultrawide preset or a 1x–4x multiple of the current window, decide whether the HUD should be visible, pick one of four image formats, set an optional countdown, and let shaders settle before the frame is read. The finished image lands in `screenshots/` with a clickable file link in chat and is copied to the clipboard as a PNG image by default.
+The finished screenshot is saved to `screenshots/` and copied to the system clipboard as a PNG image by default, even when saving to disk is turned off. Copying can be disabled in the config (`copyToClipboard`). File names can use `%time%`, `%world%`, `%width%`, `%height%` and `%format%`.
+
+Neoshot is client-side: it does not need to be installed on a server.
+
+## How to use it?
+
+Press F9 (rebindable under Options → Controls → Misc) or run `/neoshot capture`. With a countdown enabled, press the key or run the command again to cancel it. `/neoshot folder` or the Open folder button in the settings opens the screenshots folder.
+
+Change settings in `config/neoshot.json`, or install Cloth Config to use **Mods → Neoshot → Configure**. Cloth Config is optional, and the mod works fully without it. The settings screen includes resolution-preset buttons and a resolution-source button with a hover tooltip.
+
+JPG quality, HUD rules, filename pattern, clipboard copying, countdown, capture key and other options are documented in the README.
+
+## Examples and help
+
+- [README: features, configuration and commands](https://github.com/Delesk1JX/Neoshot/blob/main/README.md)
+- [For mod authors: events API](https://github.com/Delesk1JX/Neoshot/blob/main/README.md#for-mod-authors)
+- [Changelog](https://github.com/Delesk1JX/Neoshot/blob/main/CHANGELOG.md)
+- [Russian description](https://github.com/Delesk1JX/Neoshot/blob/main/README.ru.md)
 
 Neoshot is a project inspired by Fabrishot and Mineshot.
-
-### Features
-
-- Custom width and height, fixed 4K/8K/Ultrawide presets, or Window scale mode (1x–4x, recalculated at capture time).
-- PNG, JPG (quality 1–100, default 90), TGA and BMP output.
-- Copy each capture to the system clipboard as a PNG image, even when saving to disk is off; the option can be turned off.
-- Countdown before capture (0–30 seconds) with action-bar progress and cancellation by pressing the capture key again.
-- Configurable frame delay for shaders and slow scenes.
-- Hide HUD for captures, with an option to keep the HUD at normal pixel size.
-- File name pattern with `%time%`, `%world%`, `%width%`, `%height%` and `%format%`, safe characters and automatic `_2`, `_3` suffixes.
-- Rebindable capture key (F9 by default) that also works in menus, and optional override of the vanilla screenshot key.
-- Client commands `/neoshot capture` and `/neoshot folder`, plus an Open folder button in the settings and fallback screens.
-- Optional Cloth Config settings screen with resolution-preset buttons; the mod works fully without it.
-- 19 languages.
-- Small event API for other mods.
-
-### Configuration
-
-The file `config/neoshot.json` is created on first launch. With Cloth Config installed, open **Mods → Neoshot → Configure**.
-
-```json
-{
-  "filenamePattern": "neoshot_%time%",
-  "overrideScreenshotKey": false,
-  "hideHud": false,
-  "saveFile": true,
-  "copyToClipboard": true,
-  "disableGuiScaling": false,
-  "resolutionMode": "CUSTOM",
-  "width": 3840,
-  "height": 2160,
-  "windowScale": 2,
-  "delayFrames": 3,
-  "countdownSeconds": 0,
-  "jpegQuality": 90,
-  "format": "PNG"
-}
-```
