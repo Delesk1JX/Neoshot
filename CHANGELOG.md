@@ -4,6 +4,13 @@ All notable changes to Neoshot are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## [0.2.3] - 2027-01-01
+
+### Fixed
+
+- Clipboard copy now works in a real Minecraft client. The game's main class sets `java.awt.headless=true` at startup, which made the AWT clipboard reject every capture with `The AWT clipboard is not available in a headless environment`. Neoshot now clears the headless flag early on Windows/Linux before AWT is initialized.
+- On Windows, if AWT is still unavailable or headless was already cached by another mod, clipboard copying falls back to a hidden PowerShell/.NET `System.Windows.Forms.Clipboard` call using the same PNG image. macOS keeps using `osascript`.
+
 ## [0.2.2] - 2027-01-01
 
 ### Fixed
@@ -74,6 +81,7 @@ A Russian translation is available in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 - Initial release for Forge 1.20.1 and NeoForge 1.21.1, 26.1.2, 26.3 and 26.4/26.4.1.
 - Custom capture size, window-scale multiplier, PNG/JPG/TGA/BMP output, frame delay, HUD hiding, GUI scaling control, filename patterns, rebindable capture key, vanilla screenshot key override, optional Cloth Config screen, event API and 19 languages.
 
+[0.2.3]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.3
 [0.2.2]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.2
 [0.2.1]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Delesk1JX/Neoshot/releases/tag/v0.2.0
